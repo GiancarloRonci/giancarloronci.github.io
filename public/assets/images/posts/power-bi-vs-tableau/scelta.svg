@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 370" width="800" height="370" font-family="'Segoe UI', Helvetica, Arial, sans-serif">
+  <!-- Due schede di segnali: a sinistra quelli che indicano Power BI, a destra quelli che indicano Tableau.
+       Sotto, una fascia comune: il modello dati e le definizioni contano più dello strumento -->
+  <rect width="800" height="370" rx="8" fill="#ffffff"/>
+
+  <g>
+    <rect x="30" y="24" width="355" height="250" rx="12" fill="#f4f8f9" stroke="#9cc6d1" stroke-width="1.5"/>
+    <rect x="30" y="24" width="355" height="44" rx="12" fill="#1f5a68"/>
+    <rect x="30" y="56" width="355" height="12" fill="#1f5a68"/>
+    <text x="52" y="52" font-size="15" font-weight="600" fill="#ffffff">Segnali per Power BI</text>
+    <g font-size="13" fill="#24323a">
+      <text x="72" y="104">Microsoft 365, Teams e Azure già in casa</text>
+      <text x="72" y="144">Molti lettori e budget per utente stretto</text>
+      <text x="72" y="184">Persone abituate a Excel</text>
+      <text x="72" y="224">Strategia dati costruita su Fabric</text>
+      <text x="72" y="256">Report standard da distribuire a molti</text>
+    </g>
+    <g fill="#1f5a68">
+      <circle cx="56" cy="99" r="5"/><circle cx="56" cy="139" r="5"/><circle cx="56" cy="179" r="5"/>
+      <circle cx="56" cy="219" r="5"/><circle cx="56" cy="251" r="5"/>
+    </g>
+  </g>
+
+  <g>
+    <rect x="415" y="24" width="355" height="250" rx="12" fill="#fbf6ec" stroke="#e8cf9f" stroke-width="1.5"/>
+    <rect x="415" y="24" width="355" height="44" rx="12" fill="#b07a1f"/>
+    <rect x="415" y="56" width="355" height="12" fill="#b07a1f"/>
+    <text x="437" y="52" font-size="15" font-weight="600" fill="#ffffff">Segnali per Tableau</text>
+    <g font-size="13" fill="#24323a">
+      <text x="457" y="104">Analisti che esplorano molto i dati</text>
+      <text x="457" y="144">Salesforce come CRM principale</text>
+      <text x="457" y="184">Mac o ambienti misti</text>
+      <text x="457" y="224">Serve un server on-premise completo</text>
+      <text x="457" y="256">Competenze Tableau già nel team</text>
+    </g>
+    <g fill="#b07a1f">
+      <circle cx="441" cy="99" r="5"/><circle cx="441" cy="139" r="5"/><circle cx="441" cy="179" r="5"/>
+      <circle cx="441" cy="219" r="5"/><circle cx="441" cy="251" r="5"/>
+    </g>
+  </g>
+
+  <rect x="30" y="294" width="740" height="52" rx="12" fill="#ffffff" stroke="#1f2d33" stroke-width="1.5"/>
+  <text x="400" y="317" font-size="14" font-weight="600" fill="#1f2d33" text-anchor="middle">In entrambi i casi</text>
+  <text x="400" y="336" font-size="13" fill="#4a565d" text-anchor="middle">Il modello dati e le definizioni delle metriche contano più dello strumento</text>
+</svg>

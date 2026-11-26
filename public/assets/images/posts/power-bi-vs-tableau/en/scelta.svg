@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 370" width="800" height="370" font-family="'Segoe UI', Helvetica, Arial, sans-serif">
+  <!-- English version of ../scelta.svg -->
+  <rect width="800" height="370" rx="8" fill="#ffffff"/>
+
+  <g>
+    <rect x="30" y="24" width="355" height="250" rx="12" fill="#f4f8f9" stroke="#9cc6d1" stroke-width="1.5"/>
+    <rect x="30" y="24" width="355" height="44" rx="12" fill="#1f5a68"/>
+    <rect x="30" y="56" width="355" height="12" fill="#1f5a68"/>
+    <text x="52" y="52" font-size="15" font-weight="600" fill="#ffffff">Signs pointing to Power BI</text>
+    <g font-size="13" fill="#24323a">
+      <text x="72" y="104">Microsoft 365, Teams and Azure already in place</text>
+      <text x="72" y="144">Many readers and a tight per-user budget</text>
+      <text x="72" y="184">People used to Excel</text>
+      <text x="72" y="224">Data strategy built on Fabric</text>
+      <text x="72" y="256">Standard reports for a wide audience</text>
+    </g>
+    <g fill="#1f5a68">
+      <circle cx="56" cy="99" r="5"/><circle cx="56" cy="139" r="5"/><circle cx="56" cy="179" r="5"/>
+      <circle cx="56" cy="219" r="5"/><circle cx="56" cy="251" r="5"/>
+    </g>
+  </g>
+
+  <g>
+    <rect x="415" y="24" width="355" height="250" rx="12" fill="#fbf6ec" stroke="#e8cf9f" stroke-width="1.5"/>
+    <rect x="415" y="24" width="355" height="44" rx="12" fill="#b07a1f"/>
+    <rect x="415" y="56" width="355" height="12" fill="#b07a1f"/>
+    <text x="437" y="52" font-size="15" font-weight="600" fill="#ffffff">Signs pointing to Tableau</text>
+    <g font-size="13" fill="#24323a">
+      <text x="457" y="104">Analysts who explore data a lot</text>
+      <text x="457" y="144">Salesforce as the main CRM</text>
+      <text x="457" y="184">Macs or mixed environments</text>
+      <text x="457" y="224">A full on-premises server is needed</text>
+      <text x="457" y="256">Tableau skills already in the team</text>
+    </g>
+    <g fill="#b07a1f">
+      <circle cx="441" cy="99" r="5"/><circle cx="441" cy="139" r="5"/><circle cx="441" cy="179" r="5"/>
+      <circle cx="441" cy="219" r="5"/><circle cx="441" cy="251" r="5"/>
+    </g>
+  </g>
+
+  <rect x="30" y="294" width="740" height="52" rx="12" fill="#ffffff" stroke="#1f2d33" stroke-width="1.5"/>
+  <text x="400" y="317" font-size="14" font-weight="600" fill="#1f2d33" text-anchor="middle">Either way</text>
+  <text x="400" y="336" font-size="13" fill="#4a565d" text-anchor="middle">The data model and metric definitions matter more than the tool</text>
+</svg>

@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 390" width="800" height="390" font-family="'Segoe UI', Helvetica, Arial, sans-serif">
+  <!-- English version of ../filosofie.svg -->
+  <rect width="800" height="390" rx="8" fill="#ffffff"/>
+
+  <text x="30" y="40" font-size="16" font-weight="600" fill="#1f2d33">Power BI: inside the Microsoft ecosystem</text>
+  <text x="30" y="60" font-size="12" fill="#6b7780">Its strength is what surrounds it</text>
+
+  <g stroke="#9cc6d1" stroke-width="2">
+    <line x1="200" y1="220" x2="200" y2="128"/><line x1="200" y1="220" x2="75" y2="188"/>
+    <line x1="200" y1="220" x2="325" y2="188"/><line x1="200" y1="220" x2="75" y2="288"/>
+    <line x1="200" y1="220" x2="325" y2="288"/><line x1="200" y1="220" x2="200" y2="338"/>
+  </g>
+  <g fill="#ffffff" stroke="#9cc6d1" stroke-width="1.5">
+    <rect x="140" y="110" width="120" height="36" rx="8"/>
+    <rect x="15" y="170" width="120" height="36" rx="8"/>
+    <rect x="265" y="170" width="120" height="36" rx="8"/>
+    <rect x="15" y="270" width="120" height="36" rx="8"/>
+    <rect x="265" y="270" width="120" height="36" rx="8"/>
+    <rect x="140" y="320" width="120" height="36" rx="8"/>
+  </g>
+  <rect x="145" y="195" width="110" height="50" rx="10" fill="#1f5a68"/>
+  <text x="200" y="226" font-size="15" font-weight="700" fill="#ffffff" text-anchor="middle">Power BI</text>
+  <g font-size="12" fill="#24323a" text-anchor="middle">
+    <text x="200" y="132">Fabric · OneLake</text>
+    <text x="75" y="192">Excel</text>
+    <text x="325" y="192">Teams</text>
+    <text x="75" y="292">Entra ID</text>
+    <text x="325" y="292">Copilot</text>
+    <text x="200" y="342">Power Platform</text>
+  </g>
+
+  <line x1="400" y1="30" x2="400" y2="365" stroke="#e1e4e8" stroke-width="1.5"/>
+
+  <text x="430" y="40" font-size="16" font-weight="600" fill="#1f2d33">Tableau: built to explore</text>
+  <text x="430" y="60" font-size="12" fill="#6b7780">Its strength is visual analysis</text>
+
+  <g stroke="#e8cf9f" stroke-width="2">
+    <line x1="600" y1="220" x2="600" y2="128"/><line x1="600" y1="220" x2="475" y2="188"/>
+    <line x1="600" y1="220" x2="725" y2="188"/><line x1="600" y1="220" x2="475" y2="288"/>
+    <line x1="600" y1="220" x2="725" y2="288"/><line x1="600" y1="220" x2="600" y2="338"/>
+  </g>
+  <g fill="#ffffff" stroke="#e8cf9f" stroke-width="1.5">
+    <rect x="540" y="110" width="120" height="36" rx="8"/>
+    <rect x="415" y="170" width="120" height="36" rx="8"/>
+    <rect x="665" y="170" width="120" height="36" rx="8"/>
+    <rect x="415" y="270" width="120" height="36" rx="8"/>
+    <rect x="665" y="270" width="120" height="36" rx="8"/>
+    <rect x="540" y="320" width="120" height="36" rx="8"/>
+  </g>
+  <rect x="545" y="195" width="110" height="50" rx="10" fill="#b07a1f"/>
+  <text x="600" y="226" font-size="15" font-weight="700" fill="#ffffff" text-anchor="middle">Tableau</text>
+  <g font-size="12" fill="#24323a" text-anchor="middle">
+    <text x="600" y="132">Desktop (Win and Mac)</text>
+    <text x="475" y="192">Tableau Prep</text>
+    <text x="725" y="192">Pulse</text>
+    <text x="475" y="292">Tableau Agent</text>
+    <text x="725" y="292">Salesforce</text>
+    <text x="600" y="342">On-premises Server</text>
+  </g>
+</svg>

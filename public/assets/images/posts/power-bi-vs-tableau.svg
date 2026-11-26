@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <!-- Copertina: due schede affiancate. A sinistra un report ordinato a riquadri, collegato a una
+       rete di altri strumenti; a destra un'area di esplorazione con punti e barre libere.
+       Al centro un cerchio con il simbolo del confronto -->
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f6f7f8"/>
+      <stop offset="1" stop-color="#e7f1f4"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="630" fill="url(#bg)"/>
+
+  <g fill="#2f7f93" opacity="0.10">
+    <circle cx="1040" cy="60" r="3"/><circle cx="1080" cy="60" r="3"/><circle cx="1120" cy="60" r="3"/>
+    <circle cx="1040" cy="95" r="3"/><circle cx="1080" cy="95" r="3"/><circle cx="1120" cy="95" r="3"/>
+  </g>
+
+  <!-- sinistra: report a riquadri dentro un ecosistema -->
+  <g fill="none" stroke="#9cc6d1" stroke-width="3" stroke-linecap="round">
+    <path d="M150 140 L 230 190"/><path d="M110 330 L 200 330"/><path d="M150 520 L 230 470"/>
+  </g>
+  <g fill="#ffffff" stroke="#9cc6d1" stroke-width="2">
+    <rect x="90" y="110" width="70" height="44" rx="8"/>
+    <rect x="50" y="308" width="70" height="44" rx="8"/>
+    <rect x="90" y="506" width="70" height="44" rx="8"/>
+  </g>
+  <g transform="translate(220 160)">
+    <rect width="320" height="330" rx="14" fill="#ffffff" stroke="#1f5a68" stroke-width="3"/>
+    <rect x="24" y="24" width="120" height="12" rx="6" fill="#1f5a68"/>
+    <g fill="#e7f1f4" stroke="#c9d3d8" stroke-width="1.5">
+      <rect x="24" y="56" width="84" height="56" rx="6"/>
+      <rect x="118" y="56" width="84" height="56" rx="6"/>
+      <rect x="212" y="56" width="84" height="56" rx="6"/>
+    </g>
+    <g fill="#1f5a68">
+      <rect x="36" y="80" width="50" height="14" rx="4"/>
+      <rect x="130" y="80" width="40" height="14" rx="4"/>
+      <rect x="224" y="80" width="56" height="14" rx="4"/>
+    </g>
+    <g fill="#3a8ea3">
+      <rect x="40" y="200" width="30" height="100"/>
+      <rect x="84" y="170" width="30" height="130"/>
+      <rect x="128" y="220" width="30" height="80"/>
+      <rect x="172" y="150" width="30" height="150"/>
+    </g>
+    <line x1="30" y1="300" x2="210" y2="300" stroke="#9aa6ad" stroke-width="2"/>
+    <g fill="#c9d3d8">
+      <rect x="228" y="150" width="68" height="10" rx="5"/>
+      <rect x="228" y="176" width="54" height="10" rx="5"/>
+      <rect x="228" y="202" width="62" height="10" rx="5"/>
+      <rect x="228" y="228" width="44" height="10" rx="5"/>
+    </g>
+  </g>
+
+  <!-- centro: confronto -->
+  <circle cx="600" cy="325" r="38" fill="#e0a94a" stroke="#ffffff" stroke-width="5"/>
+  <g stroke="#ffffff" stroke-width="5" stroke-linecap="round" fill="none">
+    <path d="M584 312 L 616 312"/><path d="M606 302 L 616 312 L 606 322"/>
+    <path d="M616 338 L 584 338"/><path d="M594 328 L 584 338 L 594 348"/>
+  </g>
+
+  <!-- destra: esplorazione libera -->
+  <g transform="translate(660 160)">
+    <rect width="440" height="330" rx="14" fill="#ffffff" stroke="#e1e4e8" stroke-width="2"/>
+    <line x1="40" y1="290" x2="400" y2="290" stroke="#9aa6ad" stroke-width="2"/>
+    <line x1="40" y1="40" x2="40" y2="290" stroke="#9aa6ad" stroke-width="2"/>
+    <g fill="#9cc6d1" opacity="0.9">
+      <circle cx="90" cy="230" r="10"/><circle cx="130" cy="200" r="16"/><circle cx="160" cy="245" r="8"/>
+      <circle cx="200" cy="170" r="12"/><circle cx="240" cy="190" r="20"/><circle cx="280" cy="130" r="10"/>
+    </g>
+    <g fill="#1f5a68">
+      <circle cx="320" cy="110" r="14"/><circle cx="360" cy="80" r="9"/>
+    </g>
+    <path d="M70 250 C 160 220, 240 160, 370 70" stroke="#e0a94a" stroke-width="4" fill="none" stroke-dasharray="10 8" stroke-linecap="round"/>
+  </g>
+</svg>
