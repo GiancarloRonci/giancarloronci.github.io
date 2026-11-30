@@ -35,9 +35,12 @@ const SKILLS = [
   'Data Management',
   'Data Warehouse',
   'Data Engineering',
+  'Batch & Real-time Data Processing',
   'Cloud Data Platforms',
   'Data Governance',
   'Data Quality',
+  'Metadata Management',
+  'Self-service Analytics',
   'Business Intelligence',
   'Advanced Analytics',
   'AI Enablement',
@@ -116,7 +119,7 @@ export const CV: Record<Lang, Cv> = {
   en: {
     summary: [
       'Over 20 years of experience in data and analytics, more than 10 of them in leadership roles, across fintech and IT services: Business Intelligence, Data Warehousing, Data Engineering and Data Analytics, from both a functional and a technical perspective. Leading cross-functional teams and managing complex projects, consistently delivering high-quality, forward-thinking solutions that give business units accurate and timely insights.',
-      'The vision: integrated data ecosystems that support business growth and optimize decision-making processes, balancing strategic vision with advanced technical skills.',
+      'The vision: integrated data ecosystems that support business growth and optimize decision-making processes, balancing strategic vision with advanced technical skills. Particular focus on scalable batch and real-time data processing platforms, automated data pipelines, data quality and governance, and self-service access to data for business users.',
     ],
     expertise: [
       {
@@ -137,12 +140,12 @@ export const CV: Record<Lang, Cv> = {
       {
         title: 'Data infrastructure and platforms',
         description:
-          'Designing scalable data warehouse architectures on cloud platforms such as AWS and Amazon Redshift, and developing efficient data pipelines and ETL processes optimized for advanced data integration and analytics.',
+          'Designing scalable data warehouse and lakehouse architectures on cloud platforms such as AWS, Amazon Redshift and Databricks, with batch and streaming processing on parallel and distributed engines (Redshift, Teradata, Spark), and developing efficient, automated data pipelines and ETL processes for advanced data integration and analytics.',
       },
       {
         title: 'Data Governance',
         description:
-          'Ensuring robust data governance and data quality, for secure and efficient data management.',
+          'Ensuring robust data governance, data quality and metadata management (data models, quality controls, traceability of data along the pipelines), for secure, compliant and efficient data management in a regulated fintech context.',
       },
       {
         title: 'Technical depth',
@@ -152,7 +155,7 @@ export const CV: Record<Lang, Cv> = {
       {
         title: 'Machine Learning and AI applied to Data Analytics',
         description:
-          'Developing machine learning models for fraud detection, churn prediction and anti-money laundering, with a focus on real-time solutions.',
+          'Developing machine learning models for fraud detection, churn prediction and anti-money laundering, with a focus on real-time scoring of transactions to support operational decisions.',
       },
       {
         title: 'Broad project experience and strategic vision',
@@ -167,7 +170,7 @@ export const CV: Record<Lang, Cv> = {
       {
         title: 'Data-driven culture',
         description:
-          'Promoting data-driven innovation through analytics enablement, coaching and data strategies that foster business growth.',
+          'Promoting data-driven innovation through analytics enablement, self-service access to data, coaching and data strategies that foster business growth.',
       },
       {
         title: 'Communication and team engagement',
@@ -189,8 +192,8 @@ export const CV: Record<Lang, Cv> = {
           'Leading the choice of technologies and architectural patterns (batch, streaming, lambda/kappa architecture, medallion architecture) based on business requirements',
           'Identifying the metrics that matter most to the business and defining the related KPIs',
           'Partnering with product teams, designing systems and databases that serve the core product',
-          'Reporting systems focused on data visualization and user experience, providing clear and actionable insights to business users through Tableau',
-          'Design and optimization of data pipelines and robust data governance on AWS, Amazon Redshift and MySQL Aurora',
+          'Self-service reporting systems focused on data visualization and user experience, providing clear and actionable insights to business users through Tableau',
+          'Design, automation and optimization of batch and streaming data pipelines, with data quality controls and robust data governance on AWS, Amazon Redshift and MySQL Aurora',
           'Supporting the adoption of AWS AI/ML services, ensuring the availability and quality of the data needed for model training and inference',
         ],
         technologies: TECH.soldo,
@@ -224,7 +227,7 @@ export const CV: Record<Lang, Cv> = {
           'Business requirements analysis',
           'Testing and Data Quality',
           'Management of the project data model',
-          'Development activities on the ETL and reporting layers',
+          'Development of ETL flows with graphical, parallel tools (IBM DataStage, Pentaho Kettle) and of the reporting layer',
           'Data Warehouse design: loading techniques, optimized partitioning, indexing, data mart design and optimization of OLAP layers',
         ],
         technologies: TECH.altran,
@@ -239,7 +242,7 @@ export const CV: Record<Lang, Cv> = {
         highlights: [
           'Project start-up, publication of deliverables and of business case documents',
           'Development and implementation of feasibility studies',
-          'Data Warehouse design, interfacing it with Big Data technologies',
+          'Data Warehouse design, interfacing it with Big Data technologies (HDFS, Kafka, Spark)',
           'Promoting communication and shared understanding in the project team, allocating resources to activities and closely monitoring the performance of all tasks',
         ],
       },
@@ -296,7 +299,7 @@ export const CV: Record<Lang, Cv> = {
   it: {
     summary: [
       'Oltre 20 anni di esperienza in ambito dati e analytics, di cui più di 10 in ruoli di leadership, tra fintech e servizi IT: Business Intelligence, Data Warehousing, Data Engineering e Data Analytics, sia dal punto di vista funzionale sia da quello tecnico. Guida team cross-funzionali e gestisce progetti complessi, realizzando con costanza soluzioni di qualità e orientate al futuro che forniscono alle business unit informazioni accurate e tempestive.',
-      'La visione: ecosistemi di dati integrati che sostengono la crescita del business e ottimizzano i processi decisionali, in equilibrio tra visione strategica e competenze tecniche avanzate.',
+      'La visione: ecosistemi di dati integrati che sostengono la crescita del business e ottimizzano i processi decisionali, in equilibrio tra visione strategica e competenze tecniche avanzate. Attenzione particolare a piattaforme di elaborazione dati scalabili, in batch e in tempo reale, pipeline dati automatizzate, qualità e governance dei dati e accesso self-service ai dati per gli utenti di business.',
     ],
     expertise: [
       {
@@ -317,11 +320,12 @@ export const CV: Record<Lang, Cv> = {
       {
         title: 'Infrastrutture e piattaforme dati',
         description:
-          'Progettazione di architetture di data warehouse scalabili su piattaforme cloud come AWS e Amazon Redshift e sviluppo di pipeline dati e processi ETL efficienti, ottimizzati per l’integrazione avanzata dei dati e per gli analytics.',
+          'Progettazione di architetture di data warehouse e lakehouse scalabili su piattaforme cloud come AWS, Amazon Redshift e Databricks, con elaborazione in batch e in streaming su motori paralleli e distribuiti (Redshift, Teradata, Spark), e sviluppo di pipeline dati e processi ETL efficienti e automatizzati per l’integrazione avanzata dei dati e per gli analytics.',
       },
       {
         title: 'Data Governance',
-        description: 'Solida data governance e data quality, per una gestione dei dati sicura ed efficiente.',
+        description:
+          'Solida data governance, data quality e gestione dei metadati (modelli dati, controlli di qualità, tracciabilità dei dati lungo le pipeline), per una gestione dei dati sicura, conforme ed efficiente in un contesto fintech regolamentato.',
       },
       {
         title: 'Competenze tecniche',
@@ -331,7 +335,7 @@ export const CV: Record<Lang, Cv> = {
       {
         title: 'Machine Learning e AI applicati alla Data Analytics',
         description:
-          'Sviluppo di modelli di machine learning per fraud detection, churn prediction e antiriciclaggio, con un’attenzione particolare alle soluzioni real-time.',
+          'Sviluppo di modelli di machine learning per fraud detection, churn prediction e antiriciclaggio, con un’attenzione particolare allo scoring in tempo reale delle transazioni a supporto delle decisioni operative.',
       },
       {
         title: 'Esperienza su progetti eterogenei e visione strategica',
@@ -346,7 +350,7 @@ export const CV: Record<Lang, Cv> = {
       {
         title: 'Cultura data-driven',
         description:
-          'Promozione dell’innovazione data-driven attraverso analytics enablement, coaching e strategie dati che favoriscono la crescita del business.',
+          'Promozione dell’innovazione data-driven attraverso analytics enablement, accesso self-service ai dati, coaching e strategie dati che favoriscono la crescita del business.',
       },
       {
         title: 'Comunicazione e coinvolgimento del team',
@@ -368,8 +372,8 @@ export const CV: Record<Lang, Cv> = {
           'Guida nella scelta delle tecnologie e dei pattern architetturali (batch, streaming, lambda/kappa architecture, medallion architecture) in base ai requisiti di business',
           'Individuazione delle metriche più significative per il business e definizione dei relativi KPI',
           'Collaborazione con i team di prodotto, con la progettazione di sistemi e database a disposizione del core product',
-          'Sistemi di reportistica incentrati su data visualization e user experience, per dare agli utenti di business informazioni chiare e utili all’azione tramite Tableau',
-          'Progettazione e ottimizzazione delle pipeline dati e solida data governance su AWS, Amazon Redshift e MySQL Aurora',
+          'Sistemi di reportistica self-service incentrati su data visualization e user experience, per dare agli utenti di business informazioni chiare e utili all’azione tramite Tableau',
+          'Progettazione, automazione e ottimizzazione delle pipeline dati in batch e in streaming, con controlli di qualità dei dati e solida data governance su AWS, Amazon Redshift e MySQL Aurora',
           'Supporto all’adozione di servizi AWS AI/ML, garantendo la disponibilità e la qualità dei dati necessari all’addestramento e all’inferenza dei modelli',
         ],
         technologies: TECH.soldo,
@@ -403,7 +407,7 @@ export const CV: Record<Lang, Cv> = {
           'Analisi dei requisiti di business',
           'Testing e Data Quality',
           'Gestione del modello dati di progetto',
-          'Attività di sviluppo sui livelli ETL e di reporting',
+          'Sviluppo dei flussi ETL con strumenti grafici e paralleli (IBM DataStage, Pentaho Kettle) e del livello di reporting',
           'Progettazione del Data Warehouse: tecniche di caricamento, partizionamento ottimizzato, indicizzazione, progettazione dei data mart e ottimizzazione dei livelli OLAP',
         ],
         technologies: TECH.altran,
@@ -418,7 +422,7 @@ export const CV: Record<Lang, Cv> = {
         highlights: [
           'Avvio del progetto, pubblicazione dei deliverable e dei documenti di business case',
           'Sviluppo e realizzazione di studi di fattibilità',
-          'Progettazione del Data Warehouse e interfacciamento con le tecnologie Big Data',
+          'Progettazione del Data Warehouse e interfacciamento con le tecnologie Big Data (HDFS, Kafka, Spark)',
           'Promozione della comunicazione e della comprensione reciproca nel team di progetto, assegnazione delle risorse alle attività e monitoraggio ravvicinato di tutti i task',
         ],
       },
