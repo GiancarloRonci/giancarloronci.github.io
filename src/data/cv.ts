@@ -52,6 +52,7 @@ const SKILLS = [
 const TECH = {
   soldo: [
     'AWS',
+    'AWS Glue',
     'Amazon Redshift',
     'MySQL Aurora',
     'MySQL',
@@ -193,7 +194,7 @@ export const CV: Record<Lang, Cv> = {
           'Identifying the metrics that matter most to the business and defining the related KPIs',
           'Partnering with product teams, designing systems and databases that serve the core product',
           'Self-service reporting systems focused on data visualization and user experience, providing clear and actionable insights to business users through Tableau',
-          'Design, automation and optimization of batch and streaming data pipelines, with data quality controls and robust data governance on AWS, Amazon Redshift and MySQL Aurora',
+          'Design, automation and optimization of batch and streaming data pipelines with AWS Glue; data quality controls and robust data governance on AWS, Amazon Redshift and MySQL Aurora',
           'Supporting the adoption of AWS AI/ML services, ensuring the availability and quality of the data needed for model training and inference',
         ],
         technologies: TECH.soldo,
@@ -373,7 +374,7 @@ export const CV: Record<Lang, Cv> = {
           'Individuazione delle metriche più significative per il business e definizione dei relativi KPI',
           'Collaborazione con i team di prodotto, con la progettazione di sistemi e database a disposizione del core product',
           'Sistemi di reportistica self-service incentrati su data visualization e user experience, per dare agli utenti di business informazioni chiare e utili all’azione tramite Tableau',
-          'Progettazione, automazione e ottimizzazione delle pipeline dati in batch e in streaming, con controlli di qualità dei dati e solida data governance su AWS, Amazon Redshift e MySQL Aurora',
+          'Progettazione, automazione e ottimizzazione delle pipeline dati in batch e in streaming con AWS Glue; controlli di qualità dei dati e solida data governance su AWS, Amazon Redshift e MySQL Aurora',
           'Supporto all’adozione di servizi AWS AI/ML, garantendo la disponibilità e la qualità dei dati necessari all’addestramento e all’inferenza dei modelli',
         ],
         technologies: TECH.soldo,
