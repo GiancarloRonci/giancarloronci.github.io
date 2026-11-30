@@ -141,7 +141,7 @@ export const CV: Record<Lang, Cv> = {
       {
         title: 'Data infrastructure and platforms',
         description:
-          'Designing scalable data warehouse and lakehouse architectures on cloud platforms such as AWS, Amazon Redshift and Databricks, with batch and streaming processing on parallel and distributed engines (Redshift, Teradata, Spark), and developing efficient, automated data pipelines and ETL processes for advanced data integration and analytics.',
+          'Designing scalable data warehouse and lakehouse architectures on cloud platforms such as AWS, Amazon Redshift and Databricks, with batch and streaming processing on parallel and distributed engines (Redshift, Teradata, Spark), and developing efficient, automated data pipelines and ETL processes with AWS Glue for advanced data integration and analytics.',
       },
       {
         title: 'Data Governance',
@@ -151,7 +151,7 @@ export const CV: Record<Lang, Cv> = {
       {
         title: 'Technical depth',
         description:
-          'Hands-on background from development to architecture: SQL and PL/SQL, Python and R, data warehouse modeling, ETL and BI tools such as Pentaho Kettle and Tableau.',
+          'Hands-on background from development to architecture: SQL and PL/SQL, Python and R, data warehouse modeling, ETL and BI tools such as AWS Glue, Pentaho Kettle and Tableau.',
       },
       {
         title: 'Machine Learning and AI applied to Data Analytics',
@@ -321,7 +321,7 @@ export const CV: Record<Lang, Cv> = {
       {
         title: 'Infrastrutture e piattaforme dati',
         description:
-          'Progettazione di architetture di data warehouse e lakehouse scalabili su piattaforme cloud come AWS, Amazon Redshift e Databricks, con elaborazione in batch e in streaming su motori paralleli e distribuiti (Redshift, Teradata, Spark), e sviluppo di pipeline dati e processi ETL efficienti e automatizzati per l’integrazione avanzata dei dati e per gli analytics.',
+          'Progettazione di architetture di data warehouse e lakehouse scalabili su piattaforme cloud come AWS, Amazon Redshift e Databricks, con elaborazione in batch e in streaming su motori paralleli e distribuiti (Redshift, Teradata, Spark), e sviluppo di pipeline dati e processi ETL efficienti e automatizzati con AWS Glue per l’integrazione avanzata dei dati e per gli analytics.',
       },
       {
         title: 'Data Governance',
@@ -331,7 +331,7 @@ export const CV: Record<Lang, Cv> = {
       {
         title: 'Competenze tecniche',
         description:
-          'Esperienza diretta dallo sviluppo all’architettura: SQL e PL/SQL, Python e R, modellazione del data warehouse, strumenti ETL e BI come Pentaho Kettle e Tableau.',
+          'Esperienza diretta dallo sviluppo all’architettura: SQL e PL/SQL, Python e R, modellazione del data warehouse, strumenti ETL e BI come AWS Glue, Pentaho Kettle e Tableau.',
       },
       {
         title: 'Machine Learning e AI applicati alla Data Analytics',
