@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <!-- Copertina: a sinistra una griglia di piccoli controlli verdi; a destra una sola scheda-promessa
+       con tre righe (freschezza, completezza, accuratezza) chiusa da un sigillo -->
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f6f7f8"/>
+      <stop offset="1" stop-color="#e7f1f4"/>
+    </linearGradient>
+    <g id="check">
+      <circle r="14" fill="#9cc6d1"/>
+      <path d="M-6 0 l 4 4 l 8 -8" stroke="#ffffff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+  </defs>
+
+  <rect width="1200" height="630" fill="url(#bg)"/>
+
+  <g fill="#2f7f93" opacity="0.10">
+    <circle cx="1040" cy="60" r="3"/><circle cx="1080" cy="60" r="3"/><circle cx="1120" cy="60" r="3"/>
+    <circle cx="1040" cy="95" r="3"/><circle cx="1080" cy="95" r="3"/><circle cx="1120" cy="95" r="3"/>
+  </g>
+
+  <!-- tanti controlli tecnici -->
+  <g>
+    <use href="#check" x="110" y="150"/><use href="#check" x="160" y="150"/><use href="#check" x="210" y="150"/><use href="#check" x="260" y="150"/><use href="#check" x="310" y="150"/>
+    <use href="#check" x="110" y="200"/><use href="#check" x="160" y="200"/><use href="#check" x="210" y="200"/><use href="#check" x="260" y="200"/><use href="#check" x="310" y="200"/>
+    <use href="#check" x="110" y="250"/><use href="#check" x="160" y="250"/><use href="#check" x="210" y="250"/><use href="#check" x="260" y="250"/><use href="#check" x="310" y="250"/>
+    <use href="#check" x="110" y="300"/><use href="#check" x="160" y="300"/><use href="#check" x="210" y="300"/><use href="#check" x="260" y="300"/><use href="#check" x="310" y="300"/>
+    <use href="#check" x="110" y="350"/><use href="#check" x="160" y="350"/><use href="#check" x="210" y="350"/><use href="#check" x="260" y="350"/><use href="#check" x="310" y="350"/>
+    <use href="#check" x="110" y="400"/><use href="#check" x="160" y="400"/><use href="#check" x="210" y="400"/><use href="#check" x="260" y="400"/><use href="#check" x="310" y="400"/>
+    <use href="#check" x="110" y="450"/><use href="#check" x="160" y="450"/><use href="#check" x="210" y="450"/><use href="#check" x="260" y="450"/><use href="#check" x="310" y="450"/>
+  </g>
+
+  <!-- passaggio verso la promessa -->
+  <path d="M380 315 L 500 315" stroke="#3a8ea3" stroke-width="5" stroke-linecap="round" opacity="0.75"/>
+  <path d="M488 303 L 502 315 L 488 327" stroke="#3a8ea3" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="0.75"/>
+
+  <!-- la scheda-promessa -->
+  <g transform="translate(540 110)">
+    <rect width="480" height="410" rx="16" fill="#ffffff" stroke="#1f5a68" stroke-width="3"/>
+    <rect x="34" y="34" width="180" height="14" rx="7" fill="#1f5a68"/>
+
+    <!-- freschezza: orologio -->
+    <g transform="translate(64 128)">
+      <circle r="26" fill="none" stroke="#1f5a68" stroke-width="4"/>
+      <path d="M0 -14 L 0 0 L 11 7" stroke="#1f5a68" stroke-width="4" fill="none" stroke-linecap="round"/>
+    </g>
+    <rect x="114" y="112" width="110" height="9" rx="4.5" fill="#c9d3d8"/>
+    <rect x="114" y="134" width="200" height="9" rx="4.5" fill="#9cc6d1"/>
+
+    <line x1="34" y1="182" x2="446" y2="182" stroke="#e1e4e8" stroke-width="2"/>
+
+    <!-- completezza: barra -->
+    <g transform="translate(38 222)">
+      <rect width="52" height="18" rx="9" fill="#e1e4e8"/>
+      <rect width="44" height="18" rx="9" fill="#3a8ea3"/>
+    </g>
+    <rect x="114" y="216" width="110" height="9" rx="4.5" fill="#c9d3d8"/>
+    <rect x="114" y="238" width="240" height="9" rx="4.5" fill="#9cc6d1"/>
+
+    <line x1="34" y1="286" x2="446" y2="286" stroke="#e1e4e8" stroke-width="2"/>
+
+    <!-- accuratezza: bersaglio -->
+    <g transform="translate(64 336)">
+      <circle r="26" fill="none" stroke="#1f5a68" stroke-width="4"/>
+      <circle r="15" fill="none" stroke="#3a8ea3" stroke-width="4"/>
+      <circle r="5" fill="#1f5a68"/>
+    </g>
+    <rect x="114" y="320" width="110" height="9" rx="4.5" fill="#c9d3d8"/>
+    <rect x="114" y="342" width="170" height="9" rx="4.5" fill="#9cc6d1"/>
+
+    <!-- sigillo -->
+    <circle cx="470" cy="20" r="34" fill="#e0a94a" stroke="#ffffff" stroke-width="5"/>
+    <path d="M454 20 l 11 11 l 19 -21" stroke="#ffffff" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>
