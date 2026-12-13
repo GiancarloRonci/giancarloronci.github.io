@@ -138,7 +138,7 @@ export const CV: Record<Lang, Cv> = {
       {
         title: 'Data infrastructure and platforms',
         description:
-          'Designing scalable data warehouse and lakehouse architectures on cloud platforms such as AWS, Amazon Redshift and Databricks, with batch and streaming processing on parallel and distributed engines (Redshift, Teradata, Spark), and developing efficient, automated data pipelines and ETL processes with AWS Glue for advanced data integration and analytics.',
+          'Designing scalable data warehouse and lakehouse architectures on cloud platforms such as AWS and Amazon Redshift, with batch and streaming processing on parallel and distributed engines (Redshift, Teradata, Spark), and developing efficient, automated data pipelines and ETL processes with AWS Glue for advanced data integration and analytics.',
       },
       {
         title: 'Senior stakeholder management and partnership with product and business',
@@ -190,7 +190,7 @@ export const CV: Record<Lang, Cv> = {
         description:
           'Leading all managerial and technical aspects of Data Engineering, Data Warehousing, Business Intelligence / Analytics and Data Management, keeping data infrastructure aligned with business needs, and leading and growing the internal Data & Analytics team.',
         highlights: [
-          'Design and maintenance of the data platform architecture (Data Lake, Data Warehouse, Lakehouse) on AWS and Databricks, with batch and streaming patterns (lambda/kappa architecture, medallion architecture)',
+          'Design and maintenance of the data platform architecture (Data Lake, Data Warehouse, Lakehouse) on AWS, with batch and streaming patterns (lambda/kappa architecture, medallion architecture)',
           'Leading technology and architecture choices, including build vs buy decisions and the acquisition of external data sources, based on business requirements',
           'Set up data ownership with the business: data owners for each domain and shared definitions of metrics and KPIs',
           'Design, automation and optimization of batch and streaming data pipelines with AWS Glue and orchestration; data quality controls and robust data governance on AWS, Amazon Redshift and MySQL Aurora',
@@ -320,7 +320,7 @@ export const CV: Record<Lang, Cv> = {
       {
         title: 'Infrastrutture e piattaforme dati',
         description:
-          'Progettazione di architetture di data warehouse e lakehouse scalabili su piattaforme cloud come AWS, Amazon Redshift e Databricks, con elaborazione in batch e in streaming su motori paralleli e distribuiti (Redshift, Teradata, Spark), e sviluppo di pipeline dati e processi ETL efficienti e automatizzati con AWS Glue per l’integrazione avanzata dei dati e per gli analytics.',
+          'Progettazione di architetture di data warehouse e lakehouse scalabili su piattaforme cloud come AWS e Amazon Redshift, con elaborazione in batch e in streaming su motori paralleli e distribuiti (Redshift, Teradata, Spark), e sviluppo di pipeline dati e processi ETL efficienti e automatizzati con AWS Glue per l’integrazione avanzata dei dati e per gli analytics.',
       },
       {
         title: 'Gestione degli stakeholder senior e collaborazione con prodotto e business',
@@ -372,7 +372,7 @@ export const CV: Record<Lang, Cv> = {
         description:
           'Guida tutti gli aspetti manageriali e tecnici di Data Engineering, Data Warehousing, Business Intelligence / Analytics e Data Management, mantenendo le infrastrutture dati allineate alle esigenze del business, e dirige e fa crescere il team interno di Data & Analytics.',
         highlights: [
-          'Progettazione e mantenimento dell’architettura della piattaforma dati (Data Lake, Data Warehouse, Lakehouse) su AWS e Databricks, con pattern batch e streaming (lambda/kappa architecture, medallion architecture)',
+          'Progettazione e mantenimento dell’architettura della piattaforma dati (Data Lake, Data Warehouse, Lakehouse) su AWS, con pattern batch e streaming (lambda/kappa architecture, medallion architecture)',
           'Guida delle scelte tecnologiche e architetturali, incluse le decisioni di build vs buy e l’acquisizione di fonti dati esterne, in base ai requisiti di business',
           'Definizione con il business della data ownership: data owner per ciascun dominio e definizioni condivise di metriche e KPI',
           'Progettazione, automazione e ottimizzazione delle pipeline dati in batch e in streaming con AWS Glue e orchestrazione; controlli di qualità dei dati e solida data governance su AWS, Amazon Redshift e MySQL Aurora',
