@@ -47,6 +47,7 @@ const SKILLS = [
   'AI Enablement',
   'SQL',
   'Python',
+  'Tableau',
 ];
 
 // Le tecnologie non si traducono: sono condivise tra le due lingue
