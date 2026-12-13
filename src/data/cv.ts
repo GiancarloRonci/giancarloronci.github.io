@@ -130,6 +130,34 @@ const SOLDO_TAGS = [
   ...new Set([...MANAGERIAL_SKILLS, 'Agile (Scrum)', ...TECHNICAL_SKILLS, ...TECH.soldo]),
 ];
 
+// Nell'esperienza da Coach i tag sono per circa il 70% soft skill e skill di front end dei dati
+// (BI e visualizzazione), per il 30% skill di data engineering
+const COACH_TAGS = [
+  // soft skill
+  'Data Strategy',
+  'Data Leadership',
+  'Coaching',
+  'Mentoring',
+  'Stakeholder Management',
+  'Communication',
+  'Data Literacy',
+  'AI Enablement',
+  // front end
+  'Business Intelligence',
+  'Data Visualization',
+  'Dashboard Design',
+  'Self-service Analytics',
+  'Tableau',
+  'Microsoft Power BI',
+  // data engineering
+  'Data Engineering',
+  'Data Warehouse',
+  'Data Modeling',
+  'Batch & Real-time Data Processing',
+  'SQL',
+  'Python',
+];
+
 export const CV: Record<Lang, Cv> = {
   en: {
     summary: [
@@ -230,6 +258,7 @@ export const CV: Record<Lang, Cv> = {
           'Data architectures, transformation processes and real-time streaming for advanced analytics and BI',
           'Machine learning and data science applied to fraud detection on financial transactions',
         ],
+        technologies: COACH_TAGS,
       },
       {
         period: 'Nov 2013 – Sep 2017',
@@ -412,6 +441,7 @@ export const CV: Record<Lang, Cv> = {
           'Architetture dati, processi di trasformazione e streaming real-time per analytics avanzati e BI',
           'Machine learning e data science applicati alla fraud detection sulle transazioni finanziarie',
         ],
+        technologies: COACH_TAGS,
       },
       {
         period: 'Nov 2013 – Set 2017',
