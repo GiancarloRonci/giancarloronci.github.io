@@ -26,6 +26,7 @@ export interface Cv {
   experience: CvEntry[];
   education: CvEntry[];
   skills: string[];
+  languages: string[];
 }
 
 const SKILLS = [
@@ -119,24 +120,20 @@ const TECH = {
 export const CV: Record<Lang, Cv> = {
   en: {
     summary: [
-      'Over 20 years of experience in data and analytics, more than 10 of them in leadership roles, across fintech and IT services: Business Intelligence, Data Warehousing, Data Engineering and Data Analytics, from both a functional and a technical perspective. Leading cross-functional teams and managing complex projects, consistently delivering high-quality, forward-thinking solutions that give business units accurate and timely insights.',
-      'The vision: integrated data ecosystems that support business growth and optimize decision-making processes, balancing strategic vision with advanced technical skills. Particular focus on scalable batch and real-time data processing platforms, automated data pipelines, data quality and governance, and self-service access to data for business users.',
+      'Over 20 years of experience in data and analytics, more than 10 of them in leadership roles, across fintech and IT services. At Soldo, a regulated fintech, leads the data function end to end as one team: data platform, data engineering, data warehousing, BI and analytics, and data management.',
+      'Experienced in setting up data ownership with the business, data quality and governance, technology choices including build vs buy, and in explaining technical trade-offs to senior management and non-technical stakeholders.',
+      'The vision: integrated data ecosystems that support business growth and optimize decision-making processes, balancing strategic vision with hands-on technical depth (SQL, Python, data modeling, cloud data platforms).',
     ],
     expertise: [
       {
-        title: 'Leadership of Data Engineering and Analytics teams',
+        title: 'Leadership of the data function',
         description:
           'Leading, coordinating and growing teams of data engineers, data analysts and BI developers, with agile methodologies and goal-oriented management, to ensure timely and accurate delivery of data solutions.',
       },
       {
-        title: 'KPIs and metrics',
+        title: 'Data Governance and Data Quality',
         description:
-          'Identifying the metrics that matter most to the business and defining the KPIs that measure them.',
-      },
-      {
-        title: 'Data and Analytics Strategy',
-        description:
-          'Designing and implementing data and BI strategies that transform business data into actionable insights and support strategic decision making.',
+          'Data ownership with business domain owners and shared definitions, data quality controls and metadata management (data models, traceability of data along the pipelines), for secure, compliant and efficient data management in a regulated fintech context.',
       },
       {
         title: 'Data infrastructure and platforms',
@@ -144,9 +141,19 @@ export const CV: Record<Lang, Cv> = {
           'Designing scalable data warehouse and lakehouse architectures on cloud platforms such as AWS, Amazon Redshift and Databricks, with batch and streaming processing on parallel and distributed engines (Redshift, Teradata, Spark), and developing efficient, automated data pipelines and ETL processes with AWS Glue for advanced data integration and analytics.',
       },
       {
-        title: 'Data Governance',
+        title: 'Senior stakeholder management and partnership with product and business',
         description:
-          'Ensuring robust data governance, data quality and metadata management (data models, quality controls, traceability of data along the pipelines), for secure, compliant and efficient data management in a regulated fintech context.',
+          'Reporting to senior management and explaining technical trade-offs in simple terms; bridging technical teams, product teams and business stakeholders, so that data exploration, analysis and visualization support strategic decisions.',
+      },
+      {
+        title: 'Data and Analytics Strategy',
+        description:
+          'Designing and implementing data and BI strategies that transform business data into actionable insights and support strategic decision making.',
+      },
+      {
+        title: 'Data for AI and Machine Learning',
+        description:
+          'Making data available and reliable for AI/ML use cases; developing machine learning models for fraud detection, churn prediction and anti-money laundering, with a focus on real-time scoring of transactions to support operational decisions.',
       },
       {
         title: 'Technical depth',
@@ -154,19 +161,14 @@ export const CV: Record<Lang, Cv> = {
           'Hands-on background from development to architecture: SQL and PL/SQL, Python and R, data warehouse modeling, ETL and BI tools such as AWS Glue, Pentaho Kettle and Tableau.',
       },
       {
-        title: 'Machine Learning and AI applied to Data Analytics',
+        title: 'KPIs and metrics',
         description:
-          'Developing machine learning models for fraud detection, churn prediction and anti-money laundering, with a focus on real-time scoring of transactions to support operational decisions.',
+          'Defining, together with business owners, the metrics that matter most to the business and the KPIs that measure them.',
       },
       {
         title: 'Broad project experience and strategic vision',
         description:
           'A background at NTT Data and Altran, on projects of all sizes and complexities, brought to companies building their data management foundations.',
-      },
-      {
-        title: 'Stakeholder management and partnership with product and business',
-        description:
-          'Reporting to senior management and bridging technical teams, product teams and business stakeholders, so that data exploration, analysis and visualization support strategic decisions.',
       },
       {
         title: 'Data-driven culture',
@@ -188,14 +190,14 @@ export const CV: Record<Lang, Cv> = {
         description:
           'Leading all managerial and technical aspects of Data Engineering, Data Warehousing, Business Intelligence / Analytics and Data Management, keeping data infrastructure aligned with business needs, and leading and growing the internal Data & Analytics team.',
         highlights: [
+          'Design and maintenance of the data platform architecture (Data Lake, Data Warehouse, Lakehouse) on AWS and Databricks, with batch and streaming patterns (lambda/kappa architecture, medallion architecture)',
+          'Leading technology and architecture choices, including build vs buy decisions and the acquisition of external data sources, based on business requirements',
+          'Set up data ownership with the business: data owners for each domain and shared definitions of metrics and KPIs',
+          'Design, automation and optimization of batch and streaming data pipelines with AWS Glue and orchestration; data quality controls and robust data governance on AWS, Amazon Redshift and MySQL Aurora',
           'Planning and evolution of the company Data Warehouse, with scalable solutions that optimize data accessibility and performance',
-          'Design and maintenance of the data platform architecture (Data Lake, Data Warehouse, Lakehouse) on AWS and Databricks',
-          'Leading the choice of technologies and architectural patterns (batch, streaming, lambda/kappa architecture, medallion architecture) based on business requirements',
-          'Identifying the metrics that matter most to the business and defining the related KPIs',
+          'Supporting the adoption of AWS AI/ML services, ensuring the availability and quality of the data needed for model training and inference',
           'Partnering with product teams, designing systems and databases that serve the core product',
           'Self-service reporting systems focused on data visualization and user experience, providing clear and actionable insights to business users through Tableau',
-          'Design, automation and optimization of batch and streaming data pipelines with AWS Glue; data quality controls and robust data governance on AWS, Amazon Redshift and MySQL Aurora',
-          'Supporting the adoption of AWS AI/ML services, ensuring the availability and quality of the data needed for model training and inference',
         ],
         technologies: TECH.soldo,
       },
@@ -296,27 +298,24 @@ export const CV: Record<Lang, Cv> = {
       },
     ],
     skills: SKILLS,
+    languages: ['Italian (native)', 'English (fluent)'],
   },
   it: {
     summary: [
-      'Oltre 20 anni di esperienza in ambito dati e analytics, di cui più di 10 in ruoli di leadership, tra fintech e servizi IT: Business Intelligence, Data Warehousing, Data Engineering e Data Analytics, sia dal punto di vista funzionale sia da quello tecnico. Guida team cross-funzionali e gestisce progetti complessi, realizzando con costanza soluzioni di qualità e orientate al futuro che forniscono alle business unit informazioni accurate e tempestive.',
-      'La visione: ecosistemi di dati integrati che sostengono la crescita del business e ottimizzano i processi decisionali, in equilibrio tra visione strategica e competenze tecniche avanzate. Attenzione particolare a piattaforme di elaborazione dati scalabili, in batch e in tempo reale, pipeline dati automatizzate, qualità e governance dei dati e accesso self-service ai dati per gli utenti di business.',
+      'Oltre 20 anni di esperienza in ambito dati e analytics, di cui più di 10 in ruoli di leadership, tra fintech e servizi IT. In Soldo, fintech regolamentata, guida la funzione dati end to end come un unico team: piattaforma dati, data engineering, data warehousing, BI e analytics, data management.',
+      'Esperienza nel definire con il business la data ownership, nella qualità e nella governance dei dati, nelle scelte tecnologiche, incluse le decisioni di build vs buy, e nello spiegare i trade-off tecnici al senior management e agli stakeholder non tecnici.',
+      'La visione: ecosistemi di dati integrati che sostengono la crescita del business e ottimizzano i processi decisionali, in equilibrio tra visione strategica e competenze tecniche dirette (SQL, Python, modellazione dei dati, piattaforme dati cloud).',
     ],
     expertise: [
       {
-        title: 'Leadership di team di Data Engineering e Analytics',
+        title: 'Leadership della funzione dati',
         description:
           'Guida, coordinamento e crescita di team di data engineer, data analyst e sviluppatori BI, con metodologie agili e gestione per obiettivi, per garantire una delivery puntuale e accurata delle soluzioni dati.',
       },
       {
-        title: 'KPI e metriche',
+        title: 'Data Governance e Data Quality',
         description:
-          'Individuazione delle metriche più significative per il business e definizione dei KPI che le misurano.',
-      },
-      {
-        title: 'Strategia dati e analytics',
-        description:
-          'Progettazione e implementazione di strategie dati e BI che trasformano i dati di business in informazioni utili all’azione e supportano le decisioni strategiche.',
+          'Data ownership con i responsabili di business di ciascun dominio e definizioni condivise, controlli di qualità dei dati e gestione dei metadati (modelli dati, tracciabilità dei dati lungo le pipeline), per una gestione dei dati sicura, conforme ed efficiente in un contesto fintech regolamentato.',
       },
       {
         title: 'Infrastrutture e piattaforme dati',
@@ -324,9 +323,19 @@ export const CV: Record<Lang, Cv> = {
           'Progettazione di architetture di data warehouse e lakehouse scalabili su piattaforme cloud come AWS, Amazon Redshift e Databricks, con elaborazione in batch e in streaming su motori paralleli e distribuiti (Redshift, Teradata, Spark), e sviluppo di pipeline dati e processi ETL efficienti e automatizzati con AWS Glue per l’integrazione avanzata dei dati e per gli analytics.',
       },
       {
-        title: 'Data Governance',
+        title: 'Gestione degli stakeholder senior e collaborazione con prodotto e business',
         description:
-          'Solida data governance, data quality e gestione dei metadati (modelli dati, controlli di qualità, tracciabilità dei dati lungo le pipeline), per una gestione dei dati sicura, conforme ed efficiente in un contesto fintech regolamentato.',
+          'Reporting al senior management, spiegando in modo semplice i trade-off tecnici; raccordo tra team tecnici, team di prodotto e stakeholder di business, perché esplorazione, analisi e visualizzazione dei dati supportino le decisioni strategiche.',
+      },
+      {
+        title: 'Strategia dati e analytics',
+        description:
+          'Progettazione e implementazione di strategie dati e BI che trasformano i dati di business in informazioni utili all’azione e supportano le decisioni strategiche.',
+      },
+      {
+        title: 'Dati per AI e Machine Learning',
+        description:
+          'Dati disponibili e affidabili per i casi d’uso di AI/ML; sviluppo di modelli di machine learning per fraud detection, churn prediction e antiriciclaggio, con un’attenzione particolare allo scoring in tempo reale delle transazioni a supporto delle decisioni operative.',
       },
       {
         title: 'Competenze tecniche',
@@ -334,19 +343,14 @@ export const CV: Record<Lang, Cv> = {
           'Esperienza diretta dallo sviluppo all’architettura: SQL e PL/SQL, Python e R, modellazione del data warehouse, strumenti ETL e BI come AWS Glue, Pentaho Kettle e Tableau.',
       },
       {
-        title: 'Machine Learning e AI applicati alla Data Analytics',
+        title: 'KPI e metriche',
         description:
-          'Sviluppo di modelli di machine learning per fraud detection, churn prediction e antiriciclaggio, con un’attenzione particolare allo scoring in tempo reale delle transazioni a supporto delle decisioni operative.',
+          'Definizione, insieme ai responsabili di business, delle metriche più significative per il business e dei KPI che le misurano.',
       },
       {
         title: 'Esperienza su progetti eterogenei e visione strategica',
         description:
           'Un percorso in NTT Data e Altran, su progetti di ogni dimensione e complessità, messo a disposizione delle aziende che costruiscono le basi del proprio data management.',
-      },
-      {
-        title: 'Stakeholder management e collaborazione con prodotto e business',
-        description:
-          'Reporting al senior management e raccordo tra team tecnici, team di prodotto e stakeholder di business, perché esplorazione, analisi e visualizzazione dei dati supportino le decisioni strategiche.',
       },
       {
         title: 'Cultura data-driven',
@@ -368,14 +372,14 @@ export const CV: Record<Lang, Cv> = {
         description:
           'Guida tutti gli aspetti manageriali e tecnici di Data Engineering, Data Warehousing, Business Intelligence / Analytics e Data Management, mantenendo le infrastrutture dati allineate alle esigenze del business, e dirige e fa crescere il team interno di Data & Analytics.',
         highlights: [
+          'Progettazione e mantenimento dell’architettura della piattaforma dati (Data Lake, Data Warehouse, Lakehouse) su AWS e Databricks, con pattern batch e streaming (lambda/kappa architecture, medallion architecture)',
+          'Guida delle scelte tecnologiche e architetturali, incluse le decisioni di build vs buy e l’acquisizione di fonti dati esterne, in base ai requisiti di business',
+          'Definizione con il business della data ownership: data owner per ciascun dominio e definizioni condivise di metriche e KPI',
+          'Progettazione, automazione e ottimizzazione delle pipeline dati in batch e in streaming con AWS Glue e orchestrazione; controlli di qualità dei dati e solida data governance su AWS, Amazon Redshift e MySQL Aurora',
           'Pianificazione ed evoluzione del Data Warehouse aziendale, con soluzioni scalabili che ottimizzano accessibilità dei dati e prestazioni',
-          'Progettazione e mantenimento dell’architettura della piattaforma dati (Data Lake, Data Warehouse, Lakehouse) su AWS e Databricks',
-          'Guida nella scelta delle tecnologie e dei pattern architetturali (batch, streaming, lambda/kappa architecture, medallion architecture) in base ai requisiti di business',
-          'Individuazione delle metriche più significative per il business e definizione dei relativi KPI',
+          'Supporto all’adozione di servizi AWS AI/ML, garantendo la disponibilità e la qualità dei dati necessari all’addestramento e all’inferenza dei modelli',
           'Collaborazione con i team di prodotto, con la progettazione di sistemi e database a disposizione del core product',
           'Sistemi di reportistica self-service incentrati su data visualization e user experience, per dare agli utenti di business informazioni chiare e utili all’azione tramite Tableau',
-          'Progettazione, automazione e ottimizzazione delle pipeline dati in batch e in streaming con AWS Glue; controlli di qualità dei dati e solida data governance su AWS, Amazon Redshift e MySQL Aurora',
-          'Supporto all’adozione di servizi AWS AI/ML, garantendo la disponibilità e la qualità dei dati necessari all’addestramento e all’inferenza dei modelli',
         ],
         technologies: TECH.soldo,
       },
@@ -476,5 +480,6 @@ export const CV: Record<Lang, Cv> = {
       },
     ],
     skills: SKILLS,
+    languages: ['Italiano (madrelingua)', 'Inglese (fluente)'],
   },
 };

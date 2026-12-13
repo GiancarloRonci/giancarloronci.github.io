@@ -62,6 +62,9 @@ const blogUrl = new URL(lang === 'it' ? '/it/' : '/', Astro.site).href;
   <h2>{t.cv.education}</h2>
   <CareerList entries={cv.education} />
 
+  <h2>{t.cv.languages}</h2>
+  <p>{cv.languages.join(' · ')}</p>
+
   <div class="no-print">
     <h2>{t.cv.contact}</h2>
     <ul>
