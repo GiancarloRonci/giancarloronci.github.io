@@ -29,26 +29,32 @@ export interface Cv {
   languages: string[];
 }
 
-const SKILLS = [
+// Negli elenchi gli skill manageriali vengono prima di quelli tecnici
+const MANAGERIAL_SKILLS = [
   'Data Strategy',
   'Data Leadership',
   'Stakeholder Management',
   'Data Management',
+  'Data Governance',
+  'AI Enablement',
+];
+
+const TECHNICAL_SKILLS = [
   'Data Warehouse',
   'Data Engineering',
   'Batch & Real-time Data Processing',
   'Cloud Data Platforms',
-  'Data Governance',
   'Data Quality',
   'Metadata Management',
-  'Self-service Analytics',
   'Business Intelligence',
+  'Self-service Analytics',
   'Advanced Analytics',
-  'AI Enablement',
   'SQL',
   'Python',
   'Tableau',
 ];
+
+const SKILLS = [...MANAGERIAL_SKILLS, ...TECHNICAL_SKILLS];
 
 // Le tecnologie non si traducono: sono condivise tra le due lingue
 const TECH = {
@@ -118,8 +124,11 @@ const TECH = {
   ],
 };
 
-// Nell'esperienza Soldo i tag mostrano anche le competenze generali (SKILLS), senza doppioni
-const SOLDO_TAGS = [...TECH.soldo, ...SKILLS.filter((skill) => !TECH.soldo.includes(skill))];
+// Nell'esperienza Soldo i tag mostrano anche le competenze generali, senza doppioni:
+// prima gli skill manageriali (con il metodo Agile), poi quelli tecnici, poi gli strumenti
+const SOLDO_TAGS = [
+  ...new Set([...MANAGERIAL_SKILLS, 'Agile (Scrum)', ...TECHNICAL_SKILLS, ...TECH.soldo]),
+];
 
 export const CV: Record<Lang, Cv> = {
   en: {
