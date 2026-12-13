@@ -118,6 +118,9 @@ const TECH = {
   ],
 };
 
+// Nell'esperienza Soldo i tag mostrano anche le competenze generali (SKILLS), senza doppioni
+const SOLDO_TAGS = [...TECH.soldo, ...SKILLS.filter((skill) => !TECH.soldo.includes(skill))];
+
 export const CV: Record<Lang, Cv> = {
   en: {
     summary: [
@@ -200,7 +203,7 @@ export const CV: Record<Lang, Cv> = {
           'Partnering with product teams, designing systems and databases that serve the core product',
           'Self-service reporting systems focused on data visualization and user experience, providing clear and actionable insights to business users through Tableau',
         ],
-        technologies: TECH.soldo,
+        technologies: SOLDO_TAGS,
       },
       {
         period: 'Sep 2018 – Present',
@@ -382,7 +385,7 @@ export const CV: Record<Lang, Cv> = {
           'Collaborazione con i team di prodotto, con la progettazione di sistemi e database a disposizione del core product',
           'Sistemi di reportistica self-service incentrati su data visualization e user experience, per dare agli utenti di business informazioni chiare e utili all’azione tramite Tableau',
         ],
-        technologies: TECH.soldo,
+        technologies: SOLDO_TAGS,
       },
       {
         period: 'Set 2018 – Oggi',
