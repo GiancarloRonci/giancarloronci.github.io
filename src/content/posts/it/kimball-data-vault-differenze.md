@@ -68,47 +68,62 @@ Per Rossi l’hub, `hub_cliente`, ha una riga sola, che il trasloco non tocca:
 
 | cliente_hk | codice_cliente | load_date | fonte |
 | --- | --- | --- | --- |
-| a1f… | C042 | 2025-01-01 | CRM |
+| 783… | C042 | 2025-01-01 | CRM |
 
 Nel satellite alimentato dal CRM, `sat_cliente_crm`, le righe sono due:
 
 | cliente_hk | load_date | nome | citta |
 | --- | --- | --- | --- |
-| a1f… | 2025-01-01 | Rossi | Milano |
-| a1f… | 2026-03-10 | Rossi | Torino |
+| 783… | 2025-01-01 | Rossi | Milano |
+| 783… | 2026-03-10 | Rossi | Torino |
 
 In quello dell’e-commerce, `sat_cliente_ecommerce`, dove nessuno ha aggiornato il profilo, ne troviamo ancora una:
 
 | cliente_hk | load_date | nome | citta |
 | --- | --- | --- | --- |
-| a1f… | 2025-02-14 | M. Rossi | Milano |
+| 783… | 2025-02-14 | M. Rossi | Milano |
 
 Mancano gli ordini. Anche loro hanno un hub, `hub_ordine`, con il solo numero d’ordine:
 
 | ordine_hk | numero_ordine | load_date | fonte |
 | --- | --- | --- | --- |
-| 7c2… | O-1001 | 2026-03-05 | E-commerce |
-| e90… | O-1002 | 2026-03-20 | E-commerce |
+| 654… | O-1001 | 2026-03-05 | E-commerce |
+| 7a6… | O-1002 | 2026-03-20 | E-commerce |
 
 Chi ha fatto quale ordine lo dice il link, `link_ordine_cliente`, che mette in relazione le chiavi dei due hub:
 
 | ordine_cliente_hk | ordine_hk | cliente_hk | load_date | fonte |
 | --- | --- | --- | --- | --- |
-| 3b8… | 7c2… | a1f… | 2026-03-05 | E-commerce |
-| d41… | e90… | a1f… | 2026-03-20 | E-commerce |
+| 8be… | 654… | 783… | 2026-03-05 | E-commerce |
+| 89f… | 7a6… | 783… | 2026-03-20 | E-commerce |
 
 Data e importo stanno nel satellite dell’ordine, `sat_ordine`:
 
 | ordine_hk | load_date | data_ordine | importo |
 | --- | --- | --- | --- |
-| 7c2… | 2026-03-05 | 2026-03-05 | 100 |
-| e90… | 2026-03-20 | 2026-03-20 | 200 |
+| 654… | 2026-03-05 | 2026-03-05 | 100 |
+| 7a6… | 2026-03-20 | 2026-03-20 | 200 |
 
-Per leggere il tutto si seguono le chiavi: `a1f…` è Rossi, nel link compare accanto a due ordini, e nel satellite di quegli ordini si trovano i 100 e i 200 euro. Lo star schema se la cavava con due tabelle, qui siamo a sei. Si noti anche che il link punta al cliente e basta: a differenza della tabella dei fatti di prima, da nessuna parte c’è scritto in quale città abitasse Rossi al momento dell’ordine.
+Per leggere il tutto si seguono le chiavi: `783…` è Rossi, nel link compare accanto a due ordini, e nel satellite di quegli ordini si trovano i 100 e i 200 euro. Lo star schema se la cavava con due tabelle, qui siamo a sei. Si noti anche che il link punta al cliente e basta: a differenza della tabella dei fatti di prima, da nessuna parte c’è scritto in quale città abitasse Rossi al momento dell’ordine.
 
 La cosa che all’inizio spiazza chi viene da Kimball è che il modello contiene due città diverse per lo stesso cliente e non segnala nessun errore. È voluto. Il raw vault registra quello che ogni fonte ha mandato e quando è arrivato; stabilire chi ha ragione spetta a uno strato successivo, il business vault, oppure direttamente ai data mart.
 
-C’è poi un dettaglio tecnico che ha conseguenze pratiche. Nel Data Vault 2.0 le chiavi come `cliente_hk` sono hash calcolati a partire dalla chiave di business, quindi il job che carica un satellite può ricavarsele da solo senza aspettare l’hub. Con molte fonti, poter caricare tutto in parallelo fa una bella differenza sulla finestra notturna. E siccome le tabelle si caricano solo in inserimento, un job fallito a metà è anche più semplice da rilanciare.
+## Da dove viene quel 783…
+
+Nelle tabelle qui sopra Rossi è identificato da `783…`, che non è un numero assegnato da qualcuno. È il risultato di un calcolo fatto sul suo codice cliente:
+
+```sql
+SELECT MD5('C042');
+-- 7833727b1c913e4a56ea225540682c46
+```
+
+Una funzione di hash come MD5 prende un testo qualsiasi e restituisce una stringa di lunghezza fissa. Lo stesso testo dà sempre lo stesso risultato, su qualunque macchina e in qualunque momento. Nel Data Vault 2.0 le chiavi `_hk` (sta per hash key) si ottengono così: si prende la chiave di business, cioè il codice con cui l’azienda riconosce quel cliente, e la si passa alla funzione. Per i link si uniscono le chiavi coinvolte: `8be…` è l’hash di `O-1001||C042`.
+
+Per capire a che cosa serve conviene tornare allo star schema, dove Rossi aveva le chiavi 1 e 2. Quei numeri li assegna il data warehouse in ordine di arrivo, e dal codice C042 non si possono dedurre. Il job che carica gli ordini deve quindi aspettare che la dimensione cliente sia pronta, e poi andarci a cercare il numero giusto. Con l’hash non c’è niente da cercare. Il job del CRM, quello dell’e-commerce e quello degli ordini leggono tutti C042, calcolano ciascuno per conto proprio `783…` e scrivono nelle rispettive tabelle, anche nello stesso momento. Al momento del join le chiavi coincidono.
+
+Con molte fonti, poter caricare tutto in parallelo fa una bella differenza sulla finestra notturna. E siccome le tabelle si caricano solo in inserimento, un job fallito a metà è anche più semplice da rilanciare.
+
+Bisogna però stare attenti a come arriva il codice. Per la funzione `C042`, `c042` e `C042` con uno spazio in fondo sono tre testi diversi e producono tre hash che non si somigliano per niente. Rossi diventerebbe tre clienti. Per questo, prima del calcolo, si puliscono gli spazi e si porta tutto in maiuscolo, con la stessa regola in ogni caricamento. In teoria anche due codici diversi potrebbero dare lo stesso hash; con i volumi di un data warehouse è un’eventualità remotissima, e chi vuole stare più tranquillo usa una funzione con un risultato più lungo, come SHA-256.
 
 ## Rifacciamo la prima domanda
 

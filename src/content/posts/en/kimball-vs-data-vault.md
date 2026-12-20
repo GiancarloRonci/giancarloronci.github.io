@@ -68,47 +68,62 @@ For Rossi, the hub, `hub_customer`, has a single row, which the move does not to
 
 | customer_hk | customer_code | load_date | source |
 | --- | --- | --- | --- |
-| a1f… | C042 | 2025-01-01 | CRM |
+| 783… | C042 | 2025-01-01 | CRM |
 
 The satellite fed by the CRM, `sat_customer_crm`, has two:
 
 | customer_hk | load_date | name | city |
 | --- | --- | --- | --- |
-| a1f… | 2025-01-01 | Rossi | Milan |
-| a1f… | 2026-03-10 | Rossi | Turin |
+| 783… | 2025-01-01 | Rossi | Milan |
+| 783… | 2026-03-10 | Rossi | Turin |
 
 The e-commerce one, `sat_customer_ecommerce`, where nobody has updated the profile, still has one:
 
 | customer_hk | load_date | name | city |
 | --- | --- | --- | --- |
-| a1f… | 2025-02-14 | M. Rossi | Milan |
+| 783… | 2025-02-14 | M. Rossi | Milan |
 
 The orders are still missing. They have a hub too, `hub_order`, with just the order number:
 
 | order_hk | order_number | load_date | source |
 | --- | --- | --- | --- |
-| 7c2… | O-1001 | 2026-03-05 | E-commerce |
-| e90… | O-1002 | 2026-03-20 | E-commerce |
+| 654… | O-1001 | 2026-03-05 | E-commerce |
+| 7a6… | O-1002 | 2026-03-20 | E-commerce |
 
 Who placed which order is recorded in the link, `link_order_customer`, which relates the keys of the two hubs:
 
 | order_customer_hk | order_hk | customer_hk | load_date | source |
 | --- | --- | --- | --- | --- |
-| 3b8… | 7c2… | a1f… | 2026-03-05 | E-commerce |
-| d41… | e90… | a1f… | 2026-03-20 | E-commerce |
+| 8be… | 654… | 783… | 2026-03-05 | E-commerce |
+| 89f… | 7a6… | 783… | 2026-03-20 | E-commerce |
 
 Date and amount are in the order satellite, `sat_order`:
 
 | order_hk | load_date | order_date | amount |
 | --- | --- | --- | --- |
-| 7c2… | 2026-03-05 | 2026-03-05 | 100 |
-| e90… | 2026-03-20 | 2026-03-20 | 200 |
+| 654… | 2026-03-05 | 2026-03-05 | 100 |
+| 7a6… | 2026-03-20 | 2026-03-20 | 200 |
 
-To read it all, you follow the keys: `a1f…` is Rossi, it appears in the link next to two orders, and the satellite for those orders holds the 100 and the 200 euros. The star schema got by with two tables, here we are at six. Note also that the link points to the customer and nothing more: unlike the fact table above, nothing here says which city Rossi was living in when they placed the order.
+To read it all, you follow the keys: `783…` is Rossi, it appears in the link next to two orders, and the satellite for those orders holds the 100 and the 200 euros. The star schema got by with two tables, here we are at six. Note also that the link points to the customer and nothing more: unlike the fact table above, nothing here says which city Rossi was living in when they placed the order.
 
 What tends to throw people coming from Kimball is that the model holds two different cities for the same customer and does not complain. That is intentional. The raw vault records what each source sent and when it arrived; working out who is right is left to a later layer, the business vault, or to the data marts themselves.
 
-There is also a technical detail with practical consequences. In Data Vault 2.0, keys such as `customer_hk` are hashes computed from the business key, so the job loading a satellite can work them out by itself without waiting for the hub. With many sources, being able to load everything in parallel makes a real difference to the nightly window. And since tables are insert-only, a job that fails halfway is also easier to rerun.
+## Where that 783… comes from
+
+In the tables above Rossi is identified by `783…`, which is not a number somebody assigned. It is the result of a calculation on their customer code:
+
+```sql
+SELECT MD5('C042');
+-- 7833727b1c913e4a56ea225540682c46
+```
+
+A hash function such as MD5 takes any text and returns a string of fixed length. The same text always gives the same result, on any machine and at any time. In Data Vault 2.0 the `_hk` keys (short for hash key) are produced this way: you take the business key, meaning the code the company uses to recognise that customer, and pass it to the function. For links you join the keys involved: `8be…` is the hash of `O-1001||C042`.
+
+To see what this is for, it helps to go back to the star schema, where Rossi had keys 1 and 2. The data warehouse hands out those numbers in order of arrival, and you cannot work them out from code C042. So the job that loads the orders has to wait until the customer dimension is ready, and then look up the right number in it. With a hash there is nothing to look up. The CRM job, the e-commerce job and the orders job all read C042, each works out `783…` on its own, and they write to their respective tables, even at the same moment. When the time comes to join, the keys match.
+
+With many sources, being able to load everything in parallel makes a real difference to the nightly window. And since tables are insert-only, a job that fails halfway is also easier to rerun.
+
+You do have to be careful about how the code arrives, though. To the function, `C042`, `c042` and `C042` with a trailing space are three different texts, and they produce three hashes that look nothing like each other. Rossi would become three customers. That is why, before the calculation, you trim the spaces and convert everything to upper case, with the same rule in every load. In theory two different codes could also give the same hash; at data warehouse volumes this is extremely unlikely, and anyone who wants extra reassurance uses a function with a longer result, such as SHA-256.
 
 ## Asking the first question again
 
