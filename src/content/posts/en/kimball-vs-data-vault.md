@@ -64,26 +64,47 @@ Dan Linstedt, who created Data Vault, separates what rarely changes in a company
 
 So business keys go into hubs, which contain practically nothing else. Relationships between keys, such as “this order belongs to this customer”, go into links. Everything else, meaning the attributes and their history, goes into satellites, and you generally create at least one for each source system.
 
-For Rossi, the hub has a single row, which the move does not touch:
+For Rossi, the hub, `hub_customer`, has a single row, which the move does not touch:
 
 | customer_hk | customer_code | load_date | source |
 | --- | --- | --- | --- |
 | a1f… | C042 | 2025-01-01 | CRM |
 
-The satellite fed by the CRM has two:
+The satellite fed by the CRM, `sat_customer_crm`, has two:
 
 | customer_hk | load_date | name | city |
 | --- | --- | --- | --- |
 | a1f… | 2025-01-01 | Rossi | Milan |
 | a1f… | 2026-03-10 | Rossi | Turin |
 
-The e-commerce one, where nobody has updated the profile, still has one:
+The e-commerce one, `sat_customer_ecommerce`, where nobody has updated the profile, still has one:
 
 | customer_hk | load_date | name | city |
 | --- | --- | --- | --- |
 | a1f… | 2025-02-14 | M. Rossi | Milan |
 
-To complete the picture we would need the order hub, the link between orders and customers, and a satellite with date and amount. I will skip them, since the structure is always the same.
+The orders are still missing. They have a hub too, `hub_order`, with just the order number:
+
+| order_hk | order_number | load_date | source |
+| --- | --- | --- | --- |
+| 7c2… | O-1001 | 2026-03-05 | E-commerce |
+| e90… | O-1002 | 2026-03-20 | E-commerce |
+
+Who placed which order is recorded in the link, `link_order_customer`, which relates the keys of the two hubs:
+
+| order_customer_hk | order_hk | customer_hk | load_date | source |
+| --- | --- | --- | --- | --- |
+| 3b8… | 7c2… | a1f… | 2026-03-05 | E-commerce |
+| d41… | e90… | a1f… | 2026-03-20 | E-commerce |
+
+Date and amount are in the order satellite, `sat_order`:
+
+| order_hk | load_date | order_date | amount |
+| --- | --- | --- | --- |
+| 7c2… | 2026-03-05 | 2026-03-05 | 100 |
+| e90… | 2026-03-20 | 2026-03-20 | 200 |
+
+To read it all, you follow the keys: `a1f…` is Rossi, it appears in the link next to two orders, and the satellite for those orders holds the 100 and the 200 euros. The star schema got by with two tables, here we are at six. Note also that the link points to the customer and nothing more: unlike the fact table above, nothing here says which city Rossi was living in when they placed the order.
 
 What tends to throw people coming from Kimball is that the model holds two different cities for the same customer and does not complain. That is intentional. The raw vault records what each source sent and when it arrived; working out who is right is left to a later layer, the business vault, or to the data marts themselves.
 

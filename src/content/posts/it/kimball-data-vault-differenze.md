@@ -64,26 +64,47 @@ Dan Linstedt, che ha ideato il Data Vault, separa quello che in azienda cambia p
 
 Le chiavi di business finiscono quindi negli hub, che contengono praticamente solo quelle. Le relazioni tra chiavi, per esempio “questo ordine è di questo cliente”, stanno nei link. Tutto il resto, cioè gli attributi con la loro storia, sta nei satelliti, e in genere se ne crea almeno uno per ciascun sistema di origine.
 
-Per Rossi l’hub ha una riga sola, che il trasloco non tocca:
+Per Rossi l’hub, `hub_cliente`, ha una riga sola, che il trasloco non tocca:
 
 | cliente_hk | codice_cliente | load_date | fonte |
 | --- | --- | --- | --- |
 | a1f… | C042 | 2025-01-01 | CRM |
 
-Nel satellite alimentato dal CRM le righe sono due:
+Nel satellite alimentato dal CRM, `sat_cliente_crm`, le righe sono due:
 
 | cliente_hk | load_date | nome | citta |
 | --- | --- | --- | --- |
 | a1f… | 2025-01-01 | Rossi | Milano |
 | a1f… | 2026-03-10 | Rossi | Torino |
 
-In quello dell’e-commerce, dove nessuno ha aggiornato il profilo, ne troviamo ancora una:
+In quello dell’e-commerce, `sat_cliente_ecommerce`, dove nessuno ha aggiornato il profilo, ne troviamo ancora una:
 
 | cliente_hk | load_date | nome | citta |
 | --- | --- | --- | --- |
 | a1f… | 2025-02-14 | M. Rossi | Milano |
 
-Per completare il quadro servirebbero l’hub degli ordini, il link tra ordini e clienti e un satellite con data e importo. Li risparmio, la struttura è sempre quella.
+Mancano gli ordini. Anche loro hanno un hub, `hub_ordine`, con il solo numero d’ordine:
+
+| ordine_hk | numero_ordine | load_date | fonte |
+| --- | --- | --- | --- |
+| 7c2… | O-1001 | 2026-03-05 | E-commerce |
+| e90… | O-1002 | 2026-03-20 | E-commerce |
+
+Chi ha fatto quale ordine lo dice il link, `link_ordine_cliente`, che mette in relazione le chiavi dei due hub:
+
+| ordine_cliente_hk | ordine_hk | cliente_hk | load_date | fonte |
+| --- | --- | --- | --- | --- |
+| 3b8… | 7c2… | a1f… | 2026-03-05 | E-commerce |
+| d41… | e90… | a1f… | 2026-03-20 | E-commerce |
+
+Data e importo stanno nel satellite dell’ordine, `sat_ordine`:
+
+| ordine_hk | load_date | data_ordine | importo |
+| --- | --- | --- | --- |
+| 7c2… | 2026-03-05 | 2026-03-05 | 100 |
+| e90… | 2026-03-20 | 2026-03-20 | 200 |
+
+Per leggere il tutto si seguono le chiavi: `a1f…` è Rossi, nel link compare accanto a due ordini, e nel satellite di quegli ordini si trovano i 100 e i 200 euro. Lo star schema se la cavava con due tabelle, qui siamo a sei. Si noti anche che il link punta al cliente e basta: a differenza della tabella dei fatti di prima, da nessuna parte c’è scritto in quale città abitasse Rossi al momento dell’ordine.
 
 La cosa che all’inizio spiazza chi viene da Kimball è che il modello contiene due città diverse per lo stesso cliente e non segnala nessun errore. È voluto. Il raw vault registra quello che ogni fonte ha mandato e quando è arrivato; stabilire chi ha ragione spetta a uno strato successivo, il business vault, oppure direttamente ai data mart.
 
