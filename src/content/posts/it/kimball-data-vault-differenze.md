@@ -12,11 +12,17 @@ updated: 2026-12-20
 draft: false
 ---
 
-Prendiamo un cliente, Rossi, che abita a Milano. Il 5 marzo fa un ordine da 100 euro, il 10 si trasferisce a Torino e il 20 ne fa un altro da 200. A fine mese qualcuno chiede quanto abbiamo venduto a Milano.
+Prendiamo un cliente, Rossi, che abita a Milano. Il 5 marzo fa un ordine da 100 euro, il 10 si trasferisce a Torino e il 20 ne fa un altro da 200. Il CRM registra subito il nuovo indirizzo, l’e-commerce continua a darlo a Milano.
 
-Sembra una domanda banale, e con un buon modello lo è. Le cose si complicano quando il CRM dice che Rossi abita a Torino mentre l’e-commerce lo dà ancora a Milano, oppure quando due anni dopo un revisore vuole sapere che cosa risultava nei sistemi in quel momento.
+Su questa storia, prima o poi, in azienda arrivano tre domande:
 
-Userò questo caso per tutto l’articolo, perché la differenza tra Kimball e Data Vault si capisce molto meglio guardando le stesse righe nei due modelli che confrontando le definizioni. In sintesi, il modello dimensionale di Kimball nasce per rendere facile la prima domanda. Il Data Vault si occupa soprattutto delle altre due, e lascia a qualcun altro il compito di rendere i dati comodi da leggere.
+1. **Quanto abbiamo venduto a Milano a marzo?** La fa chi legge i report.
+2. **Rossi abita a Milano o a Torino, visto che i due sistemi non concordano?** Tocca a chi deve integrare i dati.
+3. **Che cosa risultava nei sistemi in quel momento?** La fa un revisore, magari due anni dopo.
+
+Il modello dimensionale di Kimball nasce per rendere facile la prima. Il Data Vault si occupa soprattutto della seconda e della terza: conserva quello che ha detto ciascun sistema e quando l’ha detto, e lascia a qualcun altro il compito di rendere i dati comodi da leggere.
+
+Userò questo caso per tutto l’articolo, perché la differenza si capisce molto meglio guardando le stesse righe nei due modelli che confrontando le definizioni.
 
 ## Lo stesso cliente in uno star schema
 
@@ -83,7 +89,7 @@ La cosa che all’inizio spiazza chi viene da Kimball è che il modello contiene
 
 C’è poi un dettaglio tecnico che ha conseguenze pratiche. Nel Data Vault 2.0 le chiavi come `cliente_hk` sono hash calcolati a partire dalla chiave di business, quindi il job che carica un satellite può ricavarsele da solo senza aspettare l’hub. Con molte fonti, poter caricare tutto in parallelo fa una bella differenza sulla finestra notturna. E siccome le tabelle si caricano solo in inserimento, un job fallito a metà è anche più semplice da rilanciare.
 
-## Rifacciamo la domanda di prima
+## Rifacciamo la prima domanda
 
 Per sapere quanto abbiamo venduto per città partendo dal Data Vault bisogna ricostruire i periodi di validità e rimettere insieme i pezzi:
 
@@ -130,7 +136,7 @@ Ad aprile salta fuori che Rossi si era trasferito il 1° marzo e non il 10. L’
 
 Nello star schema si correggono le date delle due righe della dimensione e si riaggancia l’ordine del 5 marzo alla chiave 2. Da quel momento il report di marzo mostra numeri diversi da quelli già presentati, e se qualcuno chiede perché, il modello da solo non lo sa dire.
 
-Nel satellite del CRM arriva invece una riga in più, caricata ad aprile, con la data di trasferimento corretta. Ricostruendo il data mart i numeri si sistemano, ma la situazione com’era nota il 31 marzo si può ancora ricavare, perché le righe vecchie non sono state toccate.
+Nel satellite del CRM arriva invece una riga in più, caricata ad aprile, con la data di trasferimento corretta. Ricostruendo il data mart i numeri si sistemano, ma la situazione com’era nota il 31 marzo si può ancora ricavare (è la terza domanda, quella del revisore), perché le righe vecchie non sono state toccate.
 
 Quanto conti dipende dal settore. Per molte aziende basta il numero giusto, e nessuno tornerà a chiedere quello di prima. Una banca o un’assicurazione, che quel numero magari l’ha già comunicato a un’autorità, la vede diversamente.
 

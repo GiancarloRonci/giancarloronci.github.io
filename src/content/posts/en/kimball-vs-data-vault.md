@@ -12,11 +12,17 @@ updated: 2026-12-20
 draft: false
 ---
 
-Take a customer, Rossi, who lives in Milan. On 5 March they place an order for 100 euros, on the 10th they move to Turin, and on the 20th they place another one for 200. At the end of the month someone asks how much we sold in Milan.
+Take a customer, Rossi, who lives in Milan. On 5 March they place an order for 100 euros, on the 10th they move to Turin, and on the 20th they place another one for 200. The CRM records the new address straight away, while the e-commerce platform still has them in Milan.
 
-It sounds like a trivial question, and with a decent model it is. Things get harder when the CRM says Rossi lives in Turin while the e-commerce platform still has them in Milan, or when an auditor turns up two years later and wants to know what the systems were showing at the time.
+Sooner or later, this story raises three questions in the company:
 
-I will use this case for the whole article, because the difference between Kimball and Data Vault is much easier to grasp by looking at the same rows in both models than by comparing definitions. In short, Kimball’s dimensional model was designed to make the first question easy. Data Vault mostly deals with the other two, and leaves the job of making data pleasant to read to something else.
+1. **How much did we sell in Milan in March?** This comes from the people who read the reports.
+2. **Does Rossi live in Milan or in Turin, given that the two systems disagree?** This one lands on whoever has to integrate the data.
+3. **What were the systems showing at the time?** An auditor asks this, possibly two years later.
+
+Kimball’s dimensional model was designed to make the first one easy. Data Vault mostly deals with the second and the third: it keeps what each system said and when it said it, and leaves the job of making data pleasant to read to something else.
+
+I will use this case for the whole article, because the difference is much easier to grasp by looking at the same rows in both models than by comparing definitions.
 
 ## The same customer in a star schema
 
@@ -83,7 +89,7 @@ What tends to throw people coming from Kimball is that the model holds two diffe
 
 There is also a technical detail with practical consequences. In Data Vault 2.0, keys such as `customer_hk` are hashes computed from the business key, so the job loading a satellite can work them out by itself without waiting for the hub. With many sources, being able to load everything in parallel makes a real difference to the nightly window. And since tables are insert-only, a job that fails halfway is also easier to rerun.
 
-## Asking the same question again
+## Asking the first question again
 
 To get sales by city out of the Data Vault, you have to rebuild the validity periods and put the pieces back together:
 
@@ -130,7 +136,7 @@ In April it turns out that Rossi had moved on 1 March, not on the 10th. The orde
 
 In the star schema you fix the dates on the two dimension rows and repoint the 5 March order to key 2. From then on the March report shows different numbers from the ones already presented, and if someone asks why, the model alone cannot tell them.
 
-In the CRM satellite, on the other hand, one more row arrives, loaded in April, with the correct date of the move. Rebuilding the data mart puts the numbers right, but the situation as it was known on 31 March can still be worked out, because the old rows have not been touched.
+In the CRM satellite, on the other hand, one more row arrives, loaded in April, with the correct date of the move. Rebuilding the data mart puts the numbers right, but the situation as it was known on 31 March can still be worked out (the third question, the auditor’s), because the old rows have not been touched.
 
 How much this matters depends on the industry. For many companies the right number is enough, and nobody will ever ask for the previous one. A bank or an insurer, which may already have reported that number to an authority, sees it differently.
 
