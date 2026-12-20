@@ -158,13 +158,58 @@ Una query così non andrebbe mai chiesta a un analista. Hub, link e satelliti so
 
 ## Poi arriva una fonte nuova
 
-Fin qui Kimball sembra vincere facile. Supponiamo però che l’azienda compri un programma fedeltà, con i suoi dati sui clienti: livello, punti e una terza versione della città.
+Fin qui Kimball sembra vincere facile. Supponiamo però che il 1° aprile l’azienda attivi un programma fedeltà, gestito da un software nuovo con una propria anagrafica. Per Rossi manda questa riga:
 
-Nello star schema bisogna mettere mano a `dim_cliente`. Si aggiungono le colonne, si modifica l’ETL, si decide subito quale città prevale e poi si controlla che i report esistenti non si siano rotti. Se le fonti sono tre o quattro è ordinaria amministrazione. Se sono trenta, e ci lavorano più team, quella dimensione diventa un collo di bottiglia e ogni modifica va messa in coda.
+| codice_cliente | livello | punti | citta |
+| --- | --- | --- | --- |
+| C042 | Oro | 320 | Moncalieri |
 
-Nel Data Vault si crea `sat_cliente_fedelta` e il resto rimane com’era, caricamenti compresi.
+Il marketing vuole vedere le vendite per livello fedeltà, quindi questi dati devono entrare nel data warehouse. E adesso le città di Rossi sono tre: Torino per il CRM, Milano per l’e-commerce, Moncalieri per il programma fedeltà.
 
-Questo è l’argomento che si sente più spesso a favore del Data Vault, ed è corretto, ma di solito si tralascia una condizione: il programma fedeltà deve conoscere il codice C042. Se identifica le persone con l’e-mail, qualcuno deve costruire la corrispondenza tra e-mail e codici cliente, con tutti i casi sporchi che ne derivano. Nel Data Vault c’è un posto dove registrarla. Il lavoro per ottenerla è lo stesso.
+### Nello star schema si modifica una tabella che esiste già
+
+Livello e punti descrivono il cliente, quindi vanno in `dim_cliente`. Prima di scrivere una riga di codice, però, bisogna prendere due decisioni. La prima è quale città tenere, perché la colonna è una sola. La seconda è che cosa fare quando i punti cambiano: se si conserva la storia, la dimensione si riempie di una riga nuova per Rossi a ogni acquisto; se non la si conserva, il valore vecchio si perde.
+
+Mettiamo che l’azienda scelga di fidarsi del CRM per la città e di tenere solo l’ultimo valore di livello e punti. Il risultato è questo:
+
+| cliente_sk | codice_cliente | nome | citta | livello | punti | valido_da | valido_a |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 1 | C042 | Rossi | Milano | Oro | 320 | 2025-01-01 | 2026-03-10 |
+| 2 | C042 | Rossi | Torino | Oro | 320 | 2026-03-10 | 9999-12-31 |
+
+È una tabella comoda, ma Moncalieri non c’è più. Se tra un anno si scoprisse che l’indirizzo giusto era quello del programma fedeltà, il data warehouse non lo saprebbe.
+
+C’è poi la parte organizzativa. `dim_cliente` è usata da tutti, quindi il suo caricamento va modificato, e bisogna controllare che i report delle vendite, dei resi e dell’assistenza diano gli stessi numeri di prima. Con tre o quattro fonti è ordinaria amministrazione. Con trenta, e più team che ci lavorano, tutti devono intervenire sulla stessa tabella e sullo stesso caricamento, e le modifiche si mettono in fila una dietro l’altra.
+
+### Nel Data Vault si aggiunge una tabella nuova
+
+Si crea un satellite, `sat_cliente_fedelta`, collegato all’hub dei clienti che c’è già:
+
+| cliente_hk | load_date | livello | punti | citta |
+| --- | --- | --- | --- | --- |
+| 783… | 2026-04-01 | Oro | 320 | Moncalieri |
+
+La chiave è sempre `783…`, perché il programma fedeltà usa il codice C042 e l’hash viene uguale. `hub_cliente`, `sat_cliente_crm` e `sat_cliente_ecommerce` non vengono toccati, e nemmeno i loro caricamenti. Non c’è niente da ricontrollare, perché nulla di quello che già funzionava è cambiato.
+
+Quale città mostrare nei report resta da decidere, e prima che il marketing veda il livello fedeltà bisognerà comunque aggiornare il data mart. Ma i dati intanto si caricano dal primo giorno, Moncalieri compresa, e la decisione si può prendere con calma o cambiare in seguito.
+
+### La condizione di cui si parla poco
+
+Tutto questo funziona perché il programma fedeltà conosce il codice C042. Spesso non è così. Se i clienti si registrano con l’e-mail, la riga che arriva è un’altra:
+
+| email | livello | punti | citta |
+| --- | --- | --- | --- |
+| m.rossi@example.com | Oro | 320 | Moncalieri |
+
+L’hash dell’e-mail, portata in maiuscolo come da regola, è `442…`, che con `783…` non ha nulla a che fare. Per il data warehouse sono due persone diverse. Si può creare un hub per gli iscritti al programma e attaccare lì il satellite, ma finché nessuno dice che quell’iscritto è Rossi, le vendite per livello fedeltà non si possono calcolare.
+
+Qualcuno deve quindi costruire la corrispondenza tra e-mail e codici cliente, e i casi scomodi non mancano: chi ha due indirizzi, chi usa quello del coniuge, chi l’ha scritto male alla cassa. Una volta trovata, la corrispondenza si registra in un link tra i due hub:
+
+| cliente_hk | iscritto_hk | load_date | fonte |
+| --- | --- | --- | --- |
+| 783… | 442… | 2026-04-01 | Abbinamento e-mail |
+
+Il Data Vault offre un posto ordinato dove metterla, con la data e l’origine. Trovarla richiede lo stesso lavoro che servirebbe con Kimball.
 
 ## E se il CRM aveva sbagliato?
 

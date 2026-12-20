@@ -158,13 +158,58 @@ You should never ask an analyst to write a query like this. Hubs, links and sate
 
 ## Then a new source arrives
 
-So far Kimball seems to be winning easily. But suppose the company buys a loyalty programme, which comes with its own customer data: tier, points and a third version of the city.
+So far Kimball seems to be winning easily. But suppose that on 1 April the company launches a loyalty programme, run by a new piece of software with its own customer records. For Rossi it sends this row:
 
-In the star schema you have to open up `dim_customer`. You add the columns, change the ETL, decide there and then which city prevails, and check that existing reports have not broken. With three or four sources this is routine. With thirty, and several teams working on them, that dimension becomes a bottleneck and every change has to queue.
+| customer_code | tier | points | city |
+| --- | --- | --- | --- |
+| C042 | Gold | 320 | Moncalieri |
 
-In the Data Vault you create `sat_customer_loyalty` and the rest stays as it was, loads included.
+Marketing wants to see sales by loyalty tier, so this data has to get into the data warehouse. And now Rossi has three cities: Turin for the CRM, Milan for the e-commerce platform, Moncalieri for the loyalty programme.
 
-This is the argument you hear most often in favour of Data Vault, and it is a fair one, but a condition usually gets left out: the loyalty programme has to know about code C042. If it identifies people by email, someone has to build the mapping between emails and customer codes, with all the messy cases that involves. Data Vault has a place to store it. The work needed to get it is the same.
+### In the star schema you change an existing table
+
+Tier and points describe the customer, so they belong in `dim_customer`. Before writing a line of code, though, two decisions have to be made. The first is which city to keep, since there is only one column. The second is what to do when the points change: if you keep their history, the dimension gets a new row for Rossi with every purchase; if you do not, the old value is lost.
+
+Say the company chooses to trust the CRM for the city and to keep only the latest tier and points. This is the result:
+
+| customer_sk | customer_code | name | city | tier | points | valid_from | valid_to |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 1 | C042 | Rossi | Milan | Gold | 320 | 2025-01-01 | 2026-03-10 |
+| 2 | C042 | Rossi | Turin | Gold | 320 | 2026-03-10 | 9999-12-31 |
+
+It is a convenient table, but Moncalieri is gone. If a year from now it turned out that the loyalty programme had the right address, the data warehouse would not know.
+
+Then there is the organisational side. Everyone uses `dim_customer`, so its load has to be changed, and someone has to check that the reports on sales, returns and support still give the same numbers as before. With three or four sources this is routine. With thirty, and several teams involved, everyone needs to work on the same table and the same load, and changes queue up one behind the other.
+
+### In the Data Vault you add a new table
+
+You create a satellite, `sat_customer_loyalty`, attached to the customer hub that is already there:
+
+| customer_hk | load_date | tier | points | city |
+| --- | --- | --- | --- | --- |
+| 783… | 2026-04-01 | Gold | 320 | Moncalieri |
+
+The key is still `783…`, because the loyalty programme uses code C042 and the hash comes out the same. `hub_customer`, `sat_customer_crm` and `sat_customer_ecommerce` are not touched, and neither are their loads. There is nothing to recheck, because nothing that already worked has changed.
+
+Someone still has to decide which city to show in the reports, and the data mart will need updating before marketing can see the loyalty tier. But the data gets loaded from day one, Moncalieri included, and the decision can be taken without rushing, or changed later.
+
+### The condition people rarely mention
+
+All of this works because the loyalty programme knows code C042. Often it does not. If customers sign up with their email, the row that arrives is a different one:
+
+| email | tier | points | city |
+| --- | --- | --- | --- |
+| m.rossi@example.com | Gold | 320 | Moncalieri |
+
+The hash of the email, converted to upper case as per the rule, is `442…`, which has nothing to do with `783…`. As far as the data warehouse is concerned, these are two different people. You can create a hub for programme members and attach the satellite there, but until someone says that this member is Rossi, sales by loyalty tier cannot be calculated.
+
+So someone has to build the mapping between emails and customer codes, and there is no shortage of awkward cases: people with two addresses, people using their spouse’s, people whose address was mistyped at the till. Once found, the match is recorded in a link between the two hubs:
+
+| customer_hk | member_hk | load_date | source |
+| --- | --- | --- | --- |
+| 783… | 442… | 2026-04-01 | Email matching |
+
+Data Vault gives you a tidy place to put it, with its date and origin. Finding it takes the same work it would take with Kimball.
 
 ## What if the CRM was wrong?
 
