@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <!-- Copertina: a sinistra un Data Vault (hub = cerchi, link = rombi, satelliti = schede);
+       a destra uno star schema (fatti al centro, quattro dimensioni intorno) -->
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f6f7f8"/>
+      <stop offset="1" stop-color="#e7f1f4"/>
+    </linearGradient>
+    <g id="hub">
+      <circle r="36" fill="#1f5a68"/>
+      <circle cx="-9" r="8" fill="none" stroke="#ffffff" stroke-width="4"/>
+      <path d="M-1 0 L 18 0 M 11 0 L 11 8" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/>
+    </g>
+    <path id="link" d="M0 -28 L 28 0 L 0 28 L -28 0 Z" fill="#e0a94a"/>
+    <g id="sat">
+      <rect x="-36" y="-26" width="72" height="52" rx="8" fill="#ffffff" stroke="#3a8ea3" stroke-width="3"/>
+      <rect x="-24" y="-13" width="48" height="6" rx="3" fill="#9cc6d1"/>
+      <rect x="-24" y="-1" width="36" height="6" rx="3" fill="#c9d3d8"/>
+      <rect x="-24" y="11" width="42" height="6" rx="3" fill="#c9d3d8"/>
+    </g>
+    <g id="dim">
+      <rect x="-65" y="-48" width="130" height="96" rx="12" fill="#ffffff" stroke="#3a8ea3" stroke-width="3"/>
+      <path d="M-65 -22 V -36 A 12 12 0 0 1 -53 -48 H 53 A 12 12 0 0 1 65 -36 V -22 Z" fill="#3a8ea3"/>
+      <rect x="-46" y="-6" width="80" height="8" rx="4" fill="#9cc6d1"/>
+      <rect x="-46" y="10" width="92" height="8" rx="4" fill="#c9d3d8"/>
+      <rect x="-46" y="26" width="62" height="8" rx="4" fill="#c9d3d8"/>
+    </g>
+  </defs>
+
+  <rect width="1200" height="630" fill="url(#bg)"/>
+
+  <!-- Data Vault -->
+  <g stroke="#3a8ea3" stroke-width="4" fill="none" opacity="0.55">
+    <path d="M170 200 L 290 315 L 410 200 M290 315 L 290 455"/>
+    <path d="M170 200 L 80 115 M170 200 L 80 285 M170 200 L 200 95"/>
+    <path d="M410 200 L 385 95 M410 200 L 500 285"/>
+    <path d="M290 455 L 170 520 M290 455 L 410 520 M290 315 L 420 375"/>
+  </g>
+  <use href="#sat" x="80" y="115"/><use href="#sat" x="80" y="285"/><use href="#sat" x="200" y="95"/>
+  <use href="#sat" x="385" y="95"/><use href="#sat" x="500" y="285"/>
+  <use href="#sat" x="170" y="520"/><use href="#sat" x="410" y="520"/><use href="#sat" x="420" y="375"/>
+  <use href="#link" x="290" y="315"/>
+  <use href="#hub" x="170" y="200"/><use href="#hub" x="410" y="200"/><use href="#hub" x="290" y="455"/>
+
+  <!-- dal modello che integra al modello che si legge -->
+  <g stroke="#3a8ea3" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="0.75">
+    <path d="M568 315 L 650 315"/>
+    <path d="M638 303 L 652 315 L 638 327"/>
+  </g>
+
+  <!-- star schema -->
+  <path d="M760 155 L 1080 475 M1080 155 L 760 475" stroke="#3a8ea3" stroke-width="4" opacity="0.55"/>
+  <use href="#dim" x="760" y="155"/><use href="#dim" x="1080" y="155"/>
+  <use href="#dim" x="760" y="475"/><use href="#dim" x="1080" y="475"/>
+  <g transform="translate(920 315)">
+    <rect x="-80" y="-75" width="160" height="150" rx="14" fill="#1f5a68"/>
+    <g fill="#9cc6d1">
+      <rect x="-54" y="-48" width="66" height="9" rx="4.5"/><rect x="-54" y="-20" width="66" height="9" rx="4.5"/>
+      <rect x="-54" y="8" width="66" height="9" rx="4.5"/><rect x="-54" y="36" width="66" height="9" rx="4.5"/>
+    </g>
+    <g fill="#e0a94a">
+      <rect x="26" y="-48" width="28" height="9" rx="4.5"/><rect x="26" y="-20" width="28" height="9" rx="4.5"/>
+      <rect x="26" y="8" width="28" height="9" rx="4.5"/><rect x="26" y="36" width="28" height="9" rx="4.5"/>
+    </g>
+  </g>
+</svg>
