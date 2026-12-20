@@ -1,6 +1,6 @@
 ---
 title: "Kimball vs Data Vault: the difference explained with a single example"
-description: "One organizes data for the people who read it, the other for the people who have to integrate and keep it. The difference between dimensional modeling and Data Vault on the same case: a customer who moves city, two source systems, one query. And when to use them together."
+description: "A customer who moves city, two systems that disagree, and the same query written twice. How things change between Kimball’s dimensional modeling and Data Vault, and when it pays to use them together."
 date: 2026-12-20
 categories: ["data-modeling", "data-architecture"]
 cover:
@@ -12,36 +12,33 @@ updated: 2026-12-20
 draft: false
 ---
 
-A customer, Rossi, lives in Milan. On 5 March they place an order for 100 euros. On 10 March they move to Turin. On 20 March they place a second order, for 200 euros.
+Take a customer, Rossi, who lives in Milan. On 5 March they place an order for 100 euros, on the 10th they move to Turin, and on the 20th they place another one for 200. At the end of the month someone asks how much we sold in Milan.
 
-How much did we sell in Milan in March? And if the CRM says Rossi lives in Turin, but the e-commerce platform still says Milan, which one do we believe? And two years from now, will we be able to reconstruct what each system was saying?
+It sounds like a trivial question, and with a decent model it is. Things get harder when the CRM says Rossi lives in Turin while the e-commerce platform still has them in Milan, or when an auditor turns up two years later and wants to know what the systems were showing at the time.
 
-The first question belongs to the people who read data. The other two belong to the people who have to integrate and keep it. This is where Kimball and Data Vault start from: **Kimball’s dimensional model is designed to answer the first question well, Data Vault to answer the other two**. Almost every technical difference follows from this one.
+I will use this case for the whole article, because the difference between Kimball and Data Vault is much easier to grasp by looking at the same rows in both models than by comparing definitions. In short, Kimball’s dimensional model was designed to make the first question easy. Data Vault mostly deals with the other two, and leaves the job of making data pleasant to read to something else.
 
-## Kimball: the model for readers
+## The same customer in a star schema
 
-Dimensional modeling, made popular by Ralph Kimball, splits data into two types of tables.
+Dimensional modeling has facts, the events you measure (orders, payments, shipments), and dimensions, which give them context: the customer, the product, the store, the date. The fact table sits in the middle with the dimensions around it, hence the name star schema.
 
-- **Facts.** Measurable events: a sale, a payment, a shipment. They hold the numbers and the keys to the dimensions.
-- **Dimensions.** The context used to read the numbers: who, what, where, when. Customer, product, store, date.
+Before drawing anything you have to settle the grain, that is, what one row of the fact table stands for. Here we keep one row per order. If we needed to analyse products we would have to go down to the order line, and that would be a different model. Grain is also one of the things you need to pin down when you [define a metric](/posts/how-to-define-a-metric/).
 
-One fact table in the middle, dimensions around it: that is the **star schema**. The first decision to make is the **grain**, meaning what one fact row represents: the same field you need to [define a metric](/posts/how-to-define-a-metric/). “One row per order” and “one row per product within the order” are two different models.
-
-Here is Rossi’s case. The customer dimension:
+After the move, the customer dimension looks like this:
 
 | customer_sk | customer_code | name | city | valid_from | valid_to |
 | --- | --- | --- | --- | --- | --- |
 | 1 | C042 | Rossi | Milan | 2025-01-01 | 2026-03-10 |
 | 2 | C042 | Rossi | Turin | 2026-03-10 | 9999-12-31 |
 
-And the fact table, with one row per order:
+And these are the facts:
 
 | order_date | customer_sk | amount |
 | --- | --- | --- |
 | 2026-03-05 | 1 | 100 |
 | 2026-03-20 | 2 | 200 |
 
-When Rossi moves, the old row is closed and a new one is added, with a new key. This is a type 2 *slowly changing dimension*. Each order points to the version of the customer that was valid at that moment, and the opening question gets a simple answer:
+When Rossi changes city, the load closes the Milan row and opens a new one with a different surrogate key. In Kimball’s terms this is a type 2 slowly changing dimension. The 5 March order stays attached to row 1, the one from the 20th goes to row 2, and whoever writes the query does not need to know any of this:
 
 ```sql
 SELECT d.city, SUM(f.amount) AS sales
@@ -51,48 +48,44 @@ GROUP BY d.city;
 -- Milan 100, Turin 200
 ```
 
-One join, readable names, no time logic to remember. The load has already done the hard work.
+One join is enough. The laborious part happened in the ETL, which had to detect the change, manage the dates and give each order the right key.
 
-When several fact tables share the same dimensions, those are called **conformed dimensions**. This is how Kimball integrates the company: sales and returns can be compared because they use the same customer and the same product.
+The other concept worth knowing is the conformed dimension. If sales and returns use the same customer dimension and the same product dimension, their numbers can sit side by side in a report. In Kimball’s approach, integration across the company happens almost entirely here, which is why agreeing on conformed dimensions usually takes more meetings than SQL.
 
-## Data Vault: the model for integrators
+## The same customer in a Data Vault
 
-Data Vault, created by Dan Linstedt, starts from a different observation: in a company some things are stable and others change all the time. A customer’s code lasts for years, their address does not. So it separates them into three types of tables.
+Dan Linstedt, who created Data Vault, separates what rarely changes in a company from what changes often. Rossi’s customer code will still be C042 years from now; their address, phone number and consents will not be the same.
 
-- **Hubs.** The business keys: the customer code, the order number. Only the key, no attributes.
-- **Links.** The relationships between hubs: this order belongs to this customer.
-- **Satellites.** The descriptive attributes and their history, attached to a hub or a link. There is usually at least one per source system.
+So business keys go into hubs, which contain practically nothing else. Relationships between keys, such as “this order belongs to this customer”, go into links. Everything else, meaning the attributes and their history, goes into satellites, and you generally create at least one for each source system.
 
-The same Rossi case becomes this. The hub holds a single row, which will never change:
+For Rossi, the hub has a single row, which the move does not touch:
 
 | customer_hk | customer_code | load_date | source |
 | --- | --- | --- | --- |
 | a1f… | C042 | 2025-01-01 | CRM |
 
-The CRM satellite records the move:
+The satellite fed by the CRM has two:
 
 | customer_hk | load_date | name | city |
 | --- | --- | --- | --- |
 | a1f… | 2025-01-01 | Rossi | Milan |
 | a1f… | 2026-03-10 | Rossi | Turin |
 
-The e-commerce satellite knows nothing about it yet:
+The e-commerce one, where nobody has updated the profile, still has one:
 
 | customer_hk | load_date | name | city |
 | --- | --- | --- | --- |
 | a1f… | 2025-02-14 | M. Rossi | Milan |
 
-On top of these come the order hub, the link between order and customer, and the satellite with the order’s date and amount.
+To complete the picture we would need the order hub, the link between orders and customers, and a satellite with date and amount. I will skip them, since the structure is always the same.
 
-Three things to notice.
+What tends to throw people coming from Kimball is that the model holds two different cities for the same customer and does not complain. That is intentional. The raw vault records what each source sent and when it arrived; working out who is right is left to a later layer, the business vault, or to the data marts themselves.
 
-- **The systems disagree, and the model says so.** Nobody has decided who is right yet. The *raw vault* records what each source said and when it arrived. The decision is made later, in a separate layer, the *business vault*, or in the data marts.
-- **You add, you do not update.** A new version is a new row. The history of what was loaded can always be reconstructed.
-- **Keys are hashes.** In Data Vault 2.0, `customer_hk` is computed from the customer code. A satellite load does not have to wait for the hub to hand out a key, so hubs, links and satellites can be loaded in parallel.
+There is also a technical detail with practical consequences. In Data Vault 2.0, keys such as `customer_hk` are hashes computed from the business key, so the job loading a satellite can work them out by itself without waiting for the hub. With many sources, being able to load everything in parallel makes a real difference to the nightly window. And since tables are insert-only, a job that fails halfway is also easier to rerun.
 
-## The same question, on Data Vault
+## Asking the same question again
 
-How much did we sell by city? All the data is there, but it has to be put back together:
+To get sales by city out of the Data Vault, you have to rebuild the validity periods and put the pieces back together:
 
 ```sql
 WITH customer_history AS (
@@ -117,41 +110,39 @@ GROUP BY c.city;
 -- Milan 100, Turin 200
 ```
 
-The result is the same, the effort is not. And this query is already simplified: it assumes a single version of each order, it trusts the CRM, and it uses the load date as if it were the date of the move. In real life the two dates may differ, and then you need the effective date provided by the source.
+Same result, with a good deal more work. And I have cheated a little: the query assumes each order has only one version, takes the CRM’s word for it, and treats the load date as if it were the date of the move. If Rossi reported the new address three weeks late the two dates will not match, and you need the effective date instead, provided the source sends one.
 
-This is not a flaw in Data Vault: it is not meant to be queried by people who build reports. Giving an analyst, or a BI tool, direct access to hubs, links and satellites is the fastest way to make them hate it.
+You should never ask an analyst to write a query like this. Hubs, links and satellites are for the data team, and plugging a BI tool straight into them is an idea people regret quickly.
 
-## What happens when a new source arrives
+## Then a new source arrives
 
-Here the roles are reversed. The company buys a loyalty programme, which brings new customer data: tier, points, city.
+So far Kimball seems to be winning easily. But suppose the company buys a loyalty programme, which comes with its own customer data: tier, points and a third version of the city.
 
-**With Kimball** you change the customer dimension. You add columns, change the load, and decide right away which city wins and how to treat history. Then you check that everything using that dimension still works. With three sources this is ordinary work. With thirty, the customer dimension becomes the place where everyone waits for everyone else.
+In the star schema you have to open up `dim_customer`. You add the columns, change the ETL, decide there and then which city prevails, and check that existing reports have not broken. With three or four sources this is routine. With thirty, and several teams working on them, that dimension becomes a bottleneck and every change has to queue.
 
-**With Data Vault** you add a satellite, `sat_customer_loyalty`. Existing tables and their loads are not touched.
+In the Data Vault you create `sat_customer_loyalty` and the rest stays as it was, loads included.
 
-There is a condition that is often forgotten, though: the loyalty programme must use the same customer code. If it identifies customers by email, someone has to establish which email matches which code. Data Vault gives you a tidy place to record that match, but it does not find it for you.
+This is the argument you hear most often in favour of Data Vault, and it is a fair one, but a condition usually gets left out: the loyalty programme has to know about code C042. If it identifies people by email, someone has to build the mapping between emails and customer codes, with all the messy cases that involves. Data Vault has a place to store it. The work needed to get it is the same.
 
-## What happens when someone corrects the past
+## What if the CRM was wrong?
 
-This is the case people mention least, and the one that causes the most trouble. In April the CRM corrects a mistake: Rossi moved on 1 March, not on 10 March. So the 5 March order should have been attributed to Turin. March sales are no longer 100 in Milan and 200 in Turin: they are zero in Milan and 300 in Turin.
+In April it turns out that Rossi had moved on 1 March, not on the 10th. The order from the 5th should therefore have gone to Turin, and March sales become zero in Milan and 300 in Turin.
 
-**With Kimball** the correction touches two places. In the dimension, the validity dates of Rossi’s two rows have to move, and in the fact table the 5 March order has to point to the Turin row. It can be done, but after the update the March report shows different numbers from the ones presented in the meeting, and the model keeps no trace of why.
+In the star schema you fix the dates on the two dimension rows and repoint the 5 March order to key 2. From then on the March report shows different numbers from the ones already presented, and if someone asks why, the model alone cannot tell them.
 
-**With Data Vault** the correction is one more row in the satellite, with an April load date and the new move date provided by the CRM. The data mart is rebuilt and shows the right numbers. But the previous version is still there, and you can answer two different questions: “what are the correct sales for March?” and “what did we know on 31 March, when we closed the report?”.
+In the CRM satellite, on the other hand, one more row arrives, loaded in April, with the correct date of the move. Rebuilding the data mart puts the numbers right, but the situation as it was known on 31 March can still be worked out, because the old rows have not been touched.
 
-For many companies the second question is a curiosity. For a bank, an insurer or anyone who has to justify a number already reported, it is a requirement.
+How much this matters depends on the industry. For many companies the right number is enough, and nobody will ever ask for the previous one. A bank or an insurer, which may already have reported that number to an authority, sees it differently.
 
-## What happens when a relationship changes
+## When a relationship changes
 
-So far each order belongs to a single customer. Then the company introduces shared orders: two people split the bill.
+One last case, less common. The company introduces shared orders, paid for by two people.
 
-**With Kimball** the question goes back to the grain. One row per order is no longer enough, because the `customer_sk` column can only hold one customer. You can move to one row per share of the order, or put a bridge table between orders and customers. Either way, you have to prevent a 200 euro order with two customers from adding up to 400 in sales.
+The fact table has a single `customer_sk` column, so we are back to discussing grain: either you move to one row per share, or you put a bridge table between orders and customers and take care not to count the same amount twice. In the Data Vault the link already accepts several customers per order and the structure does not change; if you need each person’s share, it goes into a satellite on the link.
 
-**With Data Vault** the structure holds as it is. A link already allows several customers for the same order: new rows arrive, not new tables. If you need each person’s share, you add a satellite to the link.
+The risk of counting 400 euros instead of 200 is still there, though. It shows up later, when the data mart is built, and someone still has to choose how to split the amount. This is true of Data Vault in general: many decisions get pushed downstream, and people who adopt it hoping to avoid them end up disappointed.
 
-The double counting problem has not gone away, though. It has moved to the data mart, where someone still has to decide how to split the 200 euros. It is a general rule: Data Vault postpones decisions, it does not remove them.
-
-## The differences in one table
+## A quick comparison
 
 | | Kimball | Data Vault |
 | --- | --- | --- |
@@ -167,72 +158,33 @@ The double counting problem has not gone away, though. It has moved to the data 
 | Queries | Simple, few joins | Complex, many joins |
 | Who uses it | Analysts, BI tools | The data team |
 
-The most important row is the one on business rules. In Kimball the customer dimension already contains the decisions: which source wins, what gets historized. If a rule changes, you may need to reload the past, which is only possible if the original data was kept somewhere else. In Data Vault the raw data is in the model: you change the rule and rebuild what sits downstream.
+The row I would look at most closely is the one on business rules. In a star schema, the rules have already been applied by the time the data reaches the dimension. If they change and you have to recalculate the past, you need the original data, which someone must have kept somewhere else. In a Data Vault the original data is part of the model.
 
-## Three common misunderstandings
+## In practice they are often used together
 
-**“Data Vault is more modern, so it replaces Kimball.”** No. They solve different problems, and a Data Vault still needs a readable layer in front of it. That layer is usually a star schema.
+Kimball and Data Vault are presented as alternatives, but in many large data warehouses they live side by side. Source data goes into the raw vault. Shared rules, such as which city prevails or what counts as an [active customer](/posts/ai-active-customer/), are applied in the business vault. That layer feeds star schema data marts, which are the only part users ever see.
 
-**“Kimball does not handle history.”** It does, with type 2 dimensions. The difference is that you have to choose it in advance: if an attribute is type 1, the old value is overwritten and is no longer in the dimension.
+The translation is fairly straightforward: a hub with its satellites becomes a dimension, and a link with its satellites often becomes a fact table. The long query above ends up in the data mart load, where a data engineer writes it once, and analysts carry on using the short one.
 
-**“With Data Vault you do not need to think about the model.”** You need to think about it in a different place: what the business keys are, and which ones are truly shared between systems. If you build one hub per source table, you get a copy of the source systems with three times the tables and no integration.
+Of course there is an extra layer to develop, schedule and monitor, and the number of tables grows a lot. I would not attempt it without a code generator, or at least some templates: hubs, links and satellites always follow the same pattern, and writing a few dozen by hand is tedious and full of chances to slip up.
 
-## The most expensive mistakes
+## Where it goes wrong
 
-Knowing the theory is not enough to avoid them, because none of these makes any noise at the beginning.
+With Kimball, trouble almost always starts with the grain and the dimensions. If order lines and order totals share the same fact table, sooner or later someone will sum the lot and get double. If each department builds its own customer dimension, the individual data marts work perfectly well until the day you try to compare sales with support.
 
-**In a Kimball model:**
+In a Data Vault the most treacherous mistake is the choice of keys. Using an ERP’s sequential ID as the business key works until that ERP is replaced. Creating a hub for every source table is a similar story: you end up with a copy of the source systems, far more tables than before and no integration.
 
-- **Mixing different grains in the same fact table.** Order lines and order totals together produce wrong sums, and whoever writes the query has no way of noticing.
-- **Building one customer dimension per department.** Each data mart works on its own, but sales and support can no longer be compared. Without conformed dimensions, you have many reports and no data warehouse.
+You also have to resist the temptation to slip filters into the raw vault. Dropping test orders looks harmless, but from then on it is no longer true that everything the source sent is in there. And there is one problem that has nothing to do with modeling: if you spend six months loading hubs and satellites without publishing a single data mart, whoever is paying for the project will start to wonder what they are buying.
 
-**In a Data Vault:**
+## Which one I would choose
 
-- **Choosing a technical identifier as the business key.** A sequential number generated by an application only means something inside that application. The first time the ERP is replaced, the hub loses its meaning.
-- **Applying business rules in the raw vault.** One “temporary” filter that drops test orders is enough to make it impossible to reconstruct what the source had sent.
-- **Stopping before the data marts.** Months go by loading hubs and satellites, and the business has not seen a number yet. It is a sure way to lose the project’s sponsor.
+With a few reasonably stable sources, a small team and reporting as the main goal, I would go for Kimball without agonising over it. I would only add a historical copy of the raw data exactly as it arrives, with date and source. Storage is cheap, and that copy lets you recalculate the past, or change direction later on.
 
-## Usually, together
+Data Vault starts to make sense when sources are many and keep changing, when several teams work on the same data warehouse, or when there is a traceability requirement. Adopting it with three sources and two people because “one day we will grow” looks to me like a certain cost in exchange for a hypothetical benefit.
 
-In large data warehouses the question is not which of the two, but where to put each one. A common architecture looks like this:
+If you already have a dimensional data warehouse that is struggling, you do not necessarily have to start again. You can begin with a single domain, often the customer because it has the most sources in disagreement, and build the vault behind the existing dimension. Reports keep reading the same tables with the same names. For a few weeks you keep both loads running and compare the results, accepting that some of the differences will come from mistakes in the old ETL that nobody had noticed. At that point you have a concrete case for deciding whether to extend the model to other domains or stop there.
 
-1. **Raw vault.** Source data, integrated on business keys, with no interpretation.
-2. **Business vault.** The shared rules: which city wins, what an [active customer](/posts/ai-active-customer/) is.
-3. **Dimensional data marts.** Kimball star schemas, for reports, dashboards and analysis.
-
-Moving from one to the other is fairly natural. Hubs with their satellites become dimensions, links with their satellites often become facts. The complicated query above is written once, in the data mart load, and no analyst ever sees it.
-
-The price is one more layer to build, load and monitor. Pay it only if you need it.
-
-## Which one to choose
-
-**Kimball is enough** if sources are few and stable, the team is small, the main goal is reporting and you need to deliver value quickly. That is the situation of many companies. It is still worth keeping a historical copy of the raw data: it costs little and leaves you free to change your mind.
-
-**Data Vault makes sense** if sources are many and change often, if several teams work in parallel on the same data warehouse, or if you have to show an auditor what was known and when. It also requires automation: hubs, links and satellites follow repetitive patterns, and writing dozens of them by hand is a mistake.
-
-**Be careful** if the reason is “one day we will grow”. A Data Vault built for three sources and two people is complexity paid in advance for a problem that may never come.
-
-## Moving from one to the other without starting over
-
-If you already have a dimensional data warehouse that is starting to struggle, you do not have to throw it away. You can add Data Vault behind it, one piece at a time.
-
-1. **Keep the raw data from day one.** Before deciding anything, store every load exactly as it arrives, with its date and source. What you do not keep today cannot be recovered later.
-2. **Pick a single domain.** The one with the most sources and the most arguments, usually the customer. Not the whole data warehouse.
-3. **Leave the star schemas unchanged.** Nothing should change for the people using the reports: same names, same columns. Only the place the dimension is fed from changes.
-4. **Run the two loads in parallel.** Compare the results for a few weeks, and explain every difference. Often the mistake was in the old load.
-5. **Decide whether to continue.** If the first domain has not made it easier to add a source or reconstruct history, extending the model to the others will not change the outcome.
-
-It is also the best way to learn: one real domain teaches more than a complete architecture diagram.
-
-## An exercise to get started
-
-Take your customer table, or the most important one you have, and answer three questions.
-
-1. How many systems feed it, and how many more will be added over the next two years?
-2. When two systems disagree, where is it written which one wins?
-3. If that rule changed tomorrow, could you recalculate last year?
-
-If the systems are few and you can answer the other two questions, a good dimensional model is enough. If the systems are many and the third answer is no, the problem is not in the reports: it is in the layer behind them. And that is where Data Vault starts to earn its cost.
+And if I had to work out quickly where a company stands, I would start from the customer table: how many systems feed it, where it is written which one prevails when they disagree, and whether last year could be recalculated with a different rule. When the answer to the second question is “ask Marco, he knows”, the data model is a problem for later.
 
 ## Further reading
 

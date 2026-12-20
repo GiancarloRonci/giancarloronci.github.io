@@ -1,6 +1,6 @@
 ---
 title: "Kimball e Data Vault: la differenza spiegata con un solo esempio"
-description: "Uno organizza i dati per chi li legge, l’altro per chi li deve integrare e conservare. La differenza tra modellazione dimensionale e Data Vault vista sullo stesso caso: un cliente che cambia città, due sistemi di origine, una query. E quando usarli insieme."
+description: "Un cliente che cambia città, due sistemi che non concordano e la stessa query scritta due volte. Come cambiano le cose tra la modellazione dimensionale di Kimball e il Data Vault, e quando conviene usarli insieme."
 date: 2026-12-20
 categories: ["data-modeling", "data-architecture"]
 cover:
@@ -12,36 +12,33 @@ updated: 2026-12-20
 draft: false
 ---
 
-Un cliente, Rossi, abita a Milano. Il 5 marzo fa un ordine da 100 euro. Il 10 marzo si trasferisce a Torino. Il 20 marzo fa un secondo ordine, da 200 euro.
+Prendiamo un cliente, Rossi, che abita a Milano. Il 5 marzo fa un ordine da 100 euro, il 10 si trasferisce a Torino e il 20 ne fa un altro da 200. A fine mese qualcuno chiede quanto abbiamo venduto a Milano.
 
-Quanto abbiamo venduto a Milano in marzo? E se il CRM dice che Rossi abita a Torino, ma l’e-commerce dice ancora Milano, a chi crediamo? E tra due anni, sapremo ricostruire che cosa diceva ciascun sistema?
+Sembra una domanda banale, e con un buon modello lo è. Le cose si complicano quando il CRM dice che Rossi abita a Torino mentre l’e-commerce lo dà ancora a Milano, oppure quando due anni dopo un revisore vuole sapere che cosa risultava nei sistemi in quel momento.
 
-La prima domanda è di chi legge i dati. Le altre due sono di chi li deve integrare e conservare. Kimball e Data Vault partono da qui: **il modello dimensionale di Kimball è progettato per rispondere bene alla prima, il Data Vault per rispondere bene alle altre**. Quasi tutte le differenze tecniche vengono da questa.
+Userò questo caso per tutto l’articolo, perché la differenza tra Kimball e Data Vault si capisce molto meglio guardando le stesse righe nei due modelli che confrontando le definizioni. In sintesi, il modello dimensionale di Kimball nasce per rendere facile la prima domanda. Il Data Vault si occupa soprattutto delle altre due, e lascia a qualcun altro il compito di rendere i dati comodi da leggere.
 
-## Kimball: il modello per chi legge
+## Lo stesso cliente in uno star schema
 
-La modellazione dimensionale, resa popolare da Ralph Kimball, divide i dati in due tipi di tabelle.
+Nella modellazione dimensionale ci sono i fatti, cioè gli eventi che si misurano (ordini, pagamenti, spedizioni), e le dimensioni, che danno il contesto: il cliente, il prodotto, il negozio, la data. La tabella dei fatti sta al centro e le dimensioni le stanno intorno, da cui il nome star schema.
 
-- **Fatti.** Gli eventi misurabili: una vendita, un pagamento, una spedizione. Contengono i numeri e le chiavi verso le dimensioni.
-- **Dimensioni.** Il contesto con cui si leggono i numeri: chi, cosa, dove, quando. Cliente, prodotto, negozio, data.
+Prima di disegnare qualsiasi cosa va decisa la grana, ossia che cosa rappresenta una riga della tabella dei fatti. Qui teniamo una riga per ordine. Se ci servisse analizzare i prodotti dovremmo scendere alla riga d’ordine, e il modello sarebbe un altro. È anche una delle voci che servono per [definire bene una metrica](/it/posts/definire-una-metrica/).
 
-Una tabella dei fatti al centro, le dimensioni intorno: è lo **star schema**. La prima decisione da prendere è la **grana**, cioè che cosa rappresenta una riga dei fatti: è la stessa voce che serve per [definire una metrica](/it/posts/definire-una-metrica/). “Una riga per ordine” e “una riga per prodotto dentro l’ordine” sono due modelli diversi.
-
-Ecco il caso di Rossi. La dimensione cliente:
+La dimensione cliente, dopo il trasloco, si presenta così:
 
 | cliente_sk | codice_cliente | nome | citta | valido_da | valido_a |
 | --- | --- | --- | --- | --- | --- |
 | 1 | C042 | Rossi | Milano | 2025-01-01 | 2026-03-10 |
 | 2 | C042 | Rossi | Torino | 2026-03-10 | 9999-12-31 |
 
-E la tabella dei fatti, con una riga per ordine:
+E questi sono i fatti:
 
 | data_ordine | cliente_sk | importo |
 | --- | --- | --- |
 | 2026-03-05 | 1 | 100 |
 | 2026-03-20 | 2 | 200 |
 
-Quando Rossi cambia città, la riga vecchia viene chiusa e se ne aggiunge una nuova, con una nuova chiave. È la *slowly changing dimension* di tipo 2. Ogni ordine punta alla versione del cliente valida in quel momento, e la domanda iniziale ha una risposta semplice:
+Quando Rossi cambia città, il caricamento chiude la riga di Milano e ne apre una nuova con un’altra chiave surrogata. Nel gergo di Kimball è una slowly changing dimension di tipo 2. L’ordine del 5 marzo resta agganciato alla riga 1, quello del 20 va sulla riga 2, e chi scrive la query non deve sapere nulla di tutto questo:
 
 ```sql
 SELECT d.citta, SUM(f.importo) AS venduto
@@ -51,48 +48,44 @@ GROUP BY d.citta;
 -- Milano 100, Torino 200
 ```
 
-Un solo join, nomi comprensibili, nessuna logica temporale da ricordare. Il lavoro difficile lo ha già fatto il caricamento.
+Basta un join. La parte faticosa è finita nell’ETL, che ha dovuto riconoscere il cambiamento, gestire le date e assegnare a ogni ordine la chiave giusta.
 
-Quando più tabelle dei fatti condividono le stesse dimensioni, si parla di **dimensioni conformi**. È così che Kimball integra l’azienda: vendite e resi si confrontano perché usano lo stesso cliente e lo stesso prodotto.
+L’altro concetto da conoscere è quello di dimensione conforme. Se vendite e resi usano la stessa dimensione cliente e la stessa dimensione prodotto, i loro numeri si possono mettere uno accanto all’altro in un report. Nell’approccio di Kimball l’integrazione tra le aree dell’azienda passa quasi tutta da qui, e infatti mettersi d’accordo sulle dimensioni conformi richiede di solito più riunioni che SQL.
 
-## Data Vault: il modello per chi integra
+## Lo stesso cliente in un Data Vault
 
-Il Data Vault, ideato da Dan Linstedt, parte da un’altra osservazione: in un’azienda alcune cose sono stabili e altre cambiano di continuo. Il codice di un cliente dura anni, il suo indirizzo no. Quindi le separa in tre tipi di tabelle.
+Dan Linstedt, che ha ideato il Data Vault, separa quello che in azienda cambia poco da quello che cambia spesso. Il codice cliente di Rossi resterà C042 per anni; indirizzo, telefono e consensi no.
 
-- **Hub.** Le chiavi di business: il codice cliente, il numero d’ordine. Solo la chiave, niente attributi.
-- **Link.** Le relazioni tra hub: questo ordine è di questo cliente.
-- **Satellite.** Gli attributi descrittivi e la loro storia, collegati a un hub o a un link. Di solito ce n’è almeno uno per ogni sistema di origine.
+Le chiavi di business finiscono quindi negli hub, che contengono praticamente solo quelle. Le relazioni tra chiavi, per esempio “questo ordine è di questo cliente”, stanno nei link. Tutto il resto, cioè gli attributi con la loro storia, sta nei satelliti, e in genere se ne crea almeno uno per ciascun sistema di origine.
 
-Lo stesso caso di Rossi diventa così. L’hub contiene una sola riga, e non cambierà più:
+Per Rossi l’hub ha una riga sola, che il trasloco non tocca:
 
 | cliente_hk | codice_cliente | load_date | fonte |
 | --- | --- | --- | --- |
 | a1f… | C042 | 2025-01-01 | CRM |
 
-Il satellite del CRM registra il trasferimento:
+Nel satellite alimentato dal CRM le righe sono due:
 
 | cliente_hk | load_date | nome | citta |
 | --- | --- | --- | --- |
 | a1f… | 2025-01-01 | Rossi | Milano |
 | a1f… | 2026-03-10 | Rossi | Torino |
 
-Il satellite dell’e-commerce non ne sa ancora nulla:
+In quello dell’e-commerce, dove nessuno ha aggiornato il profilo, ne troviamo ancora una:
 
 | cliente_hk | load_date | nome | citta |
 | --- | --- | --- | --- |
 | a1f… | 2025-02-14 | M. Rossi | Milano |
 
-A questi si aggiungono l’hub degli ordini, il link tra ordine e cliente e il satellite con data e importo dell’ordine.
+Per completare il quadro servirebbero l’hub degli ordini, il link tra ordini e clienti e un satellite con data e importo. Li risparmio, la struttura è sempre quella.
 
-Tre cose da notare.
+La cosa che all’inizio spiazza chi viene da Kimball è che il modello contiene due città diverse per lo stesso cliente e non segnala nessun errore. È voluto. Il raw vault registra quello che ogni fonte ha mandato e quando è arrivato; stabilire chi ha ragione spetta a uno strato successivo, il business vault, oppure direttamente ai data mart.
 
-- **I sistemi sono in disaccordo, e il modello lo dice.** Nessuno ha ancora deciso chi ha ragione. Il *raw vault* registra ciò che ogni fonte ha detto e quando è arrivato. La decisione si prende dopo, in uno strato separato, il *business vault*, o nei data mart.
-- **Si aggiunge, non si modifica.** Una nuova versione è una nuova riga. La storia di ciò che è stato caricato resta ricostruibile.
-- **Le chiavi sono hash.** Nel Data Vault 2.0 `cliente_hk` si calcola dal codice cliente. Chi carica un satellite non deve aspettare che l’hub gli assegni una chiave, quindi hub, link e satelliti si possono caricare in parallelo.
+C’è poi un dettaglio tecnico che ha conseguenze pratiche. Nel Data Vault 2.0 le chiavi come `cliente_hk` sono hash calcolati a partire dalla chiave di business, quindi il job che carica un satellite può ricavarsele da solo senza aspettare l’hub. Con molte fonti, poter caricare tutto in parallelo fa una bella differenza sulla finestra notturna. E siccome le tabelle si caricano solo in inserimento, un job fallito a metà è anche più semplice da rilanciare.
 
-## La stessa domanda, sul Data Vault
+## Rifacciamo la domanda di prima
 
-Quanto abbiamo venduto per città? I dati ci sono tutti, ma vanno ricomposti:
+Per sapere quanto abbiamo venduto per città partendo dal Data Vault bisogna ricostruire i periodi di validità e rimettere insieme i pezzi:
 
 ```sql
 WITH cliente_storico AS (
@@ -117,41 +110,39 @@ GROUP BY c.citta;
 -- Milano 100, Torino 200
 ```
 
-Il risultato è lo stesso, la fatica no. E la query è già semplificata: assume una sola versione per ogni ordine, si fida del CRM e usa la data di caricamento come se fosse quella del trasferimento. Nella realtà le due date possono non coincidere, e in quel caso serve la data di validità fornita dalla fonte.
+Stesso risultato, con parecchio lavoro in più. E ho pure barato un po’: la query presuppone che ogni ordine abbia una sola versione, prende per buono il CRM e tratta la data di caricamento come se fosse quella del trasloco. Se Rossi ha comunicato il nuovo indirizzo con tre settimane di ritardo le due date non coincidono, e bisogna usare quella di validità, sempre che la fonte la mandi.
 
-Non è un difetto del Data Vault: non è pensato per essere interrogato da chi fa report. Dare a un analista, o a uno strumento di BI, accesso diretto a hub, link e satelliti è il modo più rapido per farglielo odiare.
+Una query così non andrebbe mai chiesta a un analista. Hub, link e satelliti sono roba da team dati, e collegarci sopra direttamente uno strumento di BI è un’idea di cui ci si pente in fretta.
 
-## Che cosa succede quando arriva una nuova fonte
+## Poi arriva una fonte nuova
 
-Qui le parti si invertono. L’azienda compra un programma fedeltà, che porta nuovi dati sui clienti: livello, punti, città.
+Fin qui Kimball sembra vincere facile. Supponiamo però che l’azienda compri un programma fedeltà, con i suoi dati sui clienti: livello, punti e una terza versione della città.
 
-**Con Kimball** si modifica la dimensione cliente. Si aggiungono colonne, si cambia il caricamento, si decide subito quale città vince e come trattare lo storico. Poi si verifica che tutto ciò che usa quella dimensione funzioni ancora. Con tre fonti è normale lavoro. Con trenta, la dimensione cliente diventa il punto in cui tutti aspettano tutti.
+Nello star schema bisogna mettere mano a `dim_cliente`. Si aggiungono le colonne, si modifica l’ETL, si decide subito quale città prevale e poi si controlla che i report esistenti non si siano rotti. Se le fonti sono tre o quattro è ordinaria amministrazione. Se sono trenta, e ci lavorano più team, quella dimensione diventa un collo di bottiglia e ogni modifica va messa in coda.
 
-**Con il Data Vault** si aggiunge un satellite, `sat_cliente_fedelta`. Le tabelle esistenti e i loro caricamenti non si toccano.
+Nel Data Vault si crea `sat_cliente_fedelta` e il resto rimane com’era, caricamenti compresi.
 
-C’è però una condizione che spesso si dimentica: il programma fedeltà deve usare lo stesso codice cliente. Se identifica i clienti con l’e-mail, qualcuno deve stabilire quale e-mail corrisponde a quale codice. Il Data Vault offre un posto ordinato in cui registrare quella corrispondenza, ma non la trova da solo.
+Questo è l’argomento che si sente più spesso a favore del Data Vault, ed è corretto, ma di solito si tralascia una condizione: il programma fedeltà deve conoscere il codice C042. Se identifica le persone con l’e-mail, qualcuno deve costruire la corrispondenza tra e-mail e codici cliente, con tutti i casi sporchi che ne derivano. Nel Data Vault c’è un posto dove registrarla. Il lavoro per ottenerla è lo stesso.
 
-## Che cosa succede quando qualcuno corregge il passato
+## E se il CRM aveva sbagliato?
 
-È il caso meno citato, ed è quello che mette più in difficoltà. Ad aprile il CRM corregge un errore: Rossi si è trasferito il 1° marzo, non il 10. L’ordine del 5 marzo, quindi, andava attribuito a Torino. Il venduto di marzo non è più 100 a Milano e 200 a Torino: è zero a Milano e 300 a Torino.
+Ad aprile salta fuori che Rossi si era trasferito il 1° marzo e non il 10. L’ordine del 5 andava quindi su Torino, e il venduto di marzo diventa zero a Milano e 300 a Torino.
 
-**Con Kimball** la correzione tocca due posti. Nella dimensione vanno spostate le date di validità delle due righe di Rossi, e nella tabella dei fatti l’ordine del 5 marzo deve puntare alla riga di Torino. Si può fare, ma dopo l’aggiornamento il report di marzo mostra numeri diversi da quelli presentati in riunione, e nel modello non resta traccia del perché.
+Nello star schema si correggono le date delle due righe della dimensione e si riaggancia l’ordine del 5 marzo alla chiave 2. Da quel momento il report di marzo mostra numeri diversi da quelli già presentati, e se qualcuno chiede perché, il modello da solo non lo sa dire.
 
-**Con il Data Vault** la correzione è una riga in più nel satellite, con la data di caricamento di aprile e la nuova data di trasferimento fornita dal CRM. Il data mart si ricostruisce e mostra i numeri corretti. Ma la versione precedente è ancora lì, e si può rispondere a due domande diverse: “qual è il venduto corretto di marzo?” e “che cosa sapevamo il 31 marzo, quando abbiamo chiuso il report?”.
+Nel satellite del CRM arriva invece una riga in più, caricata ad aprile, con la data di trasferimento corretta. Ricostruendo il data mart i numeri si sistemano, ma la situazione com’era nota il 31 marzo si può ancora ricavare, perché le righe vecchie non sono state toccate.
 
-Per molte aziende la seconda domanda è una curiosità. Per una banca, un’assicurazione o chiunque debba giustificare un numero già comunicato, è un requisito.
+Quanto conti dipende dal settore. Per molte aziende basta il numero giusto, e nessuno tornerà a chiedere quello di prima. Una banca o un’assicurazione, che quel numero magari l’ha già comunicato a un’autorità, la vede diversamente.
 
-## Che cosa succede quando cambia una relazione
+## Quando cambia una relazione
 
-Finora ogni ordine appartiene a un solo cliente. Poi l’azienda introduce gli ordini condivisi: due persone dividono la spesa.
+Un ultimo caso, meno frequente. L’azienda introduce gli ordini condivisi, pagati da due persone.
 
-**Con Kimball** la domanda torna alla grana. Una riga per ordine non basta più, perché la colonna `cliente_sk` può contenere un solo cliente. Si può passare a una riga per ogni quota di ordine, oppure inserire una tabella ponte tra ordini e clienti. In entrambi i casi bisogna evitare che un ordine da 200 euro con due clienti diventi, sommando, un venduto di 400.
+La tabella dei fatti ha una sola colonna `cliente_sk`, quindi si torna a discutere di grana: o si passa a una riga per quota, oppure si mette una tabella ponte tra ordini e clienti, facendo attenzione a non contare due volte lo stesso importo. Nel Data Vault il link accetta già più clienti per ordine e la struttura non cambia; se serve la quota di ciascuno la si mette in un satellite del link.
 
-**Con il Data Vault** la struttura regge così com’è. Un link ammette già più clienti per lo stesso ordine: arrivano righe nuove, non tabelle nuove. Se serve la quota di ciascuno, si aggiunge un satellite al link.
+Il rischio di contare 400 euro al posto di 200 però resta. Si presenta più avanti, quando si costruisce il data mart, e lì qualcuno deve comunque scegliere come dividere l’importo. Vale un po’ per tutto il Data Vault: molte decisioni vengono spostate a valle, e chi lo adotta pensando di evitarle rimane deluso.
 
-Il problema del doppio conteggio, però, non è sparito. È stato spostato nel data mart, dove qualcuno dovrà comunque decidere come dividere i 200 euro. È una regola generale: il Data Vault rimanda le decisioni, non le elimina.
-
-## Le differenze in una tabella
+## Il confronto in breve
 
 | | Kimball | Data Vault |
 | --- | --- | --- |
@@ -167,72 +158,33 @@ Il problema del doppio conteggio, però, non è sparito. È stato spostato nel d
 | Query | Semplici, pochi join | Complesse, molti join |
 | Chi lo usa | Analisti, strumenti di BI | Il team dati |
 
-La riga più importante è quella sulle regole di business. In Kimball la dimensione cliente contiene già le decisioni: quale fonte vince, che cosa si storicizza. Se una regola cambia, può servire ricaricare il passato, ed è possibile solo se i dati originali sono stati conservati altrove. Nel Data Vault il dato grezzo è nel modello: si cambia la regola e si ricostruisce ciò che sta a valle.
+Di tutta la tabella guarderei soprattutto la riga sulle regole di business. In uno star schema le regole sono già state applicate quando il dato arriva nella dimensione. Se cambiano e bisogna ricalcolare il passato, servono i dati originali, che qualcuno deve aver conservato da un’altra parte. Nel Data Vault i dati originali fanno parte del modello.
 
-## Tre equivoci comuni
+## Nella pratica si usano spesso insieme
 
-**“Il Data Vault è più moderno, quindi sostituisce Kimball.”** No. Rispondono a problemi diversi, e un Data Vault ha comunque bisogno di uno strato leggibile davanti. Quello strato, di solito, è uno star schema.
+Kimball e Data Vault vengono presentati come alternative, ma in molti data warehouse di grandi dimensioni convivono. I dati delle fonti entrano nel raw vault. Le regole comuni, per esempio quale città prevale o che cosa si intende per [cliente attivo](/it/posts/ai-active-customer/), si applicano nel business vault. Da lì si alimentano data mart a star schema, che sono l’unica parte che gli utenti vedono.
 
-**“Kimball non gestisce la storia.”** La gestisce, con le dimensioni di tipo 2. La differenza è che va scelta in anticipo: se un attributo è di tipo 1, il valore vecchio viene sovrascritto e nella dimensione non c’è più.
+Il passaggio è abbastanza lineare: un hub con i suoi satelliti diventa una dimensione, un link con i suoi satelliti diventa spesso una tabella dei fatti. La query lunga di prima finisce nel caricamento del data mart, la scrive una volta il data engineer e l’analista continua a usare quella corta.
 
-**“Con il Data Vault non serve pensare al modello.”** Serve pensarci in un altro punto: quali sono le chiavi di business, e quali sono davvero condivise tra i sistemi. Se si costruisce un hub per ogni tabella di origine, si ottiene una copia dei sistemi sorgente con il triplo delle tabelle e nessuna integrazione.
+Naturalmente c’è uno strato in più da sviluppare, schedulare e monitorare, e il numero di tabelle cresce parecchio. Senza un generatore di codice, o almeno dei template, non ci proverei: hub, link e satelliti seguono sempre lo stesso schema e scriverne a mano qualche decina è noioso e pieno di occasioni per sbagliare.
 
-## Gli errori che costano di più
+## Dove ci si fa male
 
-Conoscere la teoria non basta a evitarli, perché all’inizio nessuno di questi fa rumore.
+Con Kimball i guai nascono quasi sempre dalla grana e dalle dimensioni. Se nella stessa tabella dei fatti convivono righe d’ordine e totali d’ordine, prima o poi qualcuno sommerà tutto e otterrà il doppio. Se invece ogni reparto si costruisce la propria dimensione cliente, i singoli data mart funzionano benissimo finché un giorno non si prova a confrontare le vendite con l’assistenza.
 
-**In un modello Kimball:**
+Nel Data Vault l’errore più insidioso è la scelta delle chiavi. Usare come chiave di business l’ID progressivo di un gestionale funziona finché quel gestionale non viene sostituito. Simile è il caso di chi crea un hub per ogni tabella di origine: si ritrova con una copia dei sistemi sorgente, molte più tabelle di prima e nessuna integrazione.
 
-- **Mescolare grane diverse nella stessa tabella dei fatti.** Righe d’ordine e totali d’ordine insieme producono somme sbagliate, e chi scrive la query non ha modo di accorgersene.
-- **Costruire una dimensione cliente per ogni reparto.** Ogni data mart funziona da solo, ma vendite e assistenza non si possono più confrontare. Senza dimensioni conformi, si hanno tanti report e nessun data warehouse.
+Bisogna poi resistere alla tentazione di infilare filtri nel raw vault. Scartare gli ordini di prova pare innocuo, ma da quel momento non è più vero che lì dentro c’è tutto quello che la fonte ha mandato. E c’è un problema che con la modellazione non ha niente a che vedere: se per sei mesi si caricano hub e satelliti senza pubblicare un solo data mart, chi paga il progetto comincerà a chiedersi che cosa sta comprando.
 
-**In un Data Vault:**
+## Quale sceglierei
 
-- **Scegliere come chiave di business un identificativo tecnico.** Il numero progressivo generato da un’applicazione vale solo dentro quell’applicazione. Al primo cambio di gestionale, l’hub perde il suo significato.
-- **Applicare regole di business nel raw vault.** Basta un filtro “temporaneo” che scarta gli ordini di prova per non poter più ricostruire che cosa aveva mandato la fonte.
-- **Fermarsi prima dei data mart.** Si passano mesi a caricare hub e satelliti, e il business non vede ancora un numero. È un modo sicuro per perdere lo sponsor del progetto.
+Con poche fonti abbastanza stabili, un team piccolo e il reporting come obiettivo principale, sceglierei Kimball senza pensarci troppo. Aggiungerei solo una copia storica dei dati grezzi così come arrivano, con data e fonte. Lo storage costa poco e quella copia permette di ricalcolare il passato, o di cambiare strada più avanti.
 
-## Insieme, di solito
+Il Data Vault comincia ad avere senso quando le fonti sono molte e cambiano di continuo, quando diversi team lavorano sullo stesso data warehouse, o quando c’è un obbligo di tracciabilità. Adottarlo con tre fonti e due persone perché “un giorno cresceremo” mi pare un costo certo in cambio di un beneficio ipotetico.
 
-Nei data warehouse grandi la domanda non è quale dei due, ma dove mettere ciascuno. Un’architettura frequente è questa:
+Chi ha già un data warehouse dimensionale che fatica non deve per forza ricominciare. Si può partire da un solo dominio, spesso il cliente perché è quello con più fonti in disaccordo, e costruire il vault dietro la dimensione esistente. I report continuano a leggere le stesse tabelle con gli stessi nomi. Per qualche settimana si tengono in piedi i due caricamenti e si confrontano i risultati, mettendo in conto che qualche differenza verrà da errori del vecchio ETL di cui nessuno si era accorto. A quel punto si ha in mano un caso concreto per decidere se estendere il modello agli altri domini o fermarsi.
 
-1. **Raw vault.** I dati delle fonti, integrati sulle chiavi di business, senza interpretazioni.
-2. **Business vault.** Le regole condivise: quale città vince, che cos’è un [cliente attivo](/it/posts/ai-active-customer/).
-3. **Data mart dimensionali.** Star schema alla Kimball, per report, dashboard e analisi.
-
-Il passaggio dall’uno all’altro è abbastanza naturale. Gli hub con i loro satelliti diventano dimensioni, i link con i loro satelliti diventano spesso fatti. La query complicata di prima si scrive una volta sola, nel caricamento del data mart, e nessun analista la vede mai.
-
-Il prezzo è uno strato in più da costruire, caricare e controllare. Va pagato solo se serve.
-
-## Quale scegliere
-
-**Basta Kimball** se le fonti sono poche e stabili, il team è piccolo, l’obiettivo principale è il reporting e serve dare valore in fretta. È la situazione di molte aziende. Conviene comunque conservare una copia storica dei dati grezzi: costa poco e lascia aperta la possibilità di cambiare idea.
-
-**Il Data Vault ha senso** se le fonti sono molte e cambiano spesso, se più team lavorano in parallelo sullo stesso data warehouse, o se bisogna dimostrare a un revisore che cosa si sapeva e quando. Richiede anche automazione: hub, link e satelliti seguono schemi ripetitivi, e scriverli a mano a decine è un errore.
-
-**Attenzione** se il motivo è “un giorno cresceremo”. Un Data Vault costruito per tre fonti e due persone è complessità pagata in anticipo per un problema che forse non arriverà.
-
-## Passare dall’uno all’altro senza rifare tutto
-
-Chi ha già un data warehouse dimensionale che comincia a soffrire non deve buttarlo. Può aggiungere il Data Vault dietro, un pezzo alla volta.
-
-1. **Conservare i dati grezzi da subito.** Prima ancora di decidere, salvare ogni caricamento così come arriva, con data e fonte. Quello che non si conserva oggi non si recupera più.
-2. **Scegliere un solo dominio.** Quello con più fonti e più discussioni, di solito il cliente. Non tutto il data warehouse.
-3. **Lasciare invariati gli star schema.** Per chi usa i report non deve cambiare nulla: stessi nomi, stesse colonne. Cambia solo da dove la dimensione viene alimentata.
-4. **Far girare i due caricamenti in parallelo.** Si confrontano i risultati per qualche settimana, e ogni differenza va spiegata. Spesso l’errore era nel vecchio caricamento.
-5. **Decidere se continuare.** Se il primo dominio non ha reso più facile aggiungere una fonte o ricostruire la storia, estendere il modello agli altri non cambierà il risultato.
-
-È anche il modo migliore per imparare: un dominio vero insegna più di un disegno completo dell’architettura.
-
-## Un esercizio per cominciare
-
-Prendi la tua tabella clienti, o la più importante che hai, e rispondi a tre domande.
-
-1. Quanti sistemi la alimentano, e quanti se ne aggiungeranno nei prossimi due anni?
-2. Quando due sistemi sono in disaccordo, dove è scritto chi vince?
-3. Se domani quella regola cambiasse, sapresti ricalcolare l’anno scorso?
-
-Se i sistemi sono pochi e alle altre due domande sai rispondere, un buon modello dimensionale basta. Se i sistemi sono molti e la terza risposta è no, il problema non è nei report: è nello strato che sta dietro. Ed è lì che il Data Vault comincia a guadagnarsi il suo costo.
+Se invece dovessi capire in fretta da che parte sta un’azienda, partirei dalla tabella clienti: quanti sistemi la alimentano, dove è scritto quale prevale quando non concordano, e se l’anno scorso si potrebbe ricalcolare con una regola diversa. Quando alla seconda domanda la risposta è “lo sa Marco”, il modello dei dati è un problema che viene dopo.
 
 ## Per approfondire
 
