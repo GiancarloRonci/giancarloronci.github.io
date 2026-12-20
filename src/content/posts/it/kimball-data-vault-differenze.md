@@ -164,6 +164,8 @@ Fin qui Kimball sembra vincere facile. Supponiamo però che il 1° aprile l’az
 | --- | --- | --- | --- |
 | C042 | Oro | 320 | Moncalieri |
 
+La città c’è perché, per iscriversi, Rossi ha compilato un modulo con il proprio indirizzo, che serve a spedire la tessera e i premi. Il software della fedeltà non legge il CRM: chiede i dati al cliente e li conserva per conto suo, come fanno quasi tutti i sistemi che hanno un’anagrafica. Rossi ha scritto Moncalieri, un comune alle porte di Torino. Forse abita lì e al CRM ha detto Torino per semplicità, forse ha dato un indirizzo dove è più comodo ricevere i pacchi. Dai dati non si capisce.
+
 Il marketing vuole vedere le vendite per livello fedeltà, quindi questi dati devono entrare nel data warehouse. E adesso le città di Rossi sono tre: Torino per il CRM, Milano per l’e-commerce, Moncalieri per il programma fedeltà.
 
 ### Nello star schema si modifica una tabella che esiste già

@@ -164,6 +164,8 @@ So far Kimball seems to be winning easily. But suppose that on 1 April the compa
 | --- | --- | --- | --- |
 | C042 | Gold | 320 | Moncalieri |
 
+The city is there because, to sign up, Rossi filled in a form with their address, which is used to post the card and the rewards. The loyalty software does not read the CRM: it asks the customer for the details and keeps its own copy, as almost every system with customer records does. Rossi wrote Moncalieri, a town just outside Turin. Maybe they live there and told the CRM Turin to keep things simple, maybe they gave an address where it is easier to receive parcels. The data does not say.
+
 Marketing wants to see sales by loyalty tier, so this data has to get into the data warehouse. And now Rossi has three cities: Turin for the CRM, Milan for the e-commerce platform, Moncalieri for the loyalty programme.
 
 ### In the star schema you change an existing table
