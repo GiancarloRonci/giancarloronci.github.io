@@ -63,11 +63,7 @@ const TECH = {
     'AWS Glue',
     'Amazon Redshift',
     'MySQL Aurora',
-    'MySQL',
-    'Pentaho Kettle',
-    'Stored Procedures',
     'Tableau',
-    'SOS Berlin Job Scheduler',
     'Python',
     'R',
     'XGBoost',
@@ -128,9 +124,26 @@ const TECH = {
 };
 
 // Nell'esperienza Soldo i tag mostrano anche le competenze generali, senza doppioni:
-// prima gli skill manageriali (con il metodo Agile), poi quelli tecnici, poi gli strumenti
+// prima gli skill manageriali (con il metodo Agile), poi quelli di front end dei dati
+// (BI e visualizzazione), poi gli altri skill tecnici e gli strumenti
+const SOLDO_FRONT_END = [
+  'Business Intelligence',
+  'Data Visualization',
+  'Dashboard Design',
+  'User Experience (UX)',
+  'KPI Reporting',
+  'Self-service Analytics',
+  'Tableau',
+];
+
 const SOLDO_TAGS = [
-  ...new Set([...MANAGERIAL_SKILLS, 'Agile (Scrum)', ...TECHNICAL_SKILLS, ...TECH.soldo]),
+  ...new Set([
+    ...MANAGERIAL_SKILLS,
+    'Agile (Scrum)',
+    ...SOLDO_FRONT_END,
+    ...TECHNICAL_SKILLS,
+    ...TECH.soldo,
+  ]),
 ];
 
 // Nell'esperienza da Coach i tag sono per circa il 70% soft skill e skill di front end dei dati
