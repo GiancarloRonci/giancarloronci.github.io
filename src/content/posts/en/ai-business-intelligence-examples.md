@@ -163,6 +163,14 @@ I’d start with documentation, on a single area and with one person reviewing. 
 
 For a few weeks I’d note how long the assistant takes and how long I take to check it. For some jobs it won’t add up, and you may as well do them by hand as before. I’d also keep a list of the mistakes found, because they tend to be the same ones over and over, and a list like that also tells you what your documentation is missing. Rimini’s opening date, for instance.
 
+## Conclusions
+
+In all of these examples the assistant saved work. The query, the script, the column descriptions and the draft commentary were usable, with some corrections. For this kind of task I see no reason to do without it.
+
+The mistakes were of two sorts. Some you find by reading carefully, like the shipping fee counted three times or the percentage points mistaken for percentages. Others you don’t: the platform change in June, the opening of the Rimini shop, the Trento file that never arrived. Those take someone who knows the company, or else that information has to be written down where the assistant can read it.
+
+If your team is about to bring in one of these tools, I’d also allow time for writing it down, and I’d decide beforehand who checks the results and who answers for them. The assistant prepares the number, but it’s a person who takes it into the meeting.
+
 ## Further reading
 
 Official documentation for the features mentioned, consulted in December 2026.

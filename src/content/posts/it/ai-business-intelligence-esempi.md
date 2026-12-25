@@ -163,6 +163,14 @@ Comincerei dalla documentazione, con una sola area e una persona che rilegge. Le
 
 Per qualche settimana mi segnerei quanto ci mette l’assistente e quanto ci metto io a controllare. Per certi lavori il conto non torna, e allora tanto vale farli a mano come prima. Terrei anche un elenco degli errori trovati, perché tendono a essere sempre gli stessi, e un elenco così dice anche che cosa manca nella documentazione. La data di apertura di Rimini, per esempio.
 
+## Conclusioni
+
+In tutti questi esempi l’assistente ha fatto risparmiare lavoro. La query, lo script, la descrizione delle colonne e la bozza del commento erano utilizzabili, con qualche correzione. Per questo tipo di attività non vedo motivi per farne a meno.
+
+Gli errori erano di due specie. Alcuni si trovano rileggendo con attenzione, come le spedizioni contate tre volte o i punti percentuali scambiati per percentuali. Altri no: il cambio di piattaforma a giugno, l’apertura di Rimini, il file di Trento che non è arrivato. Lì serve qualcuno che conosca l’azienda, oppure che quelle informazioni siano scritte dove l’assistente può leggerle.
+
+Se nel vostro team state per introdurre uno di questi strumenti, metterei in conto anche il tempo per scriverle, e deciderei prima chi controlla i risultati e chi ne risponde. L’assistente prepara il numero, ma in riunione lo porta una persona.
+
 ## Per approfondire
 
 Documentazione ufficiale delle funzioni citate (in inglese), consultata a dicembre 2026.
