@@ -12,7 +12,13 @@ updated: 2026-12-25
 draft: false
 ---
 
-Let’s start with a query that’s wrong. The head of an online store asks how much was sold in November on each channel, and how much was collected in shipping fees. There are two tables, `orders` and `order_lines`. You give an AI assistant the structure, type the question in more or less the same words, and get this back:
+In this article I try to show, through a few examples, what an AI assistant can do for people who work in Business Intelligence and Data Analytics: write a query, document a table, look for anomalies in sales, answer a question about a dashboard, draft the commentary on a report. For each example I show what you ask, what comes back and where it pays to double-check, because wrong answers usually look perfectly normal.
+
+It’s meant for people who work with data and want to figure out which task to start with. The examples come from a chain of homeware shops I made up so as to have some numbers to show. The assistant’s answers are made up too, with plausible mistakes. All of it applies to a general-purpose chatbot as much as to the AI features in BI software; when I’m talking about a particular product, I name it.
+
+## A query that runs and gets it wrong
+
+The head of the chain’s online store asks how much was sold in November on each channel, and how much was collected in shipping fees. There are two tables, `orders` and `order_lines`. You give an AI assistant the structure, type the question in more or less the same words, and get this back:
 
 ```sql
 SELECT o.channel,
@@ -50,8 +56,6 @@ GROUP BY o.channel;
 I’d still use AI to write SQL, every day. I’d tell it up front what one row stands for in each table, which is often enough to avoid this mess, and I’d try the result on a couple of orders I know before sending it to anyone. Here I’d also have added up shipping from the `orders` table alone, which is a one-line query.
 
 Then there’s the matter of what “sales” means: with or without VAT, with or without cancelled orders. The assistant hardly ever asks, it just picks. I’ve written [a whole article](/posts/ai-active-customer/) about that and won’t repeat it here.
-
-The online store, I should say, doesn’t exist. It belongs to a chain of homeware shops I made up so as to have some numbers to show, and the assistant’s answers in this article are made up too, with plausible mistakes. All of it applies to a general-purpose chatbot as much as to the AI features in BI software; when I’m talking about a particular product, I name it.
 
 ## The table nobody documented
 

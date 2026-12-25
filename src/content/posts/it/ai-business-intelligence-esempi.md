@@ -12,7 +12,13 @@ updated: 2026-12-25
 draft: false
 ---
 
-Partiamo da una query sbagliata. La responsabile di un e-commerce chiede quanto si è venduto a novembre su ogni canale e quanto si è incassato di spese di spedizione. Ci sono due tabelle, `ordini` e `righe_ordine`. Si passa la struttura a un assistente AI, si scrive la domanda più o meno con le stesse parole, e arriva questa:
+In questo articolo provo a mostrare, con qualche esempio, che cosa può fare un assistente AI per chi si occupa di Business Intelligence e Data Analytics: scrivere una query, documentare una tabella, cercare anomalie nelle vendite, rispondere a una domanda sulla dashboard, preparare il commento a un report. Per ogni esempio faccio vedere che cosa si chiede, che cosa torna indietro e dove conviene ricontrollare, perché le risposte sbagliate di solito hanno un aspetto del tutto normale.
+
+È pensato per chi con i dati ci lavora e vuole capire da quale attività cominciare. Gli esempi vengono da una catena di negozi di articoli per la casa che ho inventato per avere qualche numero da mostrare. Anche le risposte dell’assistente sono costruite apposta, con errori verosimili. Il discorso vale per un chatbot generico come per le funzioni AI dei software di BI; dove parlo di un prodotto in particolare lo nomino.
+
+## Una query che gira e sbaglia
+
+La responsabile dell’e-commerce della catena chiede quanto si è venduto a novembre su ogni canale e quanto si è incassato di spese di spedizione. Ci sono due tabelle, `ordini` e `righe_ordine`. Si passa la struttura a un assistente AI, si scrive la domanda più o meno con le stesse parole, e arriva questa:
 
 ```sql
 SELECT o.canale,
@@ -50,8 +56,6 @@ GROUP BY o.canale;
 L’AI per scrivere SQL io la userei comunque, tutti i giorni. Le direi in partenza che cosa rappresenta una riga di ogni tabella, cosa che spesso basta a evitare questo pasticcio, e proverei il risultato su un paio di ordini che conosco prima di mandarlo in giro. In questo caso avrei anche sommato le spedizioni dalla sola tabella `ordini`, che è una query di una riga.
 
 C’è poi la questione di che cosa sia il “venduto”: con o senza IVA, con o senza ordini annullati. L’assistente non lo chiede quasi mai, decide lui. Ci ho scritto [un articolo intero](/it/posts/ai-active-customer/) e non lo rifaccio qui.
-
-L’e-commerce, lo dico subito, non esiste. Fa parte di una catena di negozi di articoli per la casa che ho inventato per avere qualche numero da mostrare, e anche le risposte dell’assistente che trovate nell’articolo sono costruite apposta, con errori verosimili. Vale per un chatbot generico come per le funzioni AI dei software di BI; dove parlo di un prodotto in particolare lo nomino.
 
 ## La tabella che nessuno ha documentato
 
