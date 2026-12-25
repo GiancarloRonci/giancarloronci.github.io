@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <!-- Copertina: i cinque lavori dell'articolo (query, tabella, anomalia, domanda, commento);
+       sotto, il controllo di una persona: una lente che trova la riga sbagliata -->
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f6f7f8"/>
+      <stop offset="1" stop-color="#e7f1f4"/>
+    </linearGradient>
+    <rect id="card" x="-90" y="-100" width="180" height="200" rx="14" fill="#ffffff" stroke="#3a8ea3" stroke-width="3"/>
+  </defs>
+
+  <rect width="1200" height="630" fill="url(#bg)"/>
+
+  <!-- dalle schede al controllo -->
+  <g stroke="#3a8ea3" stroke-width="4" fill="none" stroke-linecap="round" opacity="0.55">
+    <path d="M160 280 V 325 Q 160 345 180 345 H 1020 Q 1040 345 1040 325 V 280"/>
+    <path d="M380 280 V 345 M600 280 V 385 M820 280 V 345"/>
+  </g>
+
+  <!-- 1. query -->
+  <g transform="translate(160 180)">
+    <use href="#card"/>
+    <path d="M-90 -66 V -86 A 14 14 0 0 1 -76 -100 H 76 A 14 14 0 0 1 90 -86 V -66 Z" fill="#1f5a68"/>
+    <g fill="#9cc6d1"><circle cx="-70" cy="-83" r="5"/><circle cx="-54" cy="-83" r="5"/><circle cx="-38" cy="-83" r="5"/></g>
+    <g fill="#3a8ea3"><rect x="-66" y="-40" width="44" height="10" rx="5"/><rect x="-66" y="10" width="34" height="10" rx="5"/><rect x="-66" y="60" width="52" height="10" rx="5"/></g>
+    <g fill="#c9d3d8"><rect x="-12" y="-40" width="70" height="10" rx="5"/><rect x="-46" y="-15" width="88" height="10" rx="5"/><rect x="-22" y="10" width="84" height="10" rx="5"/><rect x="-46" y="35" width="66" height="10" rx="5"/><rect x="-4" y="60" width="50" height="10" rx="5"/></g>
+  </g>
+
+  <!-- 2. tabella -->
+  <g transform="translate(380 180)">
+    <use href="#card"/>
+    <rect x="-66" y="-72" width="132" height="28" rx="6" fill="#3a8ea3"/>
+    <g fill="#9cc6d1"><rect x="-66" y="-30" width="38" height="16" rx="5"/><rect x="-66" y="-2" width="38" height="16" rx="5"/><rect x="-66" y="26" width="38" height="16" rx="5"/><rect x="-66" y="54" width="38" height="16" rx="5"/></g>
+    <g fill="#c9d3d8"><rect x="-18" y="-30" width="84" height="16" rx="5"/><rect x="-18" y="-2" width="84" height="16" rx="5"/></g>
+    <g fill="none" stroke="#e0a94a" stroke-width="3" stroke-dasharray="7 6"><rect x="-17" y="26" width="82" height="16" rx="5"/><rect x="-17" y="54" width="82" height="16" rx="5"/></g>
+  </g>
+
+  <!-- 3. anomalia -->
+  <g transform="translate(600 180)">
+    <use href="#card"/>
+    <path d="M-64 -66 V 66 H 66" fill="none" stroke="#c9d3d8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M-50 -20 L -28 -34 L -6 -18 L 16 42 L 38 -26 L 60 -36" fill="none" stroke="#3a8ea3" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="16" cy="42" r="11" fill="#e0a94a"/>
+  </g>
+
+  <!-- 4. domanda -->
+  <g transform="translate(820 180)">
+    <use href="#card"/>
+    <path d="M-52 -70 H 40 A 14 14 0 0 1 54 -56 V -14 A 14 14 0 0 1 40 0 H -24 L -46 20 V 0 H -52 A 14 14 0 0 1 -66 -14 V -56 A 14 14 0 0 1 -52 -70 Z" fill="#1f5a68"/>
+    <path d="M-18 -46 A 13 13 0 1 1 -2 -33 Q -5 -31 -5 -25" fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round"/>
+    <circle cx="-5" cy="-13" r="4" fill="#ffffff"/>
+    <g fill="#9cc6d1"><rect x="-22" y="48" width="18" height="24" rx="4"/><rect x="4" y="36" width="18" height="36" rx="4"/></g>
+    <rect x="30" y="18" width="18" height="54" rx="4" fill="#3a8ea3"/>
+  </g>
+
+  <!-- 5. commento -->
+  <g transform="translate(1040 180)">
+    <use href="#card"/>
+    <rect x="-66" y="-70" width="78" height="14" rx="7" fill="#1f5a68"/>
+    <g fill="#c9d3d8"><rect x="-66" y="-38" width="132" height="10" rx="5"/><rect x="-66" y="-14" width="118" height="10" rx="5"/><rect x="-66" y="10" width="50" height="10" rx="5"/><rect x="-66" y="34" width="132" height="10" rx="5"/><rect x="-66" y="58" width="84" height="10" rx="5"/></g>
+    <rect x="-8" y="10" width="74" height="10" rx="5" fill="#e0a94a"/>
+  </g>
+
+  <!-- il controllo: tre righe, una non torna -->
+  <rect x="370" y="385" width="460" height="190" rx="16" fill="#ffffff" stroke="#3a8ea3" stroke-width="3"/>
+  <g fill="none" stroke="#3a8ea3" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M402 429 L 411 438 L 427 420 M402 533 L 411 542 L 427 524"/>
+  </g>
+  <g fill="#c9d3d8"><rect x="450" y="423" width="200" height="12" rx="6"/><rect x="450" y="475" width="170" height="12" rx="6"/><rect x="450" y="527" width="220" height="12" rx="6"/></g>
+  <g fill="#9cc6d1"><rect x="730" y="423" width="64" height="12" rx="6"/><rect x="730" y="527" width="50" height="12" rx="6"/></g>
+  <path d="M405 472 L 423 490 M423 472 L 405 490" stroke="#e0a94a" stroke-width="6" stroke-linecap="round"/>
+  <path d="M793 512 L 846 565" stroke="#1f5a68" stroke-width="15" stroke-linecap="round"/>
+  <circle cx="762" cy="481" r="41" fill="#f6f7f8" stroke="#1f5a68" stroke-width="9"/>
+  <rect x="738" y="473" width="48" height="16" rx="8" fill="#e0a94a"/>
+</svg>
