@@ -12,11 +12,11 @@ updated: 2026-12-25
 draft: false
 ---
 
-In questo articolo provo a mostrare, con qualche esempio, che cosa può fare un assistente AI per chi si occupa di Business Intelligence e Data Analytics: scrivere una query, documentare una tabella, cercare anomalie nelle vendite, rispondere a una domanda sulla dashboard, preparare il commento a un report. Per ogni esempio faccio vedere che cosa si chiede, che cosa torna indietro e dove conviene ricontrollare, perché le risposte sbagliate di solito hanno un aspetto del tutto normale.
+In questo articolo provo a mostrare, con qualche esempio, che cosa può fare un assistente AI per chi si occupa di Business Intelligence e Data Analytics: scrivere una query, documentare una tabella, cercare anomalie nelle vendite, rispondere a una domanda sulla dashboard, preparare il commento a un report. Per ogni esempio faccio vedere che cosa si chiede, che cosa torna indietro e dove conviene ricontrollare, perché le risposte sbagliate di solito hanno un aspetto del tutto normale. Proviamo anche a dire il motivo per cui l’assistente AI potrebbe sbagliare.
 
 È pensato per chi con i dati ci lavora e vuole capire da quale attività cominciare. Gli esempi vengono da una catena di negozi di articoli per la casa che ho inventato per avere qualche numero da mostrare. Anche le risposte dell’assistente sono costruite apposta, con errori verosimili. Il discorso vale per un chatbot generico come per le funzioni AI dei software di BI; dove parlo di un prodotto in particolare lo nomino.
 
-## Una query che gira e sbaglia
+## Esempio 1. Una query che gira e sbaglia
 
 La responsabile dell’e-commerce della catena chiede quanto si è venduto a novembre su ogni canale e quanto si è incassato di spese di spedizione. Ci sono due tabelle, `ordini` e `righe_ordine`. Si passa la struttura a un assistente AI, si scrive la domanda più o meno con le stesse parole, e arriva questa:
 
@@ -83,7 +83,7 @@ L’AI per scrivere SQL io la userei comunque, tutti i giorni. Il risultato lo p
 
 C’è poi la questione di che cosa sia il “venduto”: con o senza IVA, con o senza ordini annullati. L’assistente non lo chiede quasi mai, decide lui. Ci ho scritto [un articolo intero](/it/posts/ai-active-customer/) e non lo rifaccio qui.
 
-## La tabella che nessuno ha documentato
+## Esempio 2. La tabella che nessuno ha documentato
 
 Nel data warehouse della catena c’è una tabella `resi`. L’ha creata qualcuno che nel frattempo ha cambiato lavoro, la riempie ogni notte una query di duecento righe, e di documentazione c’è un commento che dice “sistemare”.
 
@@ -100,7 +100,7 @@ Le supposizioni si portano a chi segue i resi. Che magari risponde che `dt_rif` 
 
 Lo stesso si può fare con i campi calcolati di una dashboard. Tableau Agent, per dirne uno, spiega a parole anche i calcoli che esistono già, e con certe formule ereditate, piene di IF annidati, è un sollievo. Quello che non può sapere è perché tre anni fa si decise di togliere i buoni regalo dal venduto. Bisogna trovare chi c’era e farselo raccontare, poi scriverlo nella [definizione della metrica](/it/posts/definire-una-metrica/) così la volta dopo non serve.
 
-## Quaranta negozi da guardare ogni mercoledì
+## Esempio 3. Quaranta negozi da guardare ogni mercoledì
 
 La catena ha quaranta negozi e il mercoledì mattina una persona scorre il venduto del martedì cercando a occhio quello che non va.
 
@@ -114,7 +114,7 @@ Tutto bene, se non fosse che quel martedì da Trento non è arrivato niente. Nem
 
 Un’ultima cosa su Verona. Se chiedi all’assistente perché le vendite sono scese, una spiegazione te la dà sempre, il maltempo o il ponte o un concorrente che ha aperto in zona. Nei dati che gli hai passato non c’è niente di tutto questo.
 
-## “Quale negozio è cresciuto di più?”
+## Esempio 4. “Quale negozio è cresciuto di più?”
 
 Le domande in linguaggio naturale sono la funzione che si vede in tutte le demo, e quella di cui mi fido meno. Il direttore commerciale scrive: “Quale negozio è cresciuto di più nel 2025?”. Risposta: Rimini, +48%, da 640.000 a 947.000 euro.
 
@@ -126,7 +126,7 @@ Gli strumenti per scriverglielo esistono. In Power BI si possono preparare per C
 
 Prima di aprire la funzione a tutta l’azienda preparerei una ventina di domande di cui conosco la risposta, con dentro un caso come Rimini, da rifare a ogni modifica del modello. E pretenderei di vedere, sotto ogni numero, periodo e filtri usati.
 
-## Il commento al report
+## Esempio 5. Il commento al report
 
 Ultimo giorno utile per mandare il report di novembre alla direzione. I numeri ci sono, manca il testo.
 

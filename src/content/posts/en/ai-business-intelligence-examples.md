@@ -12,11 +12,11 @@ updated: 2026-12-25
 draft: false
 ---
 
-In this article I try to show, through a few examples, what an AI assistant can do for people who work in Business Intelligence and Data Analytics: write a query, document a table, look for anomalies in sales, answer a question about a dashboard, draft the commentary on a report. For each example I show what you ask, what comes back and where it pays to double-check, because wrong answers usually look perfectly normal.
+In this article I try to show, through a few examples, what an AI assistant can do for people who work in Business Intelligence and Data Analytics: write a query, document a table, look for anomalies in sales, answer a question about a dashboard, draft the commentary on a report. For each example I show what you ask, what comes back and where it pays to double-check, because wrong answers usually look perfectly normal. We also try to say why the AI assistant might get it wrong.
 
 It’s meant for people who work with data and want to figure out which task to start with. The examples come from a chain of homeware shops I made up so as to have some numbers to show. The assistant’s answers are made up too, with plausible mistakes. All of it applies to a general-purpose chatbot as much as to the AI features in BI software; when I’m talking about a particular product, I name it.
 
-## A query that runs and gets it wrong
+## Example 1. A query that runs and gets it wrong
 
 The head of the chain’s online store asks how much was sold in November on each channel, and how much was collected in shipping fees. There are two tables, `orders` and `order_lines`. You give an AI assistant the structure, type the question in more or less the same words, and get this back:
 
@@ -83,7 +83,7 @@ I’d still use AI to write SQL, every day. I’d try the result on a couple of 
 
 Then there’s the matter of what “sales” means: with or without VAT, with or without cancelled orders. The assistant hardly ever asks, it just picks. I’ve written [a whole article](/posts/ai-active-customer/) about that and won’t repeat it here.
 
-## The table nobody documented
+## Example 2. The table nobody documented
 
 The chain’s data warehouse has a table called `returns`. Whoever created it has since changed jobs, a two-hundred-line query fills it every night, and the documentation is a comment that says “fix this”.
 
@@ -100,7 +100,7 @@ The guesses go to the person who handles returns. Who may well reply that `ref_d
 
 You can do the same with the calculated fields in a dashboard. Tableau Agent, to name one, will also explain calculations that already exist, and with some inherited formulas full of nested IFs that’s a relief. What it can’t know is why, three years ago, someone decided to take gift cards out of sales. You have to find a person who was there and get the story, then write it into the [metric definition](/posts/how-to-define-a-metric/) so nobody has to go looking again.
 
-## Forty shops to look at every Wednesday
+## Example 3. Forty shops to look at every Wednesday
 
 The chain has forty shops, and on Wednesday mornings someone scrolls through Tuesday’s sales looking for whatever seems off.
 
@@ -114,7 +114,7 @@ That’s the kind of hole you only find if you thought of it beforehand. The scr
 
 One more thing about Verona. If you ask the assistant why sales fell, it will always give you an explanation, bad weather or the long weekend or a competitor opening nearby. None of that is in the data you gave it.
 
-## “Which shop grew the most?”
+## Example 4. “Which shop grew the most?”
 
 Plain-language questions are the feature you see in every demo, and the one I trust least. The sales director types: “Which shop grew the most in 2025?”. Answer: Rimini, +48%, from 640,000 to 947,000 euros.
 
@@ -126,7 +126,7 @@ There are tools for telling it. In Power BI you can prepare *verified answers* f
 
 Before opening the feature to the whole company I’d prepare twenty or so questions I know the answer to, with a case like Rimini among them, and run them again after every change to the model. And I’d insist on seeing the period and filters used under every number.
 
-## The commentary on the report
+## Example 5. The commentary on the report
 
 It’s the last day to get the November report to senior management. The numbers are there, the text isn’t.
 
