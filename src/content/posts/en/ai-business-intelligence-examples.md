@@ -53,7 +53,33 @@ WHERE o.order_date >= '2026-11-01'
 GROUP BY o.channel;
 ```
 
-I’d still use AI to write SQL, every day. I’d tell it up front what one row stands for in each table, which is often enough to avoid this mess, and I’d try the result on a couple of orders I know before sending it to anyone. Here I’d also have added up shipping from the `orders` table alone, which is a one-line query.
+To be fair, this is the kind of mistake you get from a request written in a hurry. Explain what one row stands for in each table and a good assistant is unlikely to fall for it. The trickier case is when the context is all there and the answer is wrong anyway.
+
+This time the request is orders, sales and average value by month, leaving out cancelled orders. The assistant is told that `orders` has one row per order, that `amount` is the product total including VAT, and that cancelled orders have `status = 'CANCELLED'`. That’s what the documentation says. The query is the one I’d write myself:
+
+```sql
+SELECT DATE_TRUNC('month', order_date) AS month,
+       COUNT(*) AS orders,
+       SUM(amount) AS sales,
+       SUM(amount) / COUNT(*) AS average_value
+FROM orders
+WHERE status <> 'CANCELLED'
+GROUP BY 1
+ORDER BY 1;
+```
+
+| Month | Orders | Sales | Average value |
+| --- | --- | --- | --- |
+| May | 950 | €38,000 | €40.00 |
+| June | 1,050 | €38,000 | €36.19 |
+
+It looks as if orders went up by 10% in June and customers are spending less. In fact the two months are identical: a thousand orders of 40 euros, fifty of them cancelled.
+
+What happened is that on 1 June the online store changed platform. When an order was cancelled, the old one changed its status. The new one leaves the order as it is and records a second one with a negative amount. In sales the two cancel out, so the total even agrees with the accounts. In the count, though, a cancelled order is worth two. Once you know, you just count reversals as −1, putting `SUM(CASE WHEN amount < 0 THEN -1 ELSE 1 END)` in place of `COUNT(*)`, and June goes back to 950 orders of 40 euros.
+
+You couldn’t tell from the table structure, and the documentation was still stuck in May. An assistant that can query the data has some chance of noticing, if you ask it to. Before the query I’d have it look at the minimum and maximum of `amount` and the number of rows per `status`, month by month: the negative amounts that turn up in June, and the cancelled orders that vanish that same month, are easy to spot. And I’d ask it to list what it took for granted, so that whoever worked on the platform change can read the list.
+
+I’d still use AI to write SQL, every day. I’d try the result on a couple of orders I know, including a cancelled one, before sending it to anyone.
 
 Then there’s the matter of what “sales” means: with or without VAT, with or without cancelled orders. The assistant hardly ever asks, it just picks. I’ve written [a whole article](/posts/ai-active-customer/) about that and won’t repeat it here.
 
@@ -125,7 +151,7 @@ Reading over a text like this, I’d compare every figure with the table and sto
 
 ## What I wouldn’t paste in
 
-Almost nothing I’ve described needs real data. The query can be written from the column names and two fake orders. For the `returns` table the code is enough, once you’ve checked there are no passwords in it. The commentary does need the totals, and a monthly sales figure that isn’t out yet is already confidential, so that calls for a tool the company has approved.
+Almost nothing I’ve described needs real data. The queries can be written from the column names and a few fake orders, and you can run the checks on negative amounts yourself in the data warehouse, without pasting anything. For the `returns` table the code is enough, once you’ve checked there are no passwords in it. The commentary does need the totals, and a monthly sales figure that isn’t out yet is already confidential, so that calls for a tool the company has approved.
 
 Approved means someone has read the terms and knows whether the data is used to train models and how long it stays there. AWS, for example, says in its documentation that queries, data and schemas passed to Redshift’s generative SQL are not used to train foundation models. The free account opened with a personal email is another matter, and a customer list that ends up there isn’t coming back.
 

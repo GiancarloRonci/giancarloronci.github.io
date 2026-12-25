@@ -53,7 +53,33 @@ WHERE o.data_ordine >= '2026-11-01'
 GROUP BY o.canale;
 ```
 
-L’AI per scrivere SQL io la userei comunque, tutti i giorni. Le direi in partenza che cosa rappresenta una riga di ogni tabella, cosa che spesso basta a evitare questo pasticcio, e proverei il risultato su un paio di ordini che conosco prima di mandarlo in giro. In questo caso avrei anche sommato le spedizioni dalla sola tabella `ordini`, che è una query di una riga.
+Va detto che questo è un errore da richiesta scritta in fretta. Se si spiega che cosa rappresenta una riga di ogni tabella, difficilmente un buon assistente ci casca. Più insidioso è il caso in cui il contesto c’è tutto e la risposta è sbagliata lo stesso.
+
+Stavolta la richiesta è: ordini, venduto e valore medio per mese, senza gli ordini annullati. All’assistente si dice che `ordini` ha una riga per ordine, che `importo` è il totale dei prodotti IVA inclusa e che gli annullati hanno `stato = 'ANNULLATO'`. È quello che c’è scritto nella documentazione. La query è quella che scriverei anch’io:
+
+```sql
+SELECT DATE_TRUNC('month', data_ordine) AS mese,
+       COUNT(*) AS ordini,
+       SUM(importo) AS venduto,
+       SUM(importo) / COUNT(*) AS valore_medio
+FROM ordini
+WHERE stato <> 'ANNULLATO'
+GROUP BY 1
+ORDER BY 1;
+```
+
+| Mese | Ordini | Venduto | Valore medio |
+| --- | --- | --- | --- |
+| Maggio | 950 | 38.000 € | 40,00 € |
+| Giugno | 1.050 | 38.000 € | 36,19 € |
+
+A giugno sembra che gli ordini siano aumentati del 10% e che i clienti spendano meno. Invece i due mesi sono identici: mille ordini da 40 euro, cinquanta annullati.
+
+È successo che il primo giugno l’e-commerce ha cambiato piattaforma. Quella vecchia, quando un ordine veniva annullato, ne cambiava lo stato. Quella nuova lascia l’ordine com’è e ne registra un secondo con l’importo negativo. Nel venduto i due si compensano, e infatti il totale torna anche con quello della contabilità. Nel conteggio invece un ordine annullato vale due. Una volta che lo si sa, basta contare gli storni come −1, mettendo `SUM(CASE WHEN importo < 0 THEN -1 ELSE 1 END)` al posto di `COUNT(*)`, e giugno torna a 950 ordini da 40 euro.
+
+Dalla struttura della tabella non si poteva capire, e la documentazione era rimasta a maggio. Un assistente che può interrogare i dati ha qualche possibilità di accorgersene, se glielo si chiede. Prima della query gli farei guardare valori minimi e massimi di `importo` e numero di righe per `stato`, mese per mese: gli importi negativi che compaiono a giugno, e gli annullati che nello stesso mese spariscono, si vedono subito. E gli chiederei di elencare che cosa ha dato per scontato, così l’elenco lo può leggere chi ha seguito il cambio di piattaforma.
+
+L’AI per scrivere SQL io la userei comunque, tutti i giorni. Il risultato lo proverei su un paio di ordini che conosco, compreso uno annullato, prima di mandarlo in giro.
 
 C’è poi la questione di che cosa sia il “venduto”: con o senza IVA, con o senza ordini annullati. L’assistente non lo chiede quasi mai, decide lui. Ci ho scritto [un articolo intero](/it/posts/ai-active-customer/) e non lo rifaccio qui.
 
@@ -125,7 +151,7 @@ Rileggendo un testo del genere confronterei ogni cifra con la tabella e mi ferme
 
 ## Che cosa non incollerei
 
-Per quasi tutto quello che ho raccontato i dati veri non servono. La query si scrive con i nomi delle colonne e due ordini finti. Per la tabella `resi` basta il codice, dopo aver guardato che dentro non ci siano password. Il commento vuole i totali, e un venduto mensile non ancora uscito è già un’informazione riservata, quindi lì serve uno strumento approvato dall’azienda.
+Per quasi tutto quello che ho raccontato i dati veri non servono. Le query si scrivono con i nomi delle colonne e qualche ordine finto, e i controlli sugli importi negativi si possono lanciare da soli nel data warehouse, senza incollare niente. Per la tabella `resi` basta il codice, dopo aver guardato che dentro non ci siano password. Il commento vuole i totali, e un venduto mensile non ancora uscito è già un’informazione riservata, quindi lì serve uno strumento approvato dall’azienda.
 
 Approvato vuol dire che qualcuno ha letto le condizioni e sa se i dati vengono usati per addestrare i modelli e per quanto tempo restano lì. AWS, per esempio, scrive nella documentazione che query, dati e schemi passati all’SQL generativo di Redshift non vengono usati per l’addestramento dei modelli di base. L’account gratuito aperto con l’email personale è un altro discorso, e un elenco clienti finito lì non si recupera.
 
