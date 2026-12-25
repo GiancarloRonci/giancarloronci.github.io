@@ -286,6 +286,7 @@ export const CV: Record<Lang, Cv> = {
         highlights: [
           'Team leadership',
           'Business requirements analysis',
+          'Presales activities in direct contact with customers, for analytics solutions based on Data Warehouses and Data Lakes',
           'Testing and Data Quality',
           'Management of the project data model, with strong data modeling skills in both Kimball and Data Vault: star schemas and conformed dimensions for analysis and reporting; hubs, links and satellites for integrating and historizing data from multiple sources',
           'Development of ETL flows with graphical, parallel tools (IBM DataStage, Pentaho Kettle) and of the reporting layer',
@@ -469,6 +470,7 @@ export const CV: Record<Lang, Cv> = {
         highlights: [
           'Team leadership',
           'Analisi dei requisiti di business',
+          'Attività di prevendita a diretto contatto con i clienti, per soluzioni di analytics basate su Data Warehouse e Data Lake',
           'Testing e Data Quality',
           'Gestione del modello dati di progetto, con solide competenze di data modelling sia Kimball sia Data Vault: star schema e dimensioni conformi per analisi e reporting; hub, link e satellite per integrare e storicizzare i dati di più sorgenti',
           'Sviluppo dei flussi ETL con strumenti grafici e paralleli (IBM DataStage, Pentaho Kettle) e del livello di reporting',
