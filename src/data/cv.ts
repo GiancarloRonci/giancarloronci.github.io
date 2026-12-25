@@ -259,7 +259,7 @@ export const CV: Record<Lang, Cv> = {
         technologies: SOLDO_TAGS,
       },
       {
-        period: 'Sep 2018 – Present',
+        period: 'Jan 2015 – Present',
         title: 'Data & Analytics Coach',
         logo: '/assets/images/companies/coaching.svg',
         logoAlt: 'Coaching icon',
@@ -443,7 +443,7 @@ export const CV: Record<Lang, Cv> = {
         technologies: SOLDO_TAGS,
       },
       {
-        period: 'Set 2018 – Oggi',
+        period: 'Gen 2015 – Oggi',
         title: 'Data & Analytics Coach',
         logo: '/assets/images/companies/coaching.svg',
         logoAlt: 'Icona coaching',
