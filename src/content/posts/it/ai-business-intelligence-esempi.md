@@ -33,9 +33,9 @@ GROUP BY o.canale;
 
 Gira al primo colpo. Il venduto è giusto e le spese di spedizione sono gonfiate, perché l’ordine con tre prodotti ha tre righe e il join ripete la spedizione su tutte e tre.
 
-Lo vedi con due ordini. Uno ha tre prodotti da 20, 30 e 50 euro e 6 euro di spedizione; l’altro ha un prodotto da 40 e 5 di spedizione. Il venduto fa 140. Le spedizioni dovrebbero fare 11 e la query dice 23.
+Lo vedi con due ordini. Uno ha tre prodotti da 20, 30 e 50 euro e 6 euro di spedizione; l’altro ha un prodotto da 40 e 5 di spedizione. Il venduto fa 140. Le spedizioni dovrebbero fare 11 e la query dice erroneamente 23.
 
-Chi scrive SQL da un po’ questo errore l’ha fatto almeno una volta, quindi non è il caso di scandalizzarsi. Però su due ordini si vede subito, su ventimila no: esce un totale un po’ alto e nessuno va a rifare la somma. Per sistemarlo si sommano prima le righe di ciascun ordine e poi si fa il join:
+Chi scrive SQL da un po’ questo errore l’ha fatto almeno una volta, quindi non è il caso di scandalizzarsi. Però su due ordini si vede subito, su ventimila no: esce un totale un po’ alto e nessuno va a rifare la somma. Per sistemarlo si sommano prima le righe di ciascun ordine solo relativamente al valore dell’ordine (vedi sezione `WITH` in testa alla query) e poi si fa il join che non crea duplicazioni questa volta per il calcolo della spesa di spedizione. Considera infatti che le spese di spedizione sono a livello della tabella master, chiamata `ordini`.
 
 ```sql
 WITH righe AS (
@@ -55,7 +55,7 @@ GROUP BY o.canale;
 
 Va detto che questo è un errore da richiesta scritta in fretta. Se si spiega che cosa rappresenta una riga di ogni tabella, difficilmente un buon assistente ci casca. Più insidioso è il caso in cui il contesto c’è tutto e la risposta è sbagliata lo stesso.
 
-Stavolta la richiesta è: ordini, venduto e valore medio per mese, senza gli ordini annullati. All’assistente si dice che `ordini` ha una riga per ordine, che `importo` è il totale dei prodotti IVA inclusa e che gli annullati hanno `stato = 'ANNULLATO'`. È quello che c’è scritto nella documentazione. La query è quella che scriverei anch’io:
+Vediamo un secondo esempio, sempre basato sugli stessi dati: stavolta la richiesta è: ordini, venduto e valore medio per mese, senza gli ordini annullati. All’assistente si dice che `ordini` ha una riga per ordine, che `importo` è il totale dei prodotti IVA inclusa e che gli annullati hanno `stato = 'ANNULLATO'`. È quello che c’è scritto nella documentazione. La query è quella che scriverei anch’io:
 
 ```sql
 SELECT DATE_TRUNC('month', data_ordine) AS mese,
@@ -81,11 +81,11 @@ Dalla struttura della tabella non si poteva capire, e la documentazione era rima
 
 L’AI per scrivere SQL io la userei comunque, tutti i giorni. Il risultato lo proverei su un paio di ordini che conosco, compreso uno annullato, prima di mandarlo in giro.
 
-C’è poi la questione di che cosa sia il “venduto”: con o senza IVA, con o senza ordini annullati. L’assistente non lo chiede quasi mai, decide lui. Ci ho scritto [un articolo intero](/it/posts/ai-active-customer/) e non lo rifaccio qui.
+C’è poi la questione di che cosa sia il “venduto”: con o senza IVA, con o senza ordini annullati. L’assistente non lo chiede quasi mai, decide lui. Ci ho scritto [un articolo intero](/it/posts/ai-active-customer/) sulla faccenda.
 
 ## Esempio 2. La tabella che nessuno ha documentato
 
-Nel data warehouse della catena c’è una tabella `resi`. L’ha creata qualcuno che nel frattempo ha cambiato lavoro, la riempie ogni notte una query di duecento righe, e di documentazione c’è un commento che dice “sistemare”.
+Nel data warehouse c’è una tabella chiamata `resi`. L’ha creata qualcuno che nel frattempo ha cambiato lavoro, la riempie ogni notte una query di duecento righe, e di documentazione c’è un commento inquietante che dice “sistemare”.
 
 È il lavoro da cui partirei, perché è noioso, lo rimandiamo tutti e un errore si corregge senza danni. Si incolla il codice del caricamento e si chiede di descrivere le colonne, specificando una cosa: per ognuna l’assistente deve dire se il significato l’ha letto nel codice o se lo sta supponendo dal nome. Ne esce una tabella così.
 

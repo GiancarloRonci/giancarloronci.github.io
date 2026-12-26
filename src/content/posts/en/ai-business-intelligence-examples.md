@@ -33,9 +33,9 @@ GROUP BY o.channel;
 
 It runs first time. Sales are right and shipping is inflated, because an order with three products has three lines and the join repeats the shipping fee on all of them.
 
-Two orders are enough to see it. One has three products at 20, 30 and 50 euros, plus 6 euros of shipping; the other has one product at 40, plus 5 of shipping. Sales come to 140. Shipping should be 11 and the query says 23.
+Two orders are enough to see it. One has three products at 20, 30 and 50 euros, plus 6 euros of shipping; the other has one product at 40, plus 5 of shipping. Sales come to 140. Shipping should be 11 and the query wrongly says 23.
 
-Anyone who has written SQL for a while has made this mistake at least once, so there’s no need to be shocked. But what’s obvious on two orders isn’t on twenty thousand: you get a total that’s a bit high and nobody redoes the sum. To fix it, add up the lines of each order first and join afterwards:
+Anyone who has written SQL for a while has made this mistake at least once, so there’s no need to be shocked. But what’s obvious on two orders isn’t on twenty thousand: you get a total that’s a bit high and nobody redoes the sum. To fix it, first add up the lines of each order, only for the order value (see the `WITH` section at the top of the query), and then do the join, which this time creates no duplicates when calculating shipping. Bear in mind that shipping fees sit at the level of the master table, called `orders`.
 
 ```sql
 WITH line_totals AS (
@@ -55,7 +55,7 @@ GROUP BY o.channel;
 
 To be fair, this is the kind of mistake you get from a request written in a hurry. Explain what one row stands for in each table and a good assistant is unlikely to fall for it. The trickier case is when the context is all there and the answer is wrong anyway.
 
-This time the request is orders, sales and average value by month, leaving out cancelled orders. The assistant is told that `orders` has one row per order, that `amount` is the product total including VAT, and that cancelled orders have `status = 'CANCELLED'`. That’s what the documentation says. The query is the one I’d write myself:
+Let’s look at a second example, still based on the same data: this time the request is orders, sales and average value by month, leaving out cancelled orders. The assistant is told that `orders` has one row per order, that `amount` is the product total including VAT, and that cancelled orders have `status = 'CANCELLED'`. That’s what the documentation says. The query is the one I’d write myself:
 
 ```sql
 SELECT DATE_TRUNC('month', order_date) AS month,
@@ -81,11 +81,11 @@ You couldn’t tell from the table structure, and the documentation was still st
 
 I’d still use AI to write SQL, every day. I’d try the result on a couple of orders I know, including a cancelled one, before sending it to anyone.
 
-Then there’s the matter of what “sales” means: with or without VAT, with or without cancelled orders. The assistant hardly ever asks, it just picks. I’ve written [a whole article](/posts/ai-active-customer/) about that and won’t repeat it here.
+Then there’s the matter of what “sales” means: with or without VAT, with or without cancelled orders. The assistant hardly ever asks, it just picks. I’ve written [a whole article](/posts/ai-active-customer/) about this whole business.
 
 ## Example 2. The table nobody documented
 
-The chain’s data warehouse has a table called `returns`. Whoever created it has since changed jobs, a two-hundred-line query fills it every night, and the documentation is a comment that says “fix this”.
+The data warehouse has a table called `returns`. Whoever created it has since changed jobs, a two-hundred-line query fills it every night, and the documentation is an unsettling comment that says “fix this”.
 
 This is the job I’d start with, because it’s boring, we all put it off, and a mistake can be corrected without much harm. You paste in the load code and ask for a description of the columns, with one condition: for each of them the assistant has to say whether it read the meaning in the code or is guessing from the name. You get something like this.
 
