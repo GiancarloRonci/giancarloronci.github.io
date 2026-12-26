@@ -87,18 +87,26 @@ C’è poi la questione di che cosa sia il “venduto”: con o senza IVA, con o
 
 Nel data warehouse c’è una tabella chiamata `resi`. L’ha creata qualcuno che nel frattempo ha cambiato lavoro, la riempie ogni notte una query di duecento righe, e di documentazione c’è un commento inquietante che dice “sistemare”.
 
-È il lavoro da cui partirei, perché è noioso, lo rimandiamo tutti e un errore si corregge senza danni. Si incolla il codice del caricamento e si chiede di descrivere le colonne, specificando una cosa: per ognuna l’assistente deve dire se il significato l’ha letto nel codice o se lo sta supponendo dal nome. Ne esce una tabella così.
+È il lavoro da cui partirei, perché è noioso, lo rimandiamo tutti e un errore si corregge senza danni, purché lo si trovi prima di pubblicare la documentazione. All’assistente si incolla il codice della query notturna e si chiede di descrivere le colonne. Aggiungerei una condizione: per ognuna deve dire se il significato l’ha letto nel codice o se lo sta supponendo dal nome. Ne esce una tabella così.
 
 | Colonna | Descrizione proposta | Da dove viene |
 | --- | --- | --- |
 | `id_reso` | Identificativo del reso | Codice |
-| `importo` | Importo rimborsato, spedizione esclusa | Codice: la spedizione viene sottratta |
+| `importo` | Importo del reso, spedizione esclusa | Codice: la spedizione viene sottratta |
 | `dt_rif` | Data in cui il cliente ha chiesto il reso | Supposizione dal nome |
-| `stato` | 1 aperto, 2 approvato, 3 chiuso | Supposizione: nel codice compare solo il filtro `stato = 3` |
+| `stato` | 1 aperto, 2 approvato, 3 chiuso | Supposizione: nel codice ci sono solo i numeri, senza spiegazioni |
 
-Le supposizioni si portano a chi segue i resi. Che magari risponde che `dt_rif` è la data del rimborso e che 3 significa “respinto”. Senza quella terza colonna sarebbero finite nel [data catalog](/it/posts/cos-e-un-data-catalog/) due descrizioni sbagliate e scritte benissimo, e a quel punto era meglio lasciarle vuote: davanti a un campo vuoto la gente chiede.
+A leggerla di fretta sembra tutto a posto. Le quattro descrizioni sono scritte con lo stesso tono sicuro, e “1 aperto, 2 approvato, 3 chiuso” è proprio quello che uno si aspetta. Poi si chiede a chi segue i resi, e si scopre che `dt_rif` è la data del rimborso e che 3 vuol dire “respinto”. Due descrizioni su quattro sono sbagliate.
 
-Lo stesso si può fare con i campi calcolati di una dashboard. Tableau Agent, per dirne uno, spiega a parole anche i calcoli che esistono già, e con certe formule ereditate, piene di IF annidati, è un sollievo. Quello che non può sapere è perché tre anni fa si decise di togliere i buoni regalo dal venduto. Bisogna trovare chi c’era e farselo raccontare, poi scriverlo nella [definizione della metrica](/it/posts/definire-una-metrica/) così la volta dopo non serve.
+Mettiamo che nessuno l’avesse chiesto e che le descrizioni fossero finite nel [data catalog](/it/posts/cos-e-un-data-catalog/) così com’erano. Un analista deve calcolare quanto si è rimborsato a novembre. Legge che 3 significa “chiuso”, filtra `stato = 3` e ottiene 2.400 euro. Sono i sessanta resi respinti, cioè proprio quelli per cui non è stato rimborsato niente. I rimborsi veri sono i 340 con stato 2, e valgono 13.600 euro.
+
+Con la data succede qualcosa di meno vistoso. Un cliente compra il 3 novembre, chiede il reso il 13 e viene rimborsato il 27. Chi crede che `dt_rif` sia la data della richiesta calcola 24 giorni invece di 10, e conclude che i clienti ci mettono più di tre settimane a decidere. In mezzo ci sono due settimane di lavorazione nostra, che nel report non compaiono da nessuna parte.
+
+In tutti e due i casi la query è corretta e chi l’ha scritta ha fatto la cosa giusta: ha letto la documentazione. È questo che rende l’errore difficile da trovare. Se il campo fosse rimasto vuoto avrebbe chiesto a qualcuno, mentre davanti a una descrizione ben scritta non c’è motivo di farlo. E se domani un altro assistente userà il catalogo come contesto, partirà da lì e ripeterà lo stesso errore, stavolta senza segnalarlo come supposizione.
+
+Per questo le righe segnate come supposizione vanno portate a chi conosce il processo, prima di pubblicare. Le altre si possono controllare a campione nel codice, perché anche “l’ho letto nel codice” è una cosa che dice l’assistente. Sui codici di stato aiuta anche un controllo sui numeri: si sommano gli importi per `stato` e si confrontano con i rimborsi della contabilità. Se a novembre la contabilità dice 13.600, si vede subito che il codice giusto è il 2.
+
+Lo stesso si può fare con i campi calcolati di una dashboard. Tableau Agent, per dirne uno, spiega a parole anche i calcoli che esistono già, e con certe formule ereditate, piene di IF annidati, è un sollievo. Dalla formula può leggere che i buoni regalo sono esclusi dal venduto. Il motivo, deciso tre anni fa in una riunione, nella formula non c’è, e se glielo chiedete rischiate di ricevere una spiegazione sensata e inventata. Bisogna trovare chi c’era e farselo raccontare, poi scriverlo nella [definizione della metrica](/it/posts/definire-una-metrica/) così la volta dopo non serve.
 
 ## Esempio 3. Quaranta negozi da guardare ogni mercoledì
 

@@ -87,18 +87,26 @@ Then there’s the matter of what “sales” means: with or without VAT, with o
 
 The data warehouse has a table called `returns`. Whoever created it has since changed jobs, a two-hundred-line query fills it every night, and the documentation is an unsettling comment that says “fix this”.
 
-This is the job I’d start with, because it’s boring, we all put it off, and a mistake can be corrected without much harm. You paste in the load code and ask for a description of the columns, with one condition: for each of them the assistant has to say whether it read the meaning in the code or is guessing from the name. You get something like this.
+This is the job I’d start with, because it’s boring, we all put it off, and a mistake can be corrected without much harm, as long as you find it before the documentation is published. You paste the code of the nightly query and ask the assistant to describe the columns. I’d add one condition: for each of them it has to say whether it read the meaning in the code or is guessing from the name. You get something like this.
 
 | Column | Proposed description | Where it comes from |
 | --- | --- | --- |
 | `return_id` | Return identifier | Code |
-| `amount` | Amount refunded, excluding shipping | Code: shipping is subtracted |
+| `amount` | Amount of the return, excluding shipping | Code: shipping is subtracted |
 | `ref_dt` | Date the customer requested the return | Guessed from the name |
-| `status` | 1 open, 2 approved, 3 closed | Guess: the code only contains the filter `status = 3` |
+| `status` | 1 open, 2 approved, 3 closed | Guess: the code only has the numbers, with no explanation |
 
-The guesses go to the person who handles returns. Who may well reply that `ref_dt` is the refund date and that 3 means “rejected”. Without that third column, two wrong and beautifully written descriptions would have ended up in the [data catalog](/posts/what-is-a-data-catalog/), and you’d have been better off leaving them blank: when a field is blank, people ask.
+Read in a hurry, it all looks fine. The four descriptions are written in the same confident tone, and “1 open, 2 approved, 3 closed” is just what you’d expect. Then you ask the person who handles returns, and it turns out that `ref_dt` is the refund date and that 3 means “rejected”. Two descriptions out of four are wrong.
 
-You can do the same with the calculated fields in a dashboard. Tableau Agent, to name one, will also explain calculations that already exist, and with some inherited formulas full of nested IFs that’s a relief. What it can’t know is why, three years ago, someone decided to take gift cards out of sales. You have to find a person who was there and get the story, then write it into the [metric definition](/posts/how-to-define-a-metric/) so nobody has to go looking again.
+Suppose nobody had asked, and the descriptions had gone into the [data catalog](/posts/what-is-a-data-catalog/) as they were. An analyst has to work out how much was refunded in November. They read that 3 means “closed”, filter on `status = 3` and get 2,400 euros. Those are the sixty rejected returns, precisely the ones where nothing was refunded. The real refunds are the 340 with status 2, and they’re worth 13,600 euros.
+
+With the date, what happens is less conspicuous. A customer buys on 3 November, requests a return on the 13th and is refunded on the 27th. Anyone who believes `ref_dt` is the request date calculates 24 days instead of 10, and concludes that customers take more than three weeks to make up their minds. Two of those weeks are our own processing time, which doesn’t show up anywhere in the report.
+
+In both cases the query is correct, and whoever wrote it did the right thing: they read the documentation. That’s what makes the mistake hard to find. Had the field been left blank they would have asked someone, whereas a well-written description gives them no reason to. And if tomorrow another assistant uses the catalog as context, it will start from there and repeat the same mistake, this time without flagging it as a guess.
+
+That’s why the rows marked as guesses have to go to someone who knows the process, before anything is published. The others can be spot-checked against the code, because “I read it in the code” is also something the assistant says. For status codes, a check on the numbers helps too: add up the amounts by `status` and compare them with the refunds in the accounts. If the accounts say 13,600 for November, you can see straight away that the right code is 2.
+
+You can do the same with the calculated fields in a dashboard. Tableau Agent, to name one, will also explain calculations that already exist, and with some inherited formulas full of nested IFs that’s a relief. From the formula it can read that gift cards are excluded from sales. The reason, decided in a meeting three years ago, isn’t in the formula, and if you ask for it you risk getting an explanation that is sensible and made up. You have to find a person who was there and get the story, then write it into the [metric definition](/posts/how-to-define-a-metric/) so nobody has to go looking again.
 
 ## Example 3. Forty shops to look at every Wednesday
 
