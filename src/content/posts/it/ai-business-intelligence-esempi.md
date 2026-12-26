@@ -14,7 +14,7 @@ draft: false
 
 In questo articolo provo a mostrare, con qualche esempio, che cosa può fare un assistente AI per chi si occupa di Business Intelligence e Data Analytics: scrivere una query, documentare una tabella, cercare anomalie nelle vendite, rispondere a una domanda sulla dashboard, preparare il commento a un report. Per ogni esempio faccio vedere che cosa si chiede, che cosa torna indietro e dove conviene ricontrollare, perché le risposte sbagliate di solito hanno un aspetto del tutto normale. Proviamo anche a dire il motivo per cui l’assistente AI potrebbe sbagliare, che spesso sta nel poco contesto che gli abbiamo dato.
 
-È pensato per chi con i dati ci lavora e vuole capire da quale attività cominciare. Gli esempi vengono da una catena di negozi di articoli per la casa che ho inventato per avere qualche numero da mostrare. Anche le risposte dell’assistente sono costruite apposta, con errori verosimili. Il discorso vale per un chatbot generico come per le funzioni AI dei software di BI; dove parlo di un prodotto in particolare lo nomino.
+È pensato per chi con i dati ci lavora e vuole capire da quale attività cominciare. Gli esempi vengono da una catena di negozi di articoli per la casa che ho inventato per avere qualche numero da mostrare; ogni esempio ha i suoi, e non vanno confrontati tra loro. Anche le risposte dell’assistente sono costruite apposta, con errori verosimili. Il discorso vale per un chatbot generico come per le funzioni AI dei software di BI; dove parlo di un prodotto in particolare lo nomino.
 
 ## Esempio 1. Una query che gira e sbaglia perché non conosce ogni dettaglio
 
@@ -110,17 +110,30 @@ Lo stesso si può fare con i campi calcolati di una dashboard. Tableau Agent, pe
 
 ## Esempio 3. Quaranta negozi da guardare ogni mercoledì
 
-La catena ha quaranta negozi e il mercoledì mattina una persona scorre il venduto del martedì cercando a occhio quello che non va.
+Ogni notte i quaranta negozi della catena mandano al data warehouse il file con le vendite della giornata. Il mercoledì mattina una persona apre il report del martedì e scorre quaranta righe, cercando a occhio se c’è qualcosa di strano: un negozio che ha venduto troppo poco, uno che ha venduto troppo, un dato che non torna. È un lavoro lento, e dopo la ventesima riga si guarda sempre meno.
 
-Si può incollare la tabella in chat e chiedere se ci sono anomalie. Una risposta arriva, solo che non si capisce con che criterio, e a rifare la domanda può venirne fuori un’altra. Io chiederei uno script: confronta ogni negozio con la mediana degli ultimi otto martedì, segnala chi si scosta di oltre il 40%. Almeno lo si può leggere, e la settimana dopo fa la stessa cosa.
+La prima idea è incollare la tabella in chat e chiedere: “Vedi qualche anomalia?”. L’assistente risponde, però non si sa che cosa consideri anomalo, e se rifate la domanda può indicarvi negozi diversi. Io gli darei la regola e gli farei scrivere uno script che la applica. La regola è questa: per ogni negozio prendi il venduto degli ultimi otto martedì, calcola la mediana, cioè il valore che sta a metà, e segnala il negozio se ieri si è scostato di oltre il 40%. Il confronto è tra martedì perché un sabato vende sempre di più, e uso la mediana perché una singola giornata eccezionale non la sposta, come invece farebbe con la media.
 
-Mettiamo che segnali Verona, 3.900 euro contro una mediana di 8.250, e Padova, 14.100 contro 8.300. Su dove andare a guardare l’assistente dà buoni consigli (scontrini per fascia oraria, importi fuori scala) e in effetti a Verona l’ultimo scontrino è delle 13:10. O hanno chiuso prima o non è arrivato il file del pomeriggio, e per saperlo si telefona. A Padova un albergo ha comprato biancheria per 6.000 euro.
+Lo script gira e scrive: “39 negozi analizzati, 2 anomalie”. Riportare qui 39 righe servirebbe a poco, quindi nella tabella ci sono i due negozi segnalati, Verona e Padova, e Bologna come esempio di negozio in cui è tutto normale. Gli altri 36 sono riassunti nell’ultima riga: sono come Bologna, con differenze sotto il 40%.
 
-Tutto bene, se non fosse che quel martedì da Trento non è arrivato niente. Nemmeno una riga con zero: proprio nessuna riga. E lo script, che confronta i negozi presenti nei dati, di Trento non dice nulla.
+| Negozio | Venduto di ieri | Mediana degli ultimi 8 martedì | Differenza dalla mediana | Segnalato |
+| --- | --- | --- | --- | --- |
+| Bologna | 7.900 € | 8.100 € | −2% | No |
+| Verona | 3.900 € | 8.250 € | −53% | Sì |
+| Padova | 14.100 € | 8.300 € | +70% | Sì |
+| Altri 36 negozi | … | … | Sotto il 40% | No |
 
-È il tipo di buco che si scopre solo se ci si pensa prima. Lo script deve partire dall’elenco dei negozi che dovrebbero esserci, e deve conoscere festività e aperture straordinarie, altrimenti il primo giorno di festa segnala tutta la catena. Per collaudarlo toglierei un negozio dai dati di prova, per vedere se se ne accorge. Sulla soglia invece non ho una regola: il 40% lascia passare i cali lenti, ma se la abbassi troppo arriva ogni settimana una lista lunghissima e si smette di leggerla.
+Prendiamo Verona per vedere da dove esce la mediana. Gli ultimi otto martedì, messi in ordine, sono 7.900, 8.000, 8.100, 8.200, 8.300, 8.400, 8.600 e 9.100 euro. I due valori al centro sono 8.200 e 8.300, e la mediana sta in mezzo: 8.250. Ieri Verona ha venduto 3.900 euro, il 53% in meno, quindi supera la soglia del 40% e viene segnalata.
 
-Un’ultima cosa su Verona. Se chiedi all’assistente perché le vendite sono scese, una spiegazione te la dà sempre, il maltempo o il ponte o un concorrente che ha aperto in zona. Nei dati che gli hai passato non c’è niente di tutto questo.
+Fin qui ha funzionato bene. Invece di quaranta righe ne restano due da guardare, e l’assistente può anche suggerire dove cercare. A Verona, per esempio, propone di vedere gli scontrini ora per ora, e si scopre che l’ultimo è delle 13:10. O il negozio ha chiuso prima, o il file è arrivato a metà: per saperlo si telefona. A Padova c’è uno scontrino da 6.000 euro, un albergo che ha comprato biancheria. È una vendita vera e non c’è niente da correggere.
+
+Il problema più grosso però sta nell’altro numero di quel messaggio. I negozi sono quaranta e lo script ne ha analizzati 39. Manca Trento, che quella notte non ha mandato il file. Nella tabella delle vendite Trento non ha una riga con scritto zero, non ha nessuna riga, e lo script controlla solo le righe che trova. Così segnala Verona, che ha venduto la metà, e non dice niente del negozio di cui non sappiamo nulla. Chi legge vede due anomalie, le risolve e pensa di aver finito.
+
+L’assistente ha scritto quello che gli era stato chiesto. Nella richiesta nessuno aveva detto che i negozi sono quaranta e che devono esserci tutti, perché a noi sembra ovvio. La correzione è semplice: lo script deve partire dall’elenco dei negozi aperti, cercare per ognuno il venduto di ieri, e segnalare come anomalia anche chi non ha dati. Conviene dargli pure il calendario delle chiusure, altrimenti il primo giorno di festa segnala tutta la catena.
+
+Prima di fidarmi farei una prova: tolgo apposta un negozio dai dati e guardo se lo script se ne accorge. Se non dice niente, non è pronto. Sulla soglia del 40% invece non ho una regola. Così alta non vede un negozio che cala del 5% ogni settimana, ma se la abbassate troppo arriva ogni volta una lista lunghissima e si smette di leggerla.
+
+Resta la domanda che farà il capo area: perché Verona ha venduto così poco? Se la girate all’assistente, una spiegazione ve la dà sempre, il maltempo, il ponte o un concorrente che ha aperto in zona. Nei dati che gli avete passato non c’è niente di tutto questo. La risposta ce l’ha chi risponde al telefono a Verona.
 
 ## Esempio 4. “Quale negozio è cresciuto di più?”
 
@@ -136,7 +149,7 @@ Prima di aprire la funzione a tutta l’azienda preparerei una ventina di domand
 
 ## Esempio 5. Il commento al report
 
-Ultimo giorno utile per mandare il report di novembre alla direzione. I numeri ci sono, manca il testo.
+È l’ultimo giorno utile per mandare alla direzione il report di novembre dell’e-commerce. La tabella è pronta e i numeri sono giusti. Manca il testo che li accompagna, cioè quello che la direzione leggerà davvero, perché molti alla tabella danno appena un’occhiata.
 
 | | Ottobre | Novembre |
 | --- | --- | --- |
@@ -145,17 +158,35 @@ Ultimo giorno utile per mandare il report di novembre alla direzione. I numeri c
 | Valore medio ordine | 44,04 € | 40,00 € |
 | Tasso di reso | 5,2% | 6,1% |
 
-Si chiede un commento di quattro righe e l’assistente scrive:
+Si incolla la tabella e si scrive: “Prepara un commento di quattro righe per la direzione”. L’assistente risponde così:
 
 > A novembre il venduto è sceso del 5,5%, nonostante un aumento degli ordini del 4%. Il calo dipende dal valore medio dell’ordine, passato da 44 a 40 euro per effetto delle promozioni di novembre. In aumento anche i resi, cresciuti dello 0,9%.
 
-A me sembra una buona bozza: ha visto che gli ordini salgono e il venduto scende, che è la notizia del mese. Le promozioni però da dove saltano fuori? Nella tabella non ci sono. A novembre c’è il Black Friday, l’assistente ha collegato le due cose, e può anche averci preso. Oppure si sono venduti più tovaglioli e meno piumoni. Finché qualcuno non controlla, quella frase va tolta.
+È scritto bene e coglie la notizia del mese, cioè che gli ordini salgono mentre il venduto scende. Verrebbe da copiarlo e spedirlo. Prima però lo smonterei, un’affermazione alla volta, chiedendomi da dove viene ognuna.
 
-Poi i resi, che non sono cresciuti dello 0,9% ma di 0,9 punti percentuali. Da 5,2 a 6,1 è un aumento del 17%, e la direzione vorrà saperne di più.
+| Che cosa dice la bozza | Viene dai dati? | Che cosa ne faccio |
+| --- | --- | --- |
+| Il venduto è sceso del 5,5% | Sì | La tengo, ma manca un’informazione |
+| Gli ordini sono aumentati del 4% | Sì | La tengo |
+| Il calo dipende dal valore medio dell’ordine | Sì, si può calcolare | La tengo |
+| È l’effetto delle promozioni di novembre | No | La verifico o la tolgo |
+| I resi sono cresciuti dello 0,9% | Il numero sì, l’unità è sbagliata | La correggo |
 
-Io aggiungerei anche che novembre ha un giorno in meno di ottobre. Il venduto medio al giorno è sceso del 2,4%. Resta un calo, ma con il 5,5% in apertura la riunione prende un’altra piega.
+Che il calo dipenda dal valore medio si controlla con due moltiplicazioni. I 400 ordini in più, a 44,04 euro l’uno, avrebbero portato circa 17.600 euro. I 4,04 euro in meno su ciascuno dei 10.300 ordini ne hanno tolti circa 41.600. La differenza è 24.000 euro, cioè proprio quello che manca tra ottobre e novembre. Qui l’assistente ha ragione.
 
-Rileggendo un testo del genere confronterei ogni cifra con la tabella e mi fermerei su ogni “grazie a” e “per effetto di”, che è dove di solito si infila qualcosa che nei dati non c’era. Si può chiedere all’assistente di usare solo i dati forniti e di segnalare le ipotesi come tali. Aiuta, ma la rilettura serve lo stesso; lo scrive anche Microsoft nella guida ai riepiloghi di Copilot per Power BI.
+Le promozioni invece da dove saltano fuori? Nella tabella non ci sono. A novembre c’è il Black Friday, l’assistente ha collegato le due cose, e può anche averci preso. Oppure si sono venduti più tovaglioli e meno piumoni, e le promozioni non c’entrano. È l’errore più pericoloso dei tre, perché sta in mezzo a una frase per il resto corretta e perché una causa fa prendere decisioni. Se la direzione legge che le promozioni hanno fatto calare il venduto, magari il mese dopo le taglia, e nessuno ha mai controllato se fosse vero. Per saperlo bisogna guardare gli ordini con e senza sconto, che in quella tabella non ci sono.
+
+Sui resi il numero è giusto e la frase è sbagliata. Il tasso è passato dal 5,2% al 6,1%, quindi è salito di 0,9 punti percentuali. “Cresciuto dello 0,9%” vuol dire un’altra cosa, cioè un tasso che da 5,2 arriva a malapena a 5,25. In proporzione l’aumento è del 17%. Chi legge “0,9%” passa oltre, chi legge “17%” chiede che cosa sta succedendo.
+
+Rimane quello che la bozza non dice, e che rileggendo non si nota perché non c’è niente da leggere. Ottobre ha 31 giorni e novembre 30. Se si guarda il venduto medio al giorno, si passa da circa 14.060 a circa 13.730 euro, un calo del 2,4%. È sempre un calo, ma è meno della metà di quel 5,5%, e la riunione prende un’altra piega.
+
+Dopo le correzioni il commento diventa questo:
+
+> A novembre l’e-commerce ha venduto 412.000 euro, il 5,5% in meno di ottobre. Novembre ha un giorno in meno: in media giornaliera il calo è del 2,4%. Gli ordini sono aumentati del 4%, ma valgono in media 40 euro invece di 44, e questo spiega tutto il calo. Il tasso di reso è salito dal 5,2% al 6,1%. Stiamo verificando se il valore medio più basso dipende dalle promozioni o dai prodotti venduti.
+
+È meno brillante della bozza, però ogni frase si può difendere se qualcuno fa una domanda. E l’ipotesi sulle promozioni c’è ancora, presentata come ipotesi.
+
+Una parte del lavoro si può anticipare nella richiesta. Io scriverei: “Usa solo i dati della tabella. Se suggerisci una causa, segnalala come ipotesi da verificare. Distingui tra percentuali e punti percentuali. Tieni conto del numero di giorni dei due mesi”. Aiuta parecchio, ma la rilettura serve lo stesso, e lo scrive anche Microsoft nella guida ai riepiloghi di Copilot per Power BI. Se il tempo è poco, controllerei almeno le cifre e tutti i “grazie a”, “a causa di” e “per effetto di”: è lì che di solito si infila qualcosa che nei dati non c’era.
 
 ## Che cosa non incollerei
 
@@ -175,9 +206,13 @@ Per qualche settimana mi segnerei quanto ci mette l’assistente e quanto ci met
 
 In tutti questi esempi l’assistente ha fatto risparmiare lavoro. La query, lo script, la descrizione delle colonne e la bozza del commento erano utilizzabili, con qualche correzione. Per questo tipo di attività non vedo motivi per farne a meno.
 
-Gli errori erano di due specie. Alcuni si trovano rileggendo con attenzione, come le spedizioni contate tre volte o i punti percentuali scambiati per percentuali. Altri no: il cambio di piattaforma a giugno, l’apertura di Rimini, il file di Trento che non è arrivato. Lì serve qualcuno che conosca l’azienda, oppure che quelle informazioni siano scritte dove l’assistente può leggerle.
+Quelle correzioni però le ha fatte sempre una persona, e senza di lei gli errori sarebbero arrivati nei report e nella documentazione. Alcuni errori si trovano rileggendo con attenzione, come le spedizioni contate tre volte o i punti percentuali scambiati per percentuali. Basta conoscere il mestiere e prendersi il tempo di controllare.
 
-Se nel vostro team state per introdurre uno di questi strumenti, metterei in conto anche il tempo per scriverle, e deciderei prima chi controlla i risultati e chi ne risponde. L’assistente prepara il numero, ma in riunione lo porta una persona.
+Per gli altri serve qualcuno che conosca l’azienda. Che a giugno era cambiata la piattaforma, che 3 vuol dire “respinto”, che Rimini ha aperto a maggio e che i negozi sono quaranta l’assistente non poteva saperlo, perché nessuno gliel’aveva detto. Lo sapeva chi lavora lì, e spesso non pensa nemmeno di doverlo dire. Una parte di queste cose si può scrivere dove l’assistente riesce a leggerla, ma anche per scriverle ci vuole una persona che le sappia.
+
+C’è poi un lavoro che viene prima e dopo la risposta. Qualcuno ha deciso che quella domanda valeva la pena, che uno scostamento del 40% era da guardare, che la frase sulle promozioni non si poteva mandare così. Qualcuno ha telefonato a Verona. Con l’assistente si passa meno tempo a scrivere codice e testi, e quello risparmiato io lo metterei qui.
+
+Per questo mi preoccupa un po’ l’idea di usare questi strumenti per fare a meno di chi conosce i dati: è la persona che si accorge degli errori. Se nel vostro team state per introdurne uno, decidete prima chi controlla i risultati e chi ne risponde, e lasciategli il tempo per farlo. L’assistente prepara il numero, ma in riunione lo porta una persona, e le domande le faranno a lei.
 
 ## Gli assistenti da cui partire
 

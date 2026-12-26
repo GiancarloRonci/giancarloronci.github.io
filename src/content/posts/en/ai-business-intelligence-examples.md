@@ -14,7 +14,7 @@ draft: false
 
 In this article I try to show, through a few examples, what an AI assistant can do for people who work in Business Intelligence and Data Analytics: write a query, document a table, look for anomalies in sales, answer a question about a dashboard, draft the commentary on a report. For each example I show what you ask, what comes back and where it pays to double-check, because wrong answers usually look perfectly normal. We also try to say why the AI assistant might get it wrong, which often comes down to how little context we gave it.
 
-It’s meant for people who work with data and want to figure out which task to start with. The examples come from a chain of homeware shops I made up so as to have some numbers to show. The assistant’s answers are made up too, with plausible mistakes. All of it applies to a general-purpose chatbot as much as to the AI features in BI software; when I’m talking about a particular product, I name it.
+It’s meant for people who work with data and want to figure out which task to start with. The examples come from a chain of homeware shops I made up so as to have some numbers to show; each example has its own, and they aren’t meant to be compared with one another. The assistant’s answers are made up too, with plausible mistakes. All of it applies to a general-purpose chatbot as much as to the AI features in BI software; when I’m talking about a particular product, I name it.
 
 ## Example 1. A query that runs and gets it wrong because it doesn’t know every detail
 
@@ -110,17 +110,30 @@ You can do the same with the calculated fields in a dashboard. Tableau Agent, to
 
 ## Example 3. Forty shops to look at every Wednesday
 
-The chain has forty shops, and on Wednesday mornings someone scrolls through Tuesday’s sales looking for whatever seems off.
+Every night the chain’s forty shops send the data warehouse a file with the day’s sales. On Wednesday morning someone opens Tuesday’s report and scrolls through forty rows, looking for anything odd: a shop that sold too little, one that sold too much, a figure that doesn’t add up. It’s slow work, and after the twentieth row you look less and less carefully.
 
-You can paste the table into a chat and ask if there are any anomalies. An answer will come, only you can’t tell what criterion it used, and asking again may give you a different one. I’d ask for a script: compare each shop with the median of its last eight Tuesdays, flag anything more than 40% away. At least you can read it, and next week it will do the same thing.
+The first idea is to paste the table into a chat and ask: “See any anomalies?”. The assistant answers, but you don’t know what it counts as an anomaly, and if you ask again it may point you to different shops. I’d give it the rule and have it write a script that applies it. The rule is this: for each shop take the sales of the last eight Tuesdays, work out the median, meaning the value in the middle, and flag the shop if yesterday was more than 40% away from it. Tuesdays are compared with Tuesdays because a Saturday always sells more, and I use the median because a single exceptional day doesn’t shift it, as it would the average.
 
-Say it flags Verona, 3,900 euros against a median of 8,250, and Padua, 14,100 against 8,300. The assistant gives good advice on where to look (receipts by time of day, unusually large amounts), and sure enough, Verona’s last receipt is from 13:10. Either they closed early or the afternoon file never arrived, and the way to find out is to call them. In Padua a hotel bought 6,000 euros’ worth of linen.
+The script runs and prints: “39 shops analysed, 2 anomalies”. There’s little point in showing all 39 rows here, so the table has the two shops that were flagged, Verona and Padua, plus Bologna as an example of a shop where everything is normal. The other 36 are summed up in the last row: they’re like Bologna, with differences below 40%.
 
-All good, except that nothing arrived from Trento that Tuesday. Not a row with zero in it: no row at all. And the script, which compares the shops it finds in the data, says nothing about Trento.
+| Shop | Yesterday’s sales | Median of the last 8 Tuesdays | Difference from the median | Flagged |
+| --- | --- | --- | --- | --- |
+| Bologna | €7,900 | €8,100 | −2% | No |
+| Verona | €3,900 | €8,250 | −53% | Yes |
+| Padua | €14,100 | €8,300 | +70% | Yes |
+| Other 36 shops | … | … | Below 40% | No |
 
-That’s the kind of hole you only find if you thought of it beforehand. The script has to start from the list of shops that ought to be there, and it has to know about public holidays and special openings, or on the first holiday it will flag the entire chain. To test it I’d take a shop out of the sample data and see if it notices. On the threshold I don’t have a rule: 40% lets slow declines through, but set it too low and you get an endless list every week and stop reading it.
+Take Verona, to see where the median comes from. Its last eight Tuesdays, in order, are 7,900, 8,000, 8,100, 8,200, 8,300, 8,400, 8,600 and 9,100 euros. The two values in the middle are 8,200 and 8,300, and the median is halfway between them: 8,250. Yesterday Verona sold 3,900 euros, 53% less, so it goes past the 40% threshold and gets flagged.
 
-One more thing about Verona. If you ask the assistant why sales fell, it will always give you an explanation, bad weather or the long weekend or a competitor opening nearby. None of that is in the data you gave it.
+So far it has worked well. Instead of forty rows there are two left to look at, and the assistant can also suggest where to look. For Verona, say, it proposes checking the receipts hour by hour, and it turns out the last one is from 13:10. Either the shop closed early or only half the file arrived: to find out, you call them. In Padua there’s a receipt for 6,000 euros, a hotel that bought linen. It’s a real sale and there’s nothing to correct.
+
+The bigger problem, though, is in the other number in that message. There are forty shops and the script analysed 39. The missing one is Trento, which didn’t send its file that night. In the sales table Trento doesn’t have a row that says zero, it has no row at all, and the script only checks the rows it finds. So it flags Verona, which sold half as much as usual, and says nothing about the shop we know nothing about. Whoever reads the message sees two anomalies, deals with them and thinks the job is done.
+
+The assistant wrote what it was asked to write. Nobody had said in the request that there are forty shops and that all of them have to be there, because to us it seems obvious. The fix is simple: the script has to start from the list of open shops, look up yesterday’s sales for each one, and flag as an anomaly any shop that has no data. It’s worth giving it the calendar of closures too, or on the first public holiday it will flag the entire chain.
+
+Before trusting it I’d run a test: take a shop out of the data on purpose and see whether the script notices. If it says nothing, it isn’t ready. On the 40% threshold I don’t have a rule. Set that high, it won’t see a shop that slips by 5% every week, but lower it too much and you get an endless list every time and stop reading it.
+
+That leaves the question the area manager will ask: why did Verona sell so little? Put it to the assistant and it will always give you an explanation, bad weather, the long weekend or a competitor opening nearby. None of that is in the data you gave it. The answer is with whoever picks up the phone in Verona.
 
 ## Example 4. “Which shop grew the most?”
 
@@ -136,7 +149,7 @@ Before opening the feature to the whole company I’d prepare twenty or so quest
 
 ## Example 5. The commentary on the report
 
-It’s the last day to get the November report to senior management. The numbers are there, the text isn’t.
+It’s the last day to send senior management the online store’s November report. The table is ready and the numbers are right. What’s missing is the text that goes with them, which is what management will actually read, since many people barely glance at the table.
 
 | | October | November |
 | --- | --- | --- |
@@ -145,17 +158,35 @@ It’s the last day to get the November report to senior management. The numbers
 | Average order value | €44.04 | €40.00 |
 | Return rate | 5.2% | 6.1% |
 
-You ask for a four-line commentary and the assistant writes:
+You paste in the table and write: “Prepare a four-line commentary for senior management”. The assistant replies:
 
 > In November sales fell by 5.5%, despite a 4% increase in orders. The decline is due to average order value, which went from 44 to 40 euros as a result of the November promotions. Returns also rose, up 0.9%.
 
-I think it’s a good draft: it saw that orders are up and sales are down, which is the news of the month. But where did the promotions come from? They’re not in the table. Black Friday is in November, the assistant put two and two together, and it may even be right. Or people bought more napkins and fewer duvets. Until someone checks, that phrase has to go.
+It’s well written and it catches the news of the month, which is that orders are up while sales are down. You’d be tempted to copy it and send it. Before that, though, I’d take it apart, one claim at a time, asking where each of them comes from.
 
-Then the returns, which didn’t rise by 0.9% but by 0.9 percentage points. From 5.2 to 6.1 is a 17% increase, and management will want to know more.
+| What the draft says | Does it come from the data? | What I do with it |
+| --- | --- | --- |
+| Sales fell by 5.5% | Yes | Keep it, but something is missing |
+| Orders rose by 4% | Yes | Keep it |
+| The decline is due to average order value | Yes, you can calculate it | Keep it |
+| It’s the result of the November promotions | No | Verify it or remove it |
+| Returns rose by 0.9% | The number does, the unit is wrong | Correct it |
 
-I’d also add that November is a day shorter than October. Average sales per day fell by 2.4%. It’s still a drop, but open with the 5.5% and the meeting goes in another direction.
+That the decline is due to average order value can be checked with two multiplications. The 400 extra orders, at 44.04 euros each, would have brought in about 17,600 euros. The 4.04 euros less on each of the 10,300 orders took away about 41,600. The difference is 24,000 euros, exactly what’s missing between October and November. Here the assistant is right.
 
-Reading over a text like this, I’d compare every figure with the table and stop at every “thanks to” and “as a result of”, which is where things that weren’t in the data tend to slip in. You can ask the assistant to use only the data provided and to label hypotheses as such. It helps, but you still need to read it through; Microsoft says so too in its guide to Copilot summaries in Power BI.
+But where did the promotions come from? They’re not in the table. Black Friday is in November, the assistant put two and two together, and it may even be right. Or people bought more napkins and fewer duvets, and promotions have nothing to do with it. This is the most dangerous of the three mistakes, because it sits in the middle of a sentence that is otherwise correct, and because causes lead to decisions. If management reads that promotions brought sales down, it may well cut them the following month, and nobody has ever checked whether it was true. To find out you’d have to look at orders with and without a discount, which aren’t in that table.
+
+On returns, the number is right and the sentence is wrong. The rate went from 5.2% to 6.1%, so it rose by 0.9 percentage points. “Up 0.9%” means something else, namely a rate that goes from 5.2 to barely 5.25. In proportion the increase is 17%. Someone who reads “0.9%” moves on, someone who reads “17%” asks what’s going on.
+
+Then there’s what the draft doesn’t say, which you won’t notice by rereading because there’s nothing there to read. October has 31 days and November 30. If you look at average sales per day, they go from about 14,060 to about 13,730 euros, a drop of 2.4%. It’s still a drop, but it’s less than half of that 5.5%, and the meeting goes in another direction.
+
+After the corrections, the commentary becomes this:
+
+> In November the online store sold 412,000 euros, 5.5% less than in October. November is a day shorter: on a daily average the drop is 2.4%. Orders rose by 4%, but they’re worth 40 euros on average instead of 44, and this explains the whole decline. The return rate went up from 5.2% to 6.1%. We’re checking whether the lower average value comes from the promotions or from the products sold.
+
+It’s less sparkling than the draft, but every sentence can be defended if someone asks a question. And the hypothesis about promotions is still there, presented as a hypothesis.
+
+Part of this work can be done up front, in the request. I’d write: “Use only the data in the table. If you suggest a cause, flag it as a hypothesis to be verified. Distinguish between percentages and percentage points. Take into account the number of days in the two months”. It helps a good deal, but you still need to read the text through, and Microsoft says so too in its guide to Copilot summaries in Power BI. If time is short, I’d at least check the figures and every “thanks to”, “because of” and “as a result of”: that’s where things that weren’t in the data tend to slip in.
 
 ## What I wouldn’t paste in
 
@@ -175,9 +206,13 @@ For a few weeks I’d note how long the assistant takes and how long I take to c
 
 In all of these examples the assistant saved work. The query, the script, the column descriptions and the draft commentary were usable, with some corrections. For this kind of task I see no reason to do without it.
 
-The mistakes were of two sorts. Some you find by reading carefully, like the shipping fee counted three times or the percentage points mistaken for percentages. Others you don’t: the platform change in June, the opening of the Rimini shop, the Trento file that never arrived. Those take someone who knows the company, or else that information has to be written down where the assistant can read it.
+Those corrections, though, were always made by a person, and without that person the mistakes would have ended up in the reports and the documentation. Some mistakes you find by reading carefully, like the shipping fee counted three times or the percentage points mistaken for percentages. All it takes is knowing the trade and making time to check.
 
-If your team is about to bring in one of these tools, I’d also allow time for writing it down, and I’d decide beforehand who checks the results and who answers for them. The assistant prepares the number, but it’s a person who takes it into the meeting.
+The others take someone who knows the company. That the platform had changed in June, that 3 means “rejected”, that Rimini opened in May and that there are forty shops, the assistant had no way of knowing, because nobody had told it. The people who work there knew, and often it doesn’t even occur to them that it needs saying. Some of these things can be written down where the assistant can read them, but writing them down also takes a person who knows them.
+
+Then there’s the work that comes before and after the answer. Someone decided that the question was worth asking, that a 40% deviation was worth a look, that the sentence about promotions couldn’t go out as it was. Someone phoned Verona. With the assistant you spend less time writing code and text, and the time saved is what I’d put into this.
+
+That’s why the idea of using these tools to do without the people who know the data worries me a little: they’re the ones who notice the mistakes. If your team is about to bring one in, decide beforehand who checks the results and who answers for them, and give them the time to do it. The assistant prepares the number, but it’s a person who takes it into the meeting, and that’s who will get the questions.
 
 ## Which assistants to start from
 
