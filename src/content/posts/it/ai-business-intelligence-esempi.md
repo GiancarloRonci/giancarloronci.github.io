@@ -12,7 +12,7 @@ updated: 2026-12-25
 draft: false
 ---
 
-In questo articolo provo a mostrare, con qualche esempio, che cosa può fare un assistente AI per chi si occupa di Business Intelligence e Data Analytics: scrivere una query, documentare una tabella, cercare anomalie nelle vendite, rispondere a una domanda sulla dashboard, preparare il commento a un report. Per ogni esempio faccio vedere che cosa si chiede, che cosa torna indietro e dove conviene ricontrollare, perché le risposte sbagliate di solito hanno un aspetto del tutto normale. Proviamo anche a dire il motivo per cui l’assistente AI potrebbe sbagliare.
+In questo articolo provo a mostrare, con qualche esempio, che cosa può fare un assistente AI per chi si occupa di Business Intelligence e Data Analytics: scrivere una query, documentare una tabella, cercare anomalie nelle vendite, rispondere a una domanda sulla dashboard, preparare il commento a un report. Per ogni esempio faccio vedere che cosa si chiede, che cosa torna indietro e dove conviene ricontrollare, perché le risposte sbagliate di solito hanno un aspetto del tutto normale. Proviamo anche a dire il motivo per cui l’assistente AI potrebbe sbagliare, che spesso sta nel poco contesto che gli abbiamo dato.
 
 È pensato per chi con i dati ci lavora e vuole capire da quale attività cominciare. Gli esempi vengono da una catena di negozi di articoli per la casa che ho inventato per avere qualche numero da mostrare. Anche le risposte dell’assistente sono costruite apposta, con errori verosimili. Il discorso vale per un chatbot generico come per le funzioni AI dei software di BI; dove parlo di un prodotto in particolare lo nomino.
 
@@ -171,6 +171,22 @@ Gli errori erano di due specie. Alcuni si trovano rileggendo con attenzione, com
 
 Se nel vostro team state per introdurre uno di questi strumenti, metterei in conto anche il tempo per scriverle, e deciderei prima chi controlla i risultati e chi ne risponde. L’assistente prepara il numero, ma in riunione lo porta una persona.
 
+## Gli assistenti da cui partire
+
+Per i lavori visti in questo articolo guarderei prima questi. In ogni riga sono in ordine alfabetico, e quello che c’è scritto viene dalla documentazione dei produttori.
+
+| Per che cosa | Assistenti | Perché |
+| --- | --- | --- |
+| Analizzare un file, scrivere uno script, preparare un commento | ChatGPT, Claude | Scrivono ed eseguono codice sui file caricati, e il codice si può rileggere |
+| Scrivere SQL nel data warehouse | Amazon Q in Redshift, Gemini in BigQuery | Lavorano dove stanno già tabelle e metadati |
+| Documentare le tabelle | Gemini in BigQuery | Propone le descrizioni di tabelle e colonne, che si correggono prima di salvarle |
+| Far fare domande sui dati a chi non scrive SQL | Cortex Analyst (Snowflake), Genie (Databricks) | Si appoggiano a definizioni e query di esempio verificate da chi conosce i dati |
+| Lavorare su dashboard e report | Copilot in Power BI, Tableau Agent, Tableau Pulse | Sono dentro lo strumento che i colleghi usano già |
+
+Un vincitore assoluto non c’è, e la scelta dipende molto da dove avete già i dati: se il data warehouse è su Snowflake, partire da Genie ha poco senso. Sui risultati eccellenti andrei cauto. In BIRD, uno dei test più usati per l’SQL generato dall’AI, a dicembre 2026 il sistema migliore risponde bene a circa l’84% delle domande, contro il 93% delle persone. E lì le domande arrivano già con qualche indicazione su come interpretarle.
+
+Per decidere ne proverei due, con le stesse dieci domande sui propri dati, e terrei quello che sbaglia meno e che fa vedere meglio come è arrivato alla risposta.
+
 ## Per approfondire
 
 Documentazione ufficiale delle funzioni citate (in inglese), consultata a dicembre 2026.
@@ -180,3 +196,9 @@ Documentazione ufficiale delle funzioni citate (in inglese), consultata a dicemb
 - [Prepare your data for AI: verified answers](https://learn.microsoft.com/en-us/power-bi/create-reports/copilot-prepare-data-ai-verified-answers) (Microsoft): come associare risposte approvate alle domande più frequenti
 - [Create a narrative visual with Copilot](https://learn.microsoft.com/en-us/power-bi/create-reports/copilot-create-narrative) (Microsoft): i riepiloghi testuali in Power BI e i loro limiti
 - [Interacting with Amazon Q generative SQL](https://docs.aws.amazon.com/redshift/latest/mgmt/query-editor-v2-generative-ai.html) (AWS): SQL generativo in Redshift, contesto personalizzato e uso dei dati
+- [Data insights overview](https://docs.cloud.google.com/bigquery/docs/data-insights) (Google Cloud): query e descrizioni generate da Gemini in BigQuery
+- [Genie Agents concepts](https://docs.databricks.com/aws/en/genie-agents/concepts) (Databricks): istruzioni, query di esempio e risposte verificate
+- [Cortex Analyst](https://docs.snowflake.com/en/user-guide/snowflake-cortex/cortex-analyst) (Snowflake): domande in linguaggio naturale su un modello semantico
+- [Data analysis with ChatGPT](https://help.openai.com/en/articles/8437071-data-analysis-with-chatgpt) (OpenAI): analisi dei file con codice Python
+- [Create and edit files with Claude](https://support.claude.com/en/articles/12111783-create-and-edit-files-with-claude) (Anthropic): analisi e creazione di file, fogli di calcolo compresi
+- [BIRD](https://bird-bench.github.io/): il test sull’SQL generato, con la classifica aggiornata
