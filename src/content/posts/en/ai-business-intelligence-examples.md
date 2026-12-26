@@ -16,9 +16,9 @@ In this article I try to show, through a few examples, what an AI assistant can 
 
 It’s meant for people who work with data and want to figure out which task to start with. The examples come from a chain of homeware shops I made up so as to have some numbers to show. The assistant’s answers are made up too, with plausible mistakes. All of it applies to a general-purpose chatbot as much as to the AI features in BI software; when I’m talking about a particular product, I name it.
 
-## Example 1. A query that runs and gets it wrong
+## Example 1. A query that runs and gets it wrong because it doesn’t know every detail
 
-The head of the chain’s online store asks how much was sold in November on each channel, and how much was collected in shipping fees. There are two tables, `orders` and `order_lines`. You give an AI assistant the structure, type the question in more or less the same words, and get this back:
+The head of the chain’s online store asks how much was sold in November on each channel, and how much was collected in shipping fees. We know there are two tables, `orders` and `order_lines`. You give an AI assistant the structure, type the question in more or less the same words, and get this query back:
 
 ```sql
 SELECT o.channel,

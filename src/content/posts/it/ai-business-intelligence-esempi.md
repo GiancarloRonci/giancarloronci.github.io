@@ -16,9 +16,9 @@ In questo articolo provo a mostrare, con qualche esempio, che cosa può fare un 
 
 È pensato per chi con i dati ci lavora e vuole capire da quale attività cominciare. Gli esempi vengono da una catena di negozi di articoli per la casa che ho inventato per avere qualche numero da mostrare. Anche le risposte dell’assistente sono costruite apposta, con errori verosimili. Il discorso vale per un chatbot generico come per le funzioni AI dei software di BI; dove parlo di un prodotto in particolare lo nomino.
 
-## Esempio 1. Una query che gira e sbaglia
+## Esempio 1. Una query che gira e sbaglia perché non conosce ogni dettaglio
 
-La responsabile dell’e-commerce della catena chiede quanto si è venduto a novembre su ogni canale e quanto si è incassato di spese di spedizione. Ci sono due tabelle, `ordini` e `righe_ordine`. Si passa la struttura a un assistente AI, si scrive la domanda più o meno con le stesse parole, e arriva questa:
+La responsabile dell’e-commerce della catena chiede quanto si è venduto a novembre su ogni canale e quanto si è incassato di spese di spedizione. Sappiamo che ci sono due tabelle, `ordini` e `righe_ordine`. Si passa la struttura a un assistente AI, si scrive la domanda più o meno con le stesse parole, e arriva questa query:
 
 ```sql
 SELECT o.canale,
