@@ -31,11 +31,21 @@ WHERE o.order_date >= '2026-11-01'
 GROUP BY o.channel;
 ```
 
-It runs first time. Sales are right and shipping is inflated, because an order with three products has three lines and the join repeats the shipping fee on all of them.
+It runs first time. Sales are right and shipping is inflated. To see why, you have to ask a question the query doesn’t answer: what does one row stand for in each of the two tables? In `orders` a row is a whole order, in `order_lines` it’s a single product within an order. People who work with data warehouses call this granularity, or data grain, and it’s the level of detail at which a table records the facts. Shipping fees sit at the level of the order, quantities and prices at the level of the line.
 
-Two orders are enough to see it. One has three products at 20, 30 and 50 euros, plus 6 euros of shipping; the other has one product at 40, plus 5 of shipping. Sales come to 140. Shipping should be 11 and the query wrongly says 23.
+Two orders are enough to see it. The first has three products at 20, 30 and 50 euros, plus 6 euros of shipping; the second has one product at 40, plus 5 of shipping. The join brings the two levels together and keeps the finer one, so you end up with four rows:
 
-Anyone who has written SQL for a while has made this mistake at least once, so there’s no need to be shocked. But what’s obvious on two orders isn’t on twenty thousand: you get a total that’s a bit high and nobody redoes the sum. To fix it, first add up the lines of each order, only for the order value (see the `WITH` section at the top of the query), and then do the join, which this time creates no duplicates when calculating shipping. Bear in mind that shipping fees sit at the level of the master table, called `orders`.
+| Order | Product price | Shipping fee |
+| --- | --- | --- |
+| First | €20 | €6 |
+| First | €30 | €6 |
+| First | €50 | €6 |
+| Second | €40 | €5 |
+| **Total** | **€140** | **€23** |
+
+Sales come to 140 and that’s correct, because each price appears only once. The first order’s 6 euros, on the other hand, have been copied onto all three of its lines. The customer paid them once, the sum counts them three times, and so shipping should be 11 and the query wrongly says 23.
+
+Anyone who has written SQL for a while has made this mistake at least once, so there’s no need to be shocked. The syntax is correct, the database doesn’t complain and the result looks like a result. But what’s obvious on two orders isn’t on twenty thousand: you get a total that’s a bit high, perhaps put down to a good month, and nobody redoes the sum. To fix it, first add up the lines of each order, only for the order value (see the `WITH` section at the top of the query), and then do the join, which this time creates no duplicates when calculating shipping. Bear in mind that shipping fees sit at the level of the master table, called `orders`.
 
 ```sql
 WITH line_totals AS (
@@ -53,7 +63,9 @@ WHERE o.order_date >= '2026-11-01'
 GROUP BY o.channel;
 ```
 
-To be fair, this is the kind of mistake you get from a request written in a hurry. Explain what one row stands for in each table and a good assistant is unlikely to fall for it. The trickier case is when the context is all there and the answer is wrong anyway.
+And the assistant? We had given it the structure of the tables, meaning the names and types of the columns. That tells it `shipping_fee` is a number. It doesn’t tell it that the number applies to the whole order and that, once repeated on the lines, it can no longer be summed. Someone who knows the online store knows this without thinking, because they know what a shipment is. The assistant can work it out from the names, and often does, but if nobody tells it, it’s guessing, and the query it writes looks the same whether it guesses right or wrong.
+
+To be fair, this is the kind of mistake you get from a request written in a hurry. Explain what one row stands for in each table, and which amounts can be summed at that level, and a good assistant is unlikely to fall for it. The trickier case is when the context is all there and the answer is wrong anyway.
 
 Let’s look at a second example, still based on the same data: this time the request is orders, sales and average value by month, leaving out cancelled orders. The assistant is told that `orders` has one row per order, that `amount` is the product total including VAT, and that cancelled orders have `status = 'CANCELLED'`. That’s what the documentation says. The query is the one I’d write myself:
 
@@ -188,7 +200,7 @@ It’s less sparkling than the draft, but every sentence can be defended if some
 
 Part of this work can be done up front, in the request. I’d write: “Use only the data in the table. If you suggest a cause, flag it as a hypothesis to be verified. Distinguish between percentages and percentage points. Take into account the number of days in the two months”. It helps a good deal, but you still need to read the text through, and Microsoft says so too in its guide to Copilot summaries in Power BI. If time is short, I’d at least check the figures and every “thanks to”, “because of” and “as a result of”: that’s where things that weren’t in the data tend to slip in.
 
-## What I wouldn’t paste in
+## What I wouldn’t paste in lightly
 
 Almost nothing I’ve described needs real data. The queries can be written from the column names and a few fake orders, and you can run the checks on negative amounts yourself in the data warehouse, without pasting anything. For the `returns` table the code is enough, once you’ve checked there are no passwords in it. The commentary does need the totals, and a monthly sales figure that isn’t out yet is already confidential, so that calls for a tool the company has approved.
 

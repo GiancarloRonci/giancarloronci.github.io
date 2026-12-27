@@ -31,11 +31,21 @@ WHERE o.data_ordine >= '2026-11-01'
 GROUP BY o.canale;
 ```
 
-Gira al primo colpo. Il venduto è giusto e le spese di spedizione sono gonfiate, perché l’ordine con tre prodotti ha tre righe e il join ripete la spedizione su tutte e tre.
+Gira al primo colpo. Il venduto è giusto e le spese di spedizione sono gonfiate. Per capire come mai bisogna farsi una domanda a cui la query non risponde: che cosa rappresenta una riga in ciascuna delle due tabelle? In `ordini` una riga è un ordine intero, in `righe_ordine` è un singolo prodotto dentro un ordine. Chi lavora con i data warehouse la chiama granularità, in inglese *data grain*, ed è il livello di dettaglio a cui una tabella registra i fatti. Le spese di spedizione stanno al livello dell’ordine, le quantità e i prezzi a quello della riga.
 
-Lo vedi con due ordini. Uno ha tre prodotti da 20, 30 e 50 euro e 6 euro di spedizione; l’altro ha un prodotto da 40 e 5 di spedizione. Il venduto fa 140. Le spedizioni dovrebbero fare 11 e la query dice erroneamente 23.
+Lo vedi con due ordini. Il primo ha tre prodotti da 20, 30 e 50 euro e 6 euro di spedizione; il secondo ha un prodotto da 40 e 5 di spedizione. Il join mette insieme i due livelli e tiene quello più fine, quindi le righe diventano quattro:
 
-Chi scrive SQL da un po’ questo errore l’ha fatto almeno una volta, quindi non è il caso di scandalizzarsi. Però su due ordini si vede subito, su ventimila no: esce un totale un po’ alto e nessuno va a rifare la somma. Per sistemarlo si sommano prima le righe di ciascun ordine solo relativamente al valore dell’ordine (vedi sezione `WITH` in testa alla query) e poi si fa il join che non crea duplicazioni questa volta per il calcolo della spesa di spedizione. Considera infatti che le spese di spedizione sono a livello della tabella master, chiamata `ordini`.
+| Ordine | Prezzo del prodotto | Spese di spedizione |
+| --- | --- | --- |
+| Primo | 20 € | 6 € |
+| Primo | 30 € | 6 € |
+| Primo | 50 € | 6 € |
+| Secondo | 40 € | 5 € |
+| **Somma** | **140 €** | **23 €** |
+
+Il venduto fa 140 ed è corretto, perché ogni prezzo compare una volta sola. I 6 euro del primo ordine invece sono stati copiati su tutte e tre le sue righe. Il cliente li ha pagati una volta, la somma li conta tre volte, e così le spedizioni dovrebbero fare 11 e la query dice erroneamente 23.
+
+Chi scrive SQL da un po’ questo errore l’ha fatto almeno una volta, quindi non è il caso di scandalizzarsi. La sintassi è corretta, il database non segnala niente e il risultato ha l’aspetto di un risultato. Però su due ordini l’errore si vede subito, su ventimila no: esce un totale un po’ alto, magari attribuito a un buon mese, e nessuno va a rifare la somma. Per sistemarlo si sommano prima le righe di ciascun ordine solo relativamente al valore dell’ordine (vedi sezione `WITH` in testa alla query) e poi si fa il join che non crea duplicazioni questa volta per il calcolo della spesa di spedizione. Considera infatti che le spese di spedizione sono a livello della tabella master, chiamata `ordini`.
 
 ```sql
 WITH righe AS (
@@ -53,7 +63,9 @@ WHERE o.data_ordine >= '2026-11-01'
 GROUP BY o.canale;
 ```
 
-Va detto che questo è un errore da richiesta scritta in fretta. Se si spiega che cosa rappresenta una riga di ogni tabella, difficilmente un buon assistente ci casca. Più insidioso è il caso in cui il contesto c’è tutto e la risposta è sbagliata lo stesso.
+E l’assistente? Gli avevamo passato la struttura delle tabelle, cioè nomi e tipi delle colonne. Lì c’è scritto che `spese_spedizione` è un numero. Non c’è scritto che vale per l’ordine intero e che, una volta ripetuto sulle righe, non si può più sommare. Una persona che conosce l’e-commerce lo sa senza pensarci, perché sa che cos’è una spedizione. L’assistente può intuirlo dai nomi, e spesso ci riesce, ma se nessuno glielo dice sta tirando a indovinare, e la query che scrive ha lo stesso aspetto sia quando indovina sia quando sbaglia.
+
+Va detto che questo è un errore da richiesta scritta in fretta. Se si spiega che cosa rappresenta una riga di ogni tabella, e quali importi si possono sommare a quel livello, difficilmente un buon assistente ci casca. Più insidioso è il caso in cui il contesto c’è tutto e la risposta è sbagliata lo stesso.
 
 Vediamo un secondo esempio, sempre basato sugli stessi dati: stavolta la richiesta è: ordini, venduto e valore medio per mese, senza gli ordini annullati. All’assistente si dice che `ordini` ha una riga per ordine, che `importo` è il totale dei prodotti IVA inclusa e che gli annullati hanno `stato = 'ANNULLATO'`. È quello che c’è scritto nella documentazione. La query è quella che scriverei anch’io:
 
@@ -188,7 +200,7 @@ Dopo le correzioni il commento diventa questo:
 
 Una parte del lavoro si può anticipare nella richiesta. Io scriverei: “Usa solo i dati della tabella. Se suggerisci una causa, segnalala come ipotesi da verificare. Distingui tra percentuali e punti percentuali. Tieni conto del numero di giorni dei due mesi”. Aiuta parecchio, ma la rilettura serve lo stesso, e lo scrive anche Microsoft nella guida ai riepiloghi di Copilot per Power BI. Se il tempo è poco, controllerei almeno le cifre e tutti i “grazie a”, “a causa di” e “per effetto di”: è lì che di solito si infila qualcosa che nei dati non c’era.
 
-## Che cosa non incollerei
+## Che cosa non incollerei a cuor leggero
 
 Per quasi tutto quello che ho raccontato i dati veri non servono. Le query si scrivono con i nomi delle colonne e qualche ordine finto, e i controlli sugli importi negativi si possono lanciare da soli nel data warehouse, senza incollare niente. Per la tabella `resi` basta il codice, dopo aver guardato che dentro non ci siano password. Il commento vuole i totali, e un venduto mensile non ancora uscito è già un’informazione riservata, quindi lì serve uno strumento approvato dall’azienda.
 
