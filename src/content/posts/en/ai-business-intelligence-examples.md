@@ -1,6 +1,6 @@
 ---
-title: "AI and Business Intelligence: where it helps and where you have to keep an eye on it"
-description: "A query that runs and returns an inflated total, an undocumented table, a shop that vanishes from the data, the commentary on the November report. Examples of what to ask AI and what to double-check."
+title: "Business Intelligence in the Age of AI: The Value of Human Expertise"
+description: "A query that runs and returns an inflated total, an undocumented table, a shop that vanishes from the data, the commentary on the November report. Examples of what to ask AI, and of the mistakes that people who know the data and the company will find."
 date: 2026-12-25
 categories: ["ai-analytics", "bi-analytics"]
 cover:

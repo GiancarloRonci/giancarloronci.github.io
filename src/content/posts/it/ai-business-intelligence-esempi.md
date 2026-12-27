@@ -1,6 +1,6 @@
 ---
-title: "AI e Business Intelligence: dove aiuta e dove bisogna starle dietro"
-description: "Una query che gira e dà un totale gonfiato, una tabella senza documentazione, un negozio che sparisce dai dati, il commento al report di novembre. Esempi di cosa chiedere all’AI e di cosa ricontrollare."
+title: "Business Intelligence nell’era dell’AI: il valore della competenza umana"
+description: "Una query che gira e dà un totale gonfiato, una tabella senza documentazione, un negozio che sparisce dai dati, il commento al report di novembre. Esempi di cosa chiedere all’AI e degli errori che trova chi conosce i dati e l’azienda."
 date: 2026-12-25
 categories: ["ai-analytics", "bi-analytics"]
 cover:
