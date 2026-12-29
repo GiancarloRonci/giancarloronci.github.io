@@ -1,6 +1,6 @@
 ---
 title: "ChatGPT and Business Intelligence: what’s new at the end of 2026"
-description: "An agent that queries the data warehouse and builds dashboards, two ways to connect to Power BI, ChatGPT inside Excel, the end of custom GPTs. What OpenAI has released for people who work with data, and what to check."
+description: "An agent that queries the data warehouse and builds dashboards, two ways to connect to Power BI, ChatGPT inside Excel, the end of custom GPTs. What’s new in ChatGPT for people who work with data, from OpenAI’s own features to other companies’ plugins, and what to check."
 date: 2026-12-28
 categories: ["ai-analytics", "bi-analytics"]
 cover:
@@ -8,7 +8,7 @@ cover:
   alt: "A question passes through three layers of context, definitions, tables and documents, and becomes a dashboard; from there three copies go out to as many people, and one has a padlock"
 tags: ["ChatGPT", "OpenAI", "AI", "Business Intelligence", "Power BI", "Tableau", "Excel"]
 translationKey: "chatgpt-whats-new-business-intelligence"
-updated: 2026-12-28
+updated: 2026-12-29
 draft: false
 ---
 
@@ -16,13 +16,15 @@ For a long time, analysing data with ChatGPT meant exporting a file, uploading i
 
 In this article I line up the new features that concern Business Intelligence and analytics, with what you need to know to decide whether to try them. It follows the one on [what’s new in Claude](/posts/claude-whats-new-business-intelligence/), and the method is the same: I used the documentation of OpenAI and Microsoft as read at the end of December, so I’m reporting what the products say they do. Whether they do it well on your data has to be tested.
 
-| What’s new | What it’s for | Since | Who can use it |
-| --- | --- | --- | --- |
-| Data agent (Data plugin) | Answering questions about company data and building dashboards | 10 September | Anyone with ChatGPT Work, which the Free and Go plans don’t include |
-| ChatGPT Sites | Publishing dashboards and reports as web pages | 9 July, in beta | Plus, Pro, Business, Enterprise |
-| Microsoft Fabric IQ plugin | Asking questions about Power BI models and reports | In preview | All plans, with a Microsoft work account |
-| ChatGPT for Excel and Google Sheets | Creating and correcting spreadsheets | 5 May | All plans, with limits on Free and Go |
-| GPT-6.3 Astra | The most recent model for analysis and long jobs | 11 December | Paid plans, in stages |
+| What’s new | Who makes it | What it’s for | Since | Who can use it |
+| --- | --- | --- | --- | --- |
+| Data agent (Data plugin) | OpenAI | Answering questions about company data and building dashboards | 10 September | Anyone with ChatGPT Work, which the Free and Go plans don’t include |
+| ChatGPT Sites | OpenAI | Publishing dashboards and reports as web pages | 9 July, in beta | Plus, Pro, Business, Enterprise |
+| Microsoft Fabric IQ plugin | Microsoft | Asking questions about Power BI models and reports | In preview | All plans, with a Microsoft work account |
+| Microsoft Power BI plugin | OpenAI | Building reports and editing charts by using Power BI in the browser | Date not stated | Depends on the plan and workspace settings; desktop application only |
+| Tableau plugin | Salesforce | Querying Tableau data sources and creating or editing workbooks | Date not stated | Depends on the plan and workspace settings, with a Tableau account |
+| ChatGPT for Excel and Google Sheets | OpenAI | Creating and correcting spreadsheets | 5 May | All plans, with limits on Free and Go |
+| GPT-6.3 Astra | OpenAI | The most recent model for analysis and long jobs | 11 December | Paid plans, in stages |
 
 A warning about names, which change often. ChatGPT Work is the mode for long jobs, launched in July in a separate tab. Since 14 December it has been merging into the normal chat, so depending on your account you may still see it on its own, or not.
 
