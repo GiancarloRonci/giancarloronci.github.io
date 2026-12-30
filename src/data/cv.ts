@@ -124,7 +124,7 @@ const TECH = {
 };
 
 // Nell'esperienza Soldo i tag mostrano anche le competenze generali, senza doppioni:
-// prima gli skill manageriali (con il metodo Agile), poi quelli di front end dei dati
+// prima gli skill manageriali (con il metodo Agile), poi l'AI generativa per lo sviluppo, poi quelli di front end dei dati
 // (BI e visualizzazione), poi gli altri skill tecnici e gli strumenti
 const SOLDO_FRONT_END = [
   'Business Intelligence',
@@ -140,6 +140,8 @@ const SOLDO_TAGS = [
   ...new Set([
     ...MANAGERIAL_SKILLS,
     'Agile (Scrum)',
+    'Generative AI',
+    'Claude Code',
     ...SOLDO_FRONT_END,
     ...TECHNICAL_SKILLS,
     ...TECH.soldo,
@@ -177,7 +179,7 @@ const COACH_TAGS = [
 export const CV: Record<Lang, Cv> = {
   en: {
     summary: [
-      'Over 20 years of experience in data and analytics, more than 10 of them in leadership roles, across fintech and IT services. At Soldo, a regulated fintech, leads the data function end to end as one team: data platform, data engineering, data warehousing, BI and analytics, and data management.',
+      'Over 20 years of experience in data and analytics, more than 10 of them in leadership roles, across fintech and IT services. At Soldo, a regulated fintech, leads the data function end to end as one team: data platform, data engineering, data warehousing, BI and analytics, and data management, with a strong focus on generative AI applied to software development with Claude Code.',
       'Experienced in setting up data ownership with the business, data quality and governance, technology choices including build vs buy, and in explaining technical trade-offs to senior management and non-technical stakeholders.',
       'The vision: integrated data ecosystems that support business growth and optimize decision-making processes, balancing strategic vision with hands-on technical depth (SQL, Python, data modeling, cloud data platforms).',
     ],
@@ -245,8 +247,9 @@ export const CV: Record<Lang, Cv> = {
         logo: '/assets/images/companies/soldo.png',
         logoAlt: 'Soldo logo',
         description:
-          'Leading all managerial and technical aspects of Data Engineering, Data Warehousing, Business Intelligence / Analytics and Data Management, keeping data infrastructure aligned with business needs, and leading and growing the internal Data & Analytics team.',
+          'Leading all managerial and technical aspects of Data Engineering, Data Warehousing, Business Intelligence / Analytics and Data Management, keeping data infrastructure aligned with business needs, and leading and growing the internal Data & Analytics team. Strong emphasis on the use of generative AI in software development, with Claude Code.',
         highlights: [
+          'Generative AI applied to software development: use of Claude Code in the development of data solutions',
           'Design and maintenance of the data platform architecture (Data Lake, Data Warehouse, Lakehouse) on AWS, with batch and streaming patterns (lambda/kappa architecture, medallion architecture)',
           'Leading technology and architecture choices, including build vs buy decisions and the acquisition of external data sources, based on business requirements',
           'Set up data ownership with the business: data owners for each domain and shared definitions of metrics and KPIs',
@@ -361,7 +364,7 @@ export const CV: Record<Lang, Cv> = {
   },
   it: {
     summary: [
-      'Oltre 20 anni di esperienza in ambito dati e analytics, di cui più di 10 in ruoli di leadership, tra fintech e servizi IT. In Soldo, fintech regolamentata, guida la funzione dati end to end come un unico team: piattaforma dati, data engineering, data warehousing, BI e analytics, data management.',
+      'Oltre 20 anni di esperienza in ambito dati e analytics, di cui più di 10 in ruoli di leadership, tra fintech e servizi IT. In Soldo, fintech regolamentata, guida la funzione dati end to end come un unico team: piattaforma dati, data engineering, data warehousing, BI e analytics, data management, con una forte attenzione all’AI generativa applicata allo sviluppo del software con Claude Code.',
       'Esperienza nel definire con il business la data ownership, nella qualità e nella governance dei dati, nelle scelte tecnologiche, incluse le decisioni di build vs buy, e nello spiegare i trade-off tecnici al senior management e agli stakeholder non tecnici.',
       'La visione: ecosistemi di dati integrati che sostengono la crescita del business e ottimizzano i processi decisionali, in equilibrio tra visione strategica e competenze tecniche dirette (SQL, Python, modellazione dei dati, piattaforme dati cloud).',
     ],
@@ -429,8 +432,9 @@ export const CV: Record<Lang, Cv> = {
         logo: '/assets/images/companies/soldo.png',
         logoAlt: 'Logo Soldo',
         description:
-          'Guida tutti gli aspetti manageriali e tecnici di Data Engineering, Data Warehousing, Business Intelligence / Analytics e Data Management, mantenendo le infrastrutture dati allineate alle esigenze del business, e dirige e fa crescere il team interno di Data & Analytics.',
+          'Guida tutti gli aspetti manageriali e tecnici di Data Engineering, Data Warehousing, Business Intelligence / Analytics e Data Management, mantenendo le infrastrutture dati allineate alle esigenze del business, e dirige e fa crescere il team interno di Data & Analytics. Grande importanza è data all’uso dell’AI generativa nello sviluppo del software, con Claude Code.',
         highlights: [
+          'AI generativa applicata allo sviluppo del software: uso di Claude Code nello sviluppo delle soluzioni dati',
           'Progettazione e mantenimento dell’architettura della piattaforma dati (Data Lake, Data Warehouse, Lakehouse) su AWS, con pattern batch e streaming (lambda/kappa architecture, medallion architecture)',
           'Guida delle scelte tecnologiche e architetturali, incluse le decisioni di build vs buy e l’acquisizione di fonti dati esterne, in base ai requisiti di business',
           'Definizione con il business della data ownership: data owner per ciascun dominio e definizioni condivise di metriche e KPI',
