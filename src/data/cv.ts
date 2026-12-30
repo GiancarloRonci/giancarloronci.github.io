@@ -59,10 +59,16 @@ const SKILLS = [...MANAGERIAL_SKILLS, ...TECHNICAL_SKILLS];
 // Le tecnologie non si traducono: sono condivise tra le due lingue
 const TECH = {
   soldo: [
+    'Data Modeling',
+    'Lakehouse',
+    'ETL/ELT',
+    'Machine Learning',
     'AWS',
     'AWS Glue',
     'Amazon Redshift',
     'MySQL Aurora',
+    'Apache Spark',
+    'Apache Kafka',
     'Tableau',
     'Python',
     'R',
