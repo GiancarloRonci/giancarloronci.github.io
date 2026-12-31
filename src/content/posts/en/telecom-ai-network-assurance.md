@@ -107,13 +107,15 @@ The fourth row may be the most useful. A diagnosis that states its own limits ca
 
 ## Why it is hard
 
-It would be easy to stop at the demo. The published measurements call for caution.
+In our scenario the agents reach the right cause. But in reality, how often do they? That question decides whether a project like this makes sense, and answering it takes measurements, not demos.
 
-**OpenRCA**, a benchmark presented at ICLR 2025, collects 335 failures from enterprise software systems. The best model tested at the time, even with a purpose-built agent, solved 11.34% of them. Models have improved since then, but a 2026 study covering 1,675 runs of the same benchmark finds two errors common to all the models tested, from the smallest to the most capable: **inventing an interpretation of the data** and **exploring incompletely**. The authors conclude that these depend on the agent’s architecture more than on the individual model, and that rewriting the prompts is not enough to solve them.
+One public measurement exists, on a task very similar to ours. **OpenRCA**, presented at ICLR 2025, is a benchmark, meaning a test that is the same for everyone: it gives an AI model the data collected during a failure and asks it to find the cause. There are 335 failures, from enterprise software systems, and the true cause is known, so every answer can be checked. The best model tested at the time, even with a purpose-built agent, solved 11.34% of them: about one in nine.
+
+Models have improved since then, but for a designer what matters most is understanding **why** they get it wrong. A 2026 study covering 1,675 runs of the same test finds two errors common to all the models, from the smallest to the most capable: **inventing an interpretation of the data** and **exploring incompletely**. The authors conclude that these depend on the agent’s architecture more than on the individual model, and that rewriting the prompts is not enough to solve them.
 
 Those are not telecom networks, but the lesson applies here too. And telecom research points the same way: recent papers propose multi-agent systems for the radio and core networks, and report that general-purpose models struggle without domain-specific knowledge.
 
-This is why the project puts evidence, the reviewer and evaluation at its centre, rather than the choice of model.
+Three of the project’s choices come from here. The **evidence** beside every conclusion is there to counter invented interpretations. The **reviewer** is there to counter investigations that stop too soon. **Evaluation** is there to tell us how often the system is right, before we trust it. These are architectural choices: they matter more than the model we will use.
 
 ## How much autonomy
 

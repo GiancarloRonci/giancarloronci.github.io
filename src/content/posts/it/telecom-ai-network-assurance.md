@@ -107,13 +107,15 @@ La riga più utile è forse la quarta. Una diagnosi che dichiara i propri limiti
 
 ## Perché è difficile
 
-Sarebbe facile fermarsi alla demo. Le misure pubblicate invitano alla cautela.
+Nel nostro scenario gli agenti arrivano alla causa giusta. Ma nella realtà, quanto spesso ci riescono? È la domanda che decide se un progetto come questo ha senso, e per rispondere servono misure, non dimostrazioni.
 
-**OpenRCA**, un benchmark presentato a ICLR 2025, raccoglie 335 guasti di sistemi software aziendali. Il miglior modello provato allora, anche con un agente costruito apposta, ne risolveva l’11,34%. I modelli sono migliorati da quel momento, ma uno studio del 2026, su 1.675 esecuzioni dello stesso benchmark, trova due errori frequenti in tutti i modelli provati, dai più piccoli ai più capaci: **interpretare i dati in modo inventato** ed **esplorare in modo incompleto**. Gli autori concludono che dipendono dall’architettura dell’agente più che dal singolo modello, e che riscrivere i prompt non basta a risolverli.
+Una misura pubblica esiste, su un compito molto simile al nostro. **OpenRCA**, presentato a ICLR 2025, è un benchmark, cioè una prova uguale per tutti: consegna a un modello AI i dati raccolti durante un guasto e gli chiede di trovarne la causa. I guasti sono 335, avvenuti in sistemi software aziendali, e la causa vera è nota, quindi ogni risposta si può verificare. Il miglior modello provato allora, anche con un agente costruito apposta, ne risolveva l’11,34%: circa uno su nove.
+
+Da allora i modelli sono migliorati, ma per chi progetta conta soprattutto capire **perché** sbagliano. Uno studio del 2026, su 1.675 esecuzioni della stessa prova, trova due errori frequenti in tutti i modelli, dai più piccoli ai più capaci: **interpretare i dati in modo inventato** ed **esplorare in modo incompleto**. Gli autori concludono che dipendono dall’architettura dell’agente più che dal singolo modello, e che riscrivere i prompt non basta a risolverli.
 
 Non sono reti di telecomunicazioni, ma la lezione vale anche qui. E nel settore telecom la ricerca va nella stessa direzione: lavori recenti propongono sistemi multi-agente per la rete radio e la rete core, e segnalano che i modelli generici faticano senza conoscenza specifica del dominio.
 
-Per questo il progetto mette al centro le prove, il revisore e la valutazione, e non la scelta del modello.
+Da qui vengono tre scelte del progetto. Le **prove** accanto a ogni conclusione servono contro le interpretazioni inventate. Il **revisore** serve contro le indagini interrotte troppo presto. La **valutazione** serve a sapere quanto spesso il sistema ha ragione, prima di fidarsene. Sono scelte di architettura: contano più del modello che useremo.
 
 ## Quanta autonomia
 
