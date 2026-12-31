@@ -106,10 +106,13 @@ export function getLastModified(post: CollectionEntry<'posts'>) {
   return result;
 }
 
-// Articoli pubblicati in una lingua, dal modificato più di recente
+// Articoli pubblicati in una lingua, dal modificato più di recente, per gli "Ultimi articoli" della home.
+// I sotto-articoli dei progetti sono esclusi: li rappresenta l'articolo principale.
 export async function getRecentlyUpdatedPosts(lang: Lang) {
   const posts = await getPublishedPosts(lang);
-  return [...posts].sort((a, b) => getLastModified(b).valueOf() - getLastModified(a).valueOf());
+  return posts
+    .filter((post) => !post.data.parent)
+    .sort((a, b) => getLastModified(b).valueOf() - getLastModified(a).valueOf());
 }
 
 function getTranslationKey(post: CollectionEntry<'posts'>) {

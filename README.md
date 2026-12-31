@@ -101,8 +101,8 @@ order: 1
   `translationKey` il valore è lo stesso in italiano e in inglese.
 - `order` è la posizione nella serie. Chi non ce l'ha va in coda, dal più vecchio.
 
-I sotto-articoli compaiono in tutti gli elenchi come gli altri articoli, con il nome del progetto. La pagina
-del progetto ne mostra l'indice; ogni sotto-articolo rimanda al progetto, al precedente e al successivo.
+I sotto-articoli compaiono nell'elenco del blog, nelle categorie e nel feed RSS, con il nome del progetto, ma
+non tra gli ultimi articoli della home, dove c'è solo l'articolo principale. La pagina del progetto ne mostra l'indice; ogni sotto-articolo rimanda al progetto, al precedente e al successivo.
 C'è un solo livello: un sotto-articolo non può essere il `parent` di un altro. Se il `parent` non corrisponde
 all'articolo principale di un progetto pubblicato nella stessa lingua, la build si ferma con un errore.
 
