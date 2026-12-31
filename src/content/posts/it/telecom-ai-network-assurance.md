@@ -20,6 +20,8 @@ Questo progetto parte da qui: come si progetta un sistema di agenti AI che facci
 
 È un progetto descritto, non un prodotto: lo scenario e i suoi numeri sono inventati, e non c’è nulla da installare. Le scelte di progettazione, invece, sono quelle che andrebbero prese davvero.
 
+Proprio queste scelte saranno al centro della serie. Negli articoli le **discuteremo** una per una: quali alternative c’erano, perché ne preferiamo una, che cosa ci costa e in quali condizioni la decisione sarebbe diversa. In un progetto come questo raramente esiste una sola risposta giusta, e il ragionamento conta quanto la conclusione.
+
 ## Che cosa deve fare
 
 Il sistema ha quattro compiti, in sequenza:

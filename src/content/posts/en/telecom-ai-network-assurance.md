@@ -20,6 +20,8 @@ This project starts here: how do you design a system of AI agents that can run t
 
 It is a project described on paper, not a product: the scenario and its numbers are invented, and there is nothing to install. The design choices, however, are the ones you would really have to make.
 
+Those choices will be at the heart of the series. In the articles we will **discuss** them one by one: what the alternatives were, why we prefer one, what it costs us and under which conditions the decision would be different. In a project like this there is rarely a single right answer, and the reasoning matters as much as the conclusion.
+
 ## What it has to do
 
 The system has four tasks, in sequence:
