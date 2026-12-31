@@ -22,6 +22,8 @@ Questo progetto parte da qui: come si progetta un sistema di agenti AI che facci
 
 Proprio queste scelte saranno al centro della serie. Negli articoli le **discuteremo** una per una: quali alternative c’erano, perché ne preferiamo una, che cosa ci costa e in quali condizioni la decisione sarebbe diversa. In un progetto come questo raramente esiste una sola risposta giusta, e il ragionamento conta quanto la conclusione.
 
+Entreremo anche nel dettaglio delle **tecnologie**: per ogni componente diremo quali useremmo, che cosa fanno e perché le preferiamo ad altre.
+
 ## Che cosa deve fare
 
 Il sistema ha quattro compiti, in sequenza:

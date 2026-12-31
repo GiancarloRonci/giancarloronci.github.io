@@ -22,6 +22,8 @@ It is a project described on paper, not a product: the scenario and its numbers 
 
 Those choices will be at the heart of the series. In the articles we will **discuss** them one by one: what the alternatives were, why we prefer one, what it costs us and under which conditions the decision would be different. In a project like this there is rarely a single right answer, and the reasoning matters as much as the conclusion.
 
+We will also go into detail on the **technologies**: for each component we will say which ones we would use, what they do and why we prefer them to others.
+
 ## What it has to do
 
 The system has four tasks, in sequence:
