@@ -5,6 +5,9 @@ date: 2026-12-31
 type: project
 translationKey: "telecom-ai-network-assurance"
 categories: ["ai-analytics", "data-architecture"]
+cover:
+  src: "/assets/images/posts/telecom-ai-network-assurance.svg"
+  alt: "Tre antenne degradate dipendono dallo stesso nodo di rete, osservato con una lente; a destra un agente coordinatore con tre specialisti"
 tags: ["AIOps", "Multi-Agent", "Telecom", "Root Cause Analysis", "Network Assurance"]
 draft: false
 ---

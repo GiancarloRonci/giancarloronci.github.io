@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <!-- Copertina: molti segnali e allarmi sparsi convergono in un ciclo di cinque passi; al centro del ciclo un agente -->
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f6f7f8"/>
+      <stop offset="1" stop-color="#e7f1f4"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="630" fill="url(#bg)"/>
+
+  <g fill="#2f7f93" opacity="0.10">
+    <circle cx="1040" cy="60" r="3"/><circle cx="1080" cy="60" r="3"/><circle cx="1120" cy="60" r="3"/>
+    <circle cx="1040" cy="95" r="3"/><circle cx="1080" cy="95" r="3"/><circle cx="1120" cy="95" r="3"/>
+  </g>
+
+  <!-- segnali e allarmi sparsi -->
+  <g>
+    <circle cx="95" cy="190" r="12" fill="#c9d3d8"/>
+    <circle cx="150" cy="140" r="9" fill="#9cc6d1"/>
+    <path d="M215 185 L 231 213 L 199 213 Z" fill="#e0a94a"/>
+    <circle cx="120" cy="270" r="12" fill="#9cc6d1"/>
+    <circle cx="190" cy="285" r="9" fill="#c9d3d8"/>
+    <circle cx="265" cy="150" r="9" fill="#9cc6d1"/>
+    <path d="M290 225 L 306 253 L 274 253 Z" fill="#e0a94a"/>
+    <circle cx="85" cy="345" r="9" fill="#9cc6d1"/>
+    <circle cx="160" cy="365" r="9" fill="#c9d3d8"/>
+    <circle cx="240" cy="340" r="12" fill="#9cc6d1"/>
+    <path d="M305 305 L 321 333 L 289 333 Z" fill="#e0a94a"/>
+    <circle cx="110" cy="430" r="9" fill="#9cc6d1"/>
+    <circle cx="185" cy="450" r="12" fill="#c9d3d8"/>
+    <circle cx="260" cy="415" r="9" fill="#9cc6d1"/>
+    <path d="M320 385 L 336 413 L 304 413 Z" fill="#e0a94a"/>
+    <circle cx="150" cy="510" r="12" fill="#9cc6d1"/>
+    <circle cx="235" cy="505" r="9" fill="#c9d3d8"/>
+  </g>
+
+  <!-- convergenza verso il ciclo -->
+  <g stroke="#3a8ea3" stroke-width="4" fill="none" stroke-linecap="round">
+    <path d="M360 190 C 450 190, 450 325, 540 325"/>
+    <path d="M370 325 L 590 325"/>
+    <path d="M360 460 C 450 460, 450 325, 540 325"/>
+    <path d="M578 313 L 590 325 L 578 337" stroke-linejoin="round"/>
+  </g>
+
+  <!-- ciclo: osservare, correlare, diagnosticare, intervenire, imparare -->
+  <g stroke="#9cc6d1" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M903.4 158.3 A 175 175 0 0 1 992.0 222.7"/>
+    <path d="M-9 -9 L 0 0 L -9 9" transform="translate(992.0 222.7) rotate(54.2)"/>
+    <path d="M1025.0 324.3 A 175 175 0 0 1 991.1 428.5"/>
+    <path d="M-9 -9 L 0 0 L -9 9" transform="translate(991.1 428.5) rotate(126.2)"/>
+    <path d="M904.8 491.2 A 175 175 0 0 1 795.2 491.2"/>
+    <path d="M-9 -9 L 0 0 L -9 9" transform="translate(795.2 491.2) rotate(198.2)"/>
+    <path d="M708.9 428.5 A 175 175 0 0 1 675.0 324.3"/>
+    <path d="M-9 -9 L 0 0 L -9 9" transform="translate(675.0 324.3) rotate(270.2)"/>
+    <path d="M708.0 222.7 A 175 175 0 0 1 796.6 158.3"/>
+    <path d="M-9 -9 L 0 0 L -9 9" transform="translate(796.6 158.3) rotate(342.2)"/>
+  </g>
+  <g>
+    <g transform="translate(850.0 150.0)"><circle r="44" fill="#ffffff" stroke="#3a8ea3" stroke-width="4"/><path d="M-22 0 C -12 -15, 12 -15, 22 0 C 12 15, -12 15, -22 0 Z" stroke="#1f5a68" stroke-width="4" fill="none"/><circle r="6" fill="#1f5a68"/></g>
+    <g transform="translate(1016.4 270.9)"><circle r="44" fill="#ffffff" stroke="#3a8ea3" stroke-width="4"/><path d="M-15 -13 L 0 10 L 15 -13" stroke="#1f5a68" stroke-width="4" fill="none"/><circle cx="-15" cy="-13" r="6" fill="#1f5a68"/><circle cx="15" cy="-13" r="6" fill="#1f5a68"/><circle cy="12" r="7" fill="#1f5a68"/></g>
+    <g transform="translate(952.9 466.6)"><circle r="44" fill="#1f5a68" stroke="#1f5a68" stroke-width="4"/><circle cx="-4" cy="-4" r="13" stroke="#e0a94a" stroke-width="5" fill="none"/><path d="M6 6 L 18 18" stroke="#e0a94a" stroke-width="6" stroke-linecap="round"/></g>
+    <g transform="translate(747.1 466.6)"><circle r="44" fill="#ffffff" stroke="#3a8ea3" stroke-width="4"/><path d="M-16 2 L -4 14 L 18 -12" stroke="#1f5a68" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>
+    <g transform="translate(683.6 270.9)"><circle r="44" fill="#ffffff" stroke="#3a8ea3" stroke-width="4"/><path d="M-18 14 L -18 2 M-6 14 L -6 -4 M6 14 L 6 -10 M18 14 L 18 -16" stroke="#1f5a68" stroke-width="6" stroke-linecap="round"/></g>
+  </g>
+
+  <!-- agente al centro -->
+    <g transform="translate(850 337)">
+      <path d="M0 -54 L 0 -68" stroke="#1f5a68" stroke-width="4" stroke-linecap="round"/>
+      <circle cy="-72" r="6" fill="#e0a94a"/>
+      <rect x="-54" y="-54" width="108" height="91.8" rx="14" fill="#1f5a68" stroke="#1f5a68" stroke-width="4"/>
+      <circle cx="-21.6" cy="-11.88" r="7.5600000000000005" fill="#ffffff"/><circle cx="21.6" cy="-11.88" r="7.5600000000000005" fill="#ffffff"/>
+      <path d="M-18.9 13.5 L 18.9 13.5" stroke="#ffffff" stroke-width="5" stroke-linecap="round"/>
+    </g>
+</svg>

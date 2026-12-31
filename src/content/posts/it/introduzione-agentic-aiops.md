@@ -6,6 +6,9 @@ translationKey: "introduction-to-agentic-aiops"
 parent: "telecom-ai-network-assurance"
 order: 1
 categories: ["ai-analytics", "data-strategy"]
+cover:
+  src: "/assets/images/posts/introduzione-agentic-aiops.svg"
+  alt: "Segnali e allarmi sparsi convergono in un ciclo di cinque passi: osservare, correlare, diagnosticare, intervenire, imparare. Al centro del ciclo, un agente"
 tags: ["AIOps", "Agentic AI", "Telecom", "AI Strategy"]
 draft: false
 ---

@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <!-- Copertina: antenne degradate che dipendono dallo stesso nodo di rete, esaminato da una lente; a destra un agente coordinatore con tre specialisti -->
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f6f7f8"/>
+      <stop offset="1" stop-color="#e7f1f4"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="630" fill="url(#bg)"/>
+
+  <g fill="#2f7f93" opacity="0.10">
+    <circle cx="1040" cy="60" r="3"/><circle cx="1080" cy="60" r="3"/><circle cx="1120" cy="60" r="3"/>
+    <circle cx="1040" cy="95" r="3"/><circle cx="1080" cy="95" r="3"/><circle cx="1120" cy="95" r="3"/>
+  </g>
+
+  <!-- collegamenti antenne -> nodo comune -->
+  <g stroke="#3a8ea3" stroke-width="4" fill="none" stroke-linecap="round">
+    <path d="M190 165 C 320 165, 330 315, 450 315"/>
+    <path d="M190 330 L 450 315"/>
+    <path d="M190 495 C 320 495, 330 315, 450 315"/>
+  </g>
+
+  <!-- antenne -->
+  <g>
+    <g transform="translate(130 150)">
+      <path d="M-24 60 L 0 -20 L 24 60 M-15 30 L 15 30 M-8 6 L 8 6" stroke="#1f5a68" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cy="-24" r="8" fill="#e0a94a"/>
+      <path d="M-18 -42 A 25 25 0 0 0 -18 -6 M18 -42 A 25 25 0 0 1 18 -6 M-32 -54 A 43 43 0 0 0 -32 6 M32 -54 A 43 43 0 0 1 32 6" stroke="#e0a94a" stroke-width="4" fill="none" stroke-linecap="round"/>
+    </g>
+    <g transform="translate(130 315)">
+      <path d="M-24 60 L 0 -20 L 24 60 M-15 30 L 15 30 M-8 6 L 8 6" stroke="#1f5a68" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cy="-24" r="8" fill="#e0a94a"/>
+      <path d="M-18 -42 A 25 25 0 0 0 -18 -6 M18 -42 A 25 25 0 0 1 18 -6 M-32 -54 A 43 43 0 0 0 -32 6 M32 -54 A 43 43 0 0 1 32 6" stroke="#e0a94a" stroke-width="4" fill="none" stroke-linecap="round"/>
+    </g>
+    <g transform="translate(130 480)">
+      <path d="M-24 60 L 0 -20 L 24 60 M-15 30 L 15 30 M-8 6 L 8 6" stroke="#1f5a68" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cy="-24" r="8" fill="#e0a94a"/>
+      <path d="M-18 -42 A 25 25 0 0 0 -18 -6 M18 -42 A 25 25 0 0 1 18 -6 M-32 -54 A 43 43 0 0 0 -32 6 M32 -54 A 43 43 0 0 1 32 6" stroke="#e0a94a" stroke-width="4" fill="none" stroke-linecap="round"/>
+    </g>
+  </g>
+
+  <!-- nodo di rete comune, sotto la lente -->
+  <path d="M535 398 L 588 451" stroke="#1f5a68" stroke-width="18" stroke-linecap="round"/>
+  <circle cx="470" cy="315" r="100" fill="#ffffff" stroke="#1f5a68" stroke-width="10"/>
+  <rect x="415" y="275" width="110" height="80" rx="12" fill="#e0a94a"/>
+  <g fill="#ffffff">
+    <circle cx="437" cy="298" r="6"/><circle cx="437" cy="332" r="6"/>
+    <rect x="455" y="293" width="52" height="10" rx="5"/><rect x="455" y="327" width="34" height="10" rx="5"/>
+  </g>
+
+  <!-- dall'indagine agli agenti -->
+  <path d="M590 315 L 690 315" stroke="#1f5a68" stroke-width="4" stroke-dasharray="2 10" stroke-linecap="round"/>
+  <g stroke="#3a8ea3" stroke-width="4" fill="none" stroke-linecap="round">
+    <path d="M820 315 C 900 315, 900 160, 990 160"/>
+    <path d="M820 315 L 990 315"/>
+    <path d="M820 315 C 900 315, 900 470, 990 470"/>
+  </g>
+  <g>
+    <g transform="translate(765 322)">
+      <path d="M0 -62 L 0 -76" stroke="#1f5a68" stroke-width="4" stroke-linecap="round"/>
+      <circle cy="-80" r="6" fill="#e0a94a"/>
+      <rect x="-62" y="-62" width="124" height="105.39999999999999" rx="14" fill="#1f5a68" stroke="#1f5a68" stroke-width="4"/>
+      <circle cx="-24.8" cy="-13.64" r="8.680000000000001" fill="#ffffff"/><circle cx="24.8" cy="-13.64" r="8.680000000000001" fill="#ffffff"/>
+      <path d="M-21.7 15.5 L 21.7 15.5" stroke="#ffffff" stroke-width="5" stroke-linecap="round"/>
+    </g>
+    <g transform="translate(1030 167)">
+      <path d="M0 -42 L 0 -56" stroke="#3a8ea3" stroke-width="4" stroke-linecap="round"/>
+      <circle cy="-60" r="6" fill="#e0a94a"/>
+      <rect x="-42" y="-42" width="84" height="71.39999999999999" rx="14" fill="#ffffff" stroke="#3a8ea3" stroke-width="4"/>
+      <circle cx="-16.8" cy="-9.24" r="5.880000000000001" fill="#1f5a68"/><circle cx="16.8" cy="-9.24" r="5.880000000000001" fill="#1f5a68"/>
+      <path d="M-14.7 10.5 L 14.7 10.5" stroke="#1f5a68" stroke-width="5" stroke-linecap="round"/>
+    </g>
+    <g transform="translate(1030 322)">
+      <path d="M0 -42 L 0 -56" stroke="#3a8ea3" stroke-width="4" stroke-linecap="round"/>
+      <circle cy="-60" r="6" fill="#e0a94a"/>
+      <rect x="-42" y="-42" width="84" height="71.39999999999999" rx="14" fill="#ffffff" stroke="#3a8ea3" stroke-width="4"/>
+      <circle cx="-16.8" cy="-9.24" r="5.880000000000001" fill="#1f5a68"/><circle cx="16.8" cy="-9.24" r="5.880000000000001" fill="#1f5a68"/>
+      <path d="M-14.7 10.5 L 14.7 10.5" stroke="#1f5a68" stroke-width="5" stroke-linecap="round"/>
+    </g>
+    <g transform="translate(1030 477)">
+      <path d="M0 -42 L 0 -56" stroke="#3a8ea3" stroke-width="4" stroke-linecap="round"/>
+      <circle cy="-60" r="6" fill="#e0a94a"/>
+      <rect x="-42" y="-42" width="84" height="71.39999999999999" rx="14" fill="#ffffff" stroke="#3a8ea3" stroke-width="4"/>
+      <circle cx="-16.8" cy="-9.24" r="5.880000000000001" fill="#1f5a68"/><circle cx="16.8" cy="-9.24" r="5.880000000000001" fill="#1f5a68"/>
+      <path d="M-14.7 10.5 L 14.7 10.5" stroke="#1f5a68" stroke-width="5" stroke-linecap="round"/>
+    </g>
+  </g>
+</svg>

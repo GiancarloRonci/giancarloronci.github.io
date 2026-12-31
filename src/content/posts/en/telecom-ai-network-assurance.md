@@ -1,0 +1,145 @@
+---
+title: "Telecom AI Network Assurance: a multi-agent system that investigates network faults"
+description: "The design of a multi-agent system that watches a telecom network, spots anomalies, looks for their cause and proposes a fix. The scenario, the agents, and the role of AIOps."
+date: 2026-12-31
+type: project
+translationKey: "telecom-ai-network-assurance"
+categories: ["ai-analytics", "data-architecture"]
+cover:
+  src: "/assets/images/posts/telecom-ai-network-assurance.svg"
+  alt: "Three degraded antennas depend on the same network node, seen through a magnifying glass; on the right, a coordinator agent with three specialists"
+tags: ["AIOps", "Multi-Agent", "Telecom", "Root Cause Analysis", "Network Assurance"]
+draft: false
+---
+
+Thursday, 6:20 pm. In an area on the east side of the city, videos freeze and pages struggle to load. Phones show full signal bars. Calls to customer care are rising, while the network operations centre sees no critical alarm: the antennas are on and the links are up.
+
+And yet something is wrong. To find out what, an experienced engineer opens one system after another: the alarms, the cell statistics, the map of the transport network, the change log, the tickets. Each one tells part of the story. Putting the parts together is the real work.
+
+This project starts here: how do you design a system of AI agents that can run that investigation on its own, and reach a reasoned diagnosis with the evidence beside it?
+
+It is a project described on paper, not a product: the scenario and its numbers are invented, and there is nothing to install. The design choices, however, are the ones you would really have to make.
+
+## What it has to do
+
+The system has four tasks, in sequence:
+
+1. **Monitor** the network, continuously reading measurements, alarms and events.
+2. **Identify anomalies**, telling real degradation from normal swings in traffic.
+3. **Investigate the causes**, querying different sources and testing more than one hypothesis.
+4. **Suggest a fix**, explaining why, at what risk, and how to roll back.
+
+There is also something it must not do: change the network on its own. In this project the system proposes and a person decides.
+
+## Where AIOps comes in
+
+**AIOps** stands for *Artificial Intelligence for IT Operations*. The term was introduced by Gartner in 2016 and refers to the use of data, machine learning and automation to run live systems. It was born in IT, but a telecom network has the same problem, often on a larger scale: too many signals, too many systems, too little time.
+
+Its main capabilities are the foundations of the project:
+
+| AIOps capability | The question it answers | In our scenario |
+| --- | --- | --- |
+| Anomaly detection | Is this value unusual, for this cell at this hour? | Throughput is well below the typical Thursday evening level |
+| Event correlation | Are these signals the same problem? | 14 degraded cells become a single incident |
+| Root cause analysis | What caused it? | The 14 cells share a transport node |
+| Guided remediation | What should we do, and at what risk? | Roll back a recent change, after approval |
+| Learning from incidents | Can we get there sooner next time? | The outcome goes into the knowledge base |
+
+One point needs clearing up, because it causes confusion: **AIOps does not mean putting a language model in front of the alarms**. Watching thousands of time series is a job for statistical methods and machine learning, which are cheap and give repeatable results. LLM-based agents come later, when someone has to decide where to look, connect clues of different kinds and explain the conclusion.
+
+## The agents
+
+A single agent with access to everything would have to know every domain and keep every piece of data in mind. The project divides the work the way an operations centre would, with a coordinator and a few specialists:
+
+```text
+ measurements, alarms, events
+          │
+          ▼
+ Detection and correlation       (statistics and machine learning)
+          │  one incident
+          ▼
+ Coordinator agent ◄──────────► Specialist agents
+          │                      · radio network
+          │                      · transport network
+          │                      · changes and configuration
+          │                      · customer impact
+          ▼
+ Reviewer agent                  (tries to disprove the diagnosis)
+          │
+          ▼
+ Remediation agent ──► approval by a person
+```
+
+- The **coordinator** receives the incident, forms the hypotheses, assigns the checks and decides when the evidence is enough.
+- The **specialists** each query the sources of their own domain, read-only, and return facts along with where they came from.
+- The **reviewer** has the opposite job: looking for evidence that contradicts the diagnosis.
+- The **remediation agent** turns the cause into a proposal, starting from existing operating procedures.
+
+This division has a price. Describing its own multi-agent research system, Anthropic reports token usage about 15 times that of a normal chat. That is why the agents do not start at every fluctuation, but only when detection has already produced an incident worth investigating.
+
+## The investigation, step by step
+
+Back to Thursday evening.
+
+**The incident.** Detection flags 14 cells with falling throughput and rising latency. Correlation groups them: same area, same starting time.
+
+**The hypotheses.** The coordinator opens three: a radio problem, congestion from too many users, a problem in the transport network that connects the antennas to the rest of the network.
+
+**The checks.** The radio specialist finds normal signal quality and radio resources that are not saturated: the first two hypotheses lose ground. The transport specialist discovers that all 14 cells go through the same aggregation node, which is losing packets. Neighbouring cells, served by another node, are working well.
+
+**The decisive clue.** The change specialist finds a configuration change on that node, made at 2:10 am the previous night: a bandwidth limit set too low. At night, with little traffic, nobody could have noticed. With the evening peak, the limit was reached.
+
+**The diagnosis.** The system does not just answer “it’s the transport node”. It delivers a report:
+
+| Field | Content |
+| --- | --- |
+| Probable cause | Wrong bandwidth limit on the aggregation node, introduced at 2:10 am |
+| Supporting evidence | Node shared by the 14 cells, packet loss, recent change, healthy neighbouring cells |
+| Hypotheses ruled out | Radio problem (normal signal), radio congestion (resources not saturated) |
+| What we don’t know | Whether other nodes received the same change |
+| Proposal | Restore the previous configuration and monitor the cells for 30 minutes |
+
+The fourth row may be the most useful. A diagnosis that states its own limits can be assessed; one that shows only confidence can only be believed.
+
+## Why it is hard
+
+It would be easy to stop at the demo. The published measurements call for caution.
+
+**OpenRCA**, a benchmark presented at ICLR 2025, collects 335 failures from enterprise software systems. The best model tested at the time, even with a purpose-built agent, solved 11.34% of them. Models have improved since then, but a 2026 study covering 1,675 runs of the same benchmark finds two errors common to all the models tested, from the smallest to the most capable: **inventing an interpretation of the data** and **exploring incompletely**. The authors conclude that these depend on the agent’s architecture more than on the individual model, and that rewriting the prompts is not enough to solve them.
+
+Those are not telecom networks, but the lesson applies here too. And telecom research points the same way: recent papers propose multi-agent systems for the radio and core networks, and report that general-purpose models struggle without domain-specific knowledge.
+
+This is why the project puts evidence, the reviewer and evaluation at its centre, rather than the choice of model.
+
+## How much autonomy
+
+The industry already has a scale for thinking about this. TM Forum, the association of operators and their suppliers, defines six levels of network autonomy, from level 0, all manual, to level 5, fully autonomous. According to a May 2026 report, the industry as a whole sits between level 1 and level 2.
+
+Standards are moving in this direction too: 3GPP, which writes the specifications for mobile networks, describes in TS 28.104 management data analytics that can include the root cause and recommended actions. Our system does not replace these components: it can use them as sources.
+
+In any case, autonomy is granted by type of action, not all at once. Reading data is different from restarting a cell, which is different from changing the configuration of a node that serves dozens of them.
+
+## What comes next
+
+The series follows the phases of a project, in ten articles that will come out one at a time:
+
+- **the foundations**: what Agentic AIOps is, the overall architecture, data and observability (1-3);
+- **the intelligence**: anomaly detection, correlation and root cause, the multi-agent system (4-6);
+- **operations**: closed-loop automation, keeping models and agents under control, going to production (7-9);
+- **the balance sheet**: benchmarks, KPIs and business value (10).
+
+Each one can be read on its own, but the scenario is always that Thursday evening.
+
+## Sources
+
+Pages used to write and check this article.
+
+- [AIOps](https://en.wikipedia.org/wiki/AIOps) (Wikipedia): the origin of the term and references to Gartner’s definition
+- [How we built our multi-agent research system](https://www.anthropic.com/engineering/multi-agent-research-system) (Anthropic): the pattern with a coordinator and specialised agents, and its token usage
+- [OpenRCA](https://proceedings.iclr.cc/paper_files/paper/2025/file/d29b8d53678015079e1d245c023e49d2-Paper-Conference.pdf) (ICLR 2025): the benchmark on software failures and its results
+- [Why Do AI Agents Systematically Fail at Cloud Root Cause Analysis?](https://arxiv.org/abs/2602.09937): the analysis of agent errors on OpenRCA
+- [Leveraging Multi-Agent System and Fine-Tuned Small Language Models for Automated Telecom Network Troubleshooting](https://arxiv.org/abs/2511.00651): a multi-agent system for radio and core networks
+- [Reasoning Language Models for Root Cause Analysis in 5G Wireless Networks](https://arxiv.org/abs/2507.21974): how general-purpose models struggle with 5G faults
+- [Autonomous Networks whitepaper](https://www.tmforum.org/wp-content/uploads/2019/05/22553-Autonomous-Networks-whitepaper.pdf) (TM Forum, 2019): the six levels of autonomy
+- [The road to Level 4](https://rcrwireless.com/20260519/carriers/road-to-level-4-point-solutions-wall-to-wall-autonomy-tm-forum) (RCR Wireless, May 2026): where the industry stands according to TM Forum
+- [ETSI TS 128 104](https://www.etsi.org/deliver/etsi_ts/128100_128199/128104/19.03.00_60/ts_128104v190300p.pdf) (3GPP TS 28.104): management data analytics for mobile networks
