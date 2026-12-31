@@ -18,7 +18,7 @@ Eppure qualcosa non va. Per capire cosa, una persona esperta apre uno dopo l’a
 
 Questo progetto parte da qui: come si progetta un sistema di agenti AI che faccia quell’indagine da solo, e che arrivi a una diagnosi motivata, con le prove accanto?
 
-È un progetto descritto, non un prodotto: lo scenario e i suoi numeri sono inventati, e non c’è nulla da installare. Le scelte di progettazione, invece, sono quelle che andrebbero prese davvero.
+È un progetto descritto, non un prodotto: lo scenario e i suoi numeri sono inventati, e non c’è nulla da installare. Le scelte di progettazione, invece, sono quelle che andrebbero prese davvero e che cercheremo di descrivere nella maniera più dettagliata possibile.
 
 Proprio queste scelte saranno al centro della serie. Negli articoli le **discuteremo** una per una: quali alternative c’erano, perché ne preferiamo una, che cosa ci costa e in quali condizioni la decisione sarebbe diversa. In un progetto come questo raramente esiste una sola risposta giusta, e il ragionamento conta quanto la conclusione.
 

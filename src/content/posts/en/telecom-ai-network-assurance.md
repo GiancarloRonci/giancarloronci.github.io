@@ -18,7 +18,7 @@ And yet something is wrong. To find out what, an experienced engineer opens one 
 
 This project starts here: how do you design a system of AI agents that can run that investigation on its own, and reach a reasoned diagnosis with the evidence beside it?
 
-It is a project described on paper, not a product: the scenario and its numbers are invented, and there is nothing to install. The design choices, however, are the ones you would really have to make.
+It is a project described on paper, not a product: the scenario and its numbers are invented, and there is nothing to install. The design choices, however, are the ones you would really have to make, and we will try to describe them in as much detail as possible.
 
 Those choices will be at the heart of the series. In the articles we will **discuss** them one by one: what the alternatives were, why we prefer one, what it costs us and under which conditions the decision would be different. In a project like this there is rarely a single right answer, and the reasoning matters as much as the conclusion.
 
