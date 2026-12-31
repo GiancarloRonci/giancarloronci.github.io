@@ -82,8 +82,8 @@ sola lingua: in quel caso il selettore porta all'elenco articoli dell'altra ling
 
 ### Progetti
 
-Un progetto si racconta con un articolo principale e una serie di sotto-articoli. Sono tutti `type: project`;
-i sotto-articoli indicano quello principale come `parent`:
+Un progetto si racconta con un articolo principale e una serie di sotto-articoli. Quello principale è
+`type: project`; i sotto-articoli, `standard` o `project`, lo indicano come `parent`:
 
 ```yaml
 # articolo principale
@@ -91,12 +91,12 @@ type: project
 translationKey: "data-platform"
 
 # sotto-articolo
-type: project
+type: project   # oppure standard
 parent: "data-platform"
 order: 1
 ```
 
-- `type` è `standard` (predefinito, si può omettere) oppure `project`. Un articolo con un `parent` deve essere `project`.
+- `type` è `standard` (predefinito, si può omettere) oppure `project`. Nei sotto-articoli vanno bene entrambi.
 - `parent` è la `translationKey` del progetto o, se non ce l'ha, il nome del suo file senza `.md`. Con la
   `translationKey` il valore è lo stesso in italiano e in inglese.
 - `order` è la posizione nella serie. Chi non ce l'ha va in coda, dal più vecchio.
