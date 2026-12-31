@@ -80,6 +80,31 @@ lingue: è il caso degli articoli pubblicati prima di questa regola, che restano
 indirizzi già condivisi. Il selettore EN/IT collega le due versioni. Un articolo può anche esistere in una
 sola lingua: in quel caso il selettore porta all'elenco articoli dell'altra lingua.
 
+### Progetti
+
+Un progetto si racconta con un articolo principale (`type: project`) e una serie di sotto-articoli che lo
+indicano come `parent`:
+
+```yaml
+# articolo principale
+type: project
+translationKey: "data-platform"
+
+# sotto-articolo
+parent: "data-platform"
+order: 1
+```
+
+- `type` è `standard` (predefinito, si può omettere) oppure `project`.
+- `parent` è la `translationKey` del progetto o, se non ce l'ha, il nome del suo file senza `.md`. Con la
+  `translationKey` il valore è lo stesso in italiano e in inglese.
+- `order` è la posizione nella serie. Chi non ce l'ha va in coda, dal più vecchio.
+
+I sotto-articoli compaiono in tutti gli elenchi come gli altri articoli, con il nome del progetto. La pagina
+del progetto ne mostra l'indice; ogni sotto-articolo rimanda al progetto, al precedente e al successivo.
+C'è un solo livello: un progetto non può avere un `parent`. Se il `parent` non corrisponde a un progetto
+pubblicato nella stessa lingua, la build si ferma con un errore.
+
 ## Pubblicazione
 
 Ogni push su `master` avvia il workflow `.github/workflows/deploy.yml`, che esegue la build e pubblica su GitHub Pages.

@@ -1,0 +1,34 @@
+---
+// Riga che lega un articolo al suo progetto: "Progetto · 5 parti" per l'articolo principale,
+// "Progetto: <titolo> · Parte 2 di 5" per un sotto-articolo. Niente per gli articoli standard.
+import type { CollectionEntry } from 'astro:content';
+import { useTranslations } from '../i18n/ui';
+import { getPostLang, getPostUrl, getProjectParts, getSeries } from '../lib/posts';
+
+interface Props {
+  post: CollectionEntry<'posts'>;
+}
+
+const { post } = Astro.props;
+const t = useTranslations(getPostLang(post));
+const isProject = post.data.type === 'project';
+const total = isProject ? (await getProjectParts(post)).length : 0;
+const series = await getSeries(post);
+---
+
+{
+  isProject && (
+    <div class="project-info">
+      <span class="project-info__label">{t.project.label}</span>
+      {total > 0 && <> · {t.project.count(total)}</>}
+    </div>
+  )
+}
+{
+  series && (
+    <div class="project-info">
+      {t.project.label}: <a href={getPostUrl(series.project)}>{series.project.data.title}</a> ·{' '}
+      {t.project.position(series.position, series.total)}
+    </div>
+  )
+}

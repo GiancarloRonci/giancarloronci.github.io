@@ -26,7 +26,52 @@ export async function getPublishedPosts(lang: Lang) {
     'posts',
     (post) => getPostLang(post) === lang && (import.meta.env.DEV || !post.data.draft),
   );
+  checkParents(posts, lang);
   return posts.sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+}
+
+function isParentOf(project: CollectionEntry<'posts'>, post: CollectionEntry<'posts'>) {
+  return project.data.type === 'project' && getTranslationKey(project) === post.data.parent;
+}
+
+// Un parent sbagliato ferma la build, invece di pubblicare un sotto-articolo staccato dal progetto
+function checkParents(posts: CollectionEntry<'posts'>[], lang: Lang) {
+  for (const post of posts) {
+    if (post.data.parent && !posts.some((other) => isParentOf(other, post))) {
+      throw new Error(
+        `Articolo "${post.id}": il parent "${post.data.parent}" non corrisponde a nessun articolo ` +
+          `pubblicato con "type: project" in "${lang}". Controlla translationKey (o nome del file), type e draft.`,
+      );
+    }
+  }
+}
+
+// Sotto-articoli pubblicati di un progetto: prima per `order`, poi dal più vecchio
+export async function getProjectParts(project: CollectionEntry<'posts'>) {
+  const posts = await getPublishedPosts(getPostLang(project));
+  return posts
+    .filter((post) => isParentOf(project, post))
+    .sort((a, b) => {
+      const orderA = a.data.order ?? Number.MAX_SAFE_INTEGER;
+      const orderB = b.data.order ?? Number.MAX_SAFE_INTEGER;
+      return orderA - orderB || a.data.date.valueOf() - b.data.date.valueOf() || a.id.localeCompare(b.id);
+    });
+}
+
+// Per un sotto-articolo: il progetto, la posizione nella serie (da 1) e gli articoli vicini
+export async function getSeries(post: CollectionEntry<'posts'>) {
+  if (!post.data.parent) return undefined;
+  const posts = await getPublishedPosts(getPostLang(post));
+  const project = posts.find((other) => isParentOf(other, post))!;
+  const parts = await getProjectParts(project);
+  const index = parts.findIndex((part) => part.id === post.id);
+  return {
+    project,
+    position: index + 1,
+    total: parts.length,
+    previous: parts[index - 1],
+    next: parts[index + 1],
+  };
 }
 
 // Data e ora dell'ultima modifica di un articolo: l'ultimo commit che ha toccato il suo file.

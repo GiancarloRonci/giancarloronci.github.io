@@ -29,6 +29,15 @@ export const UI = {
     draft: 'bozza',
     categories: 'Categorie',
     category: 'Categoria',
+    project: {
+      label: 'Progetto',
+      parts: 'Gli articoli del progetto',
+      count: (total: number) => (total === 1 ? '1 parte' : `${total} parti`),
+      position: (position: number, total: number) => `Parte ${position} di ${total}`,
+      navLabel: 'Navigazione nel progetto',
+      previous: 'Precedente',
+      next: 'Successivo',
+    },
     cv: {
       title: 'Curriculum Vitae',
       description: 'Curriculum di Giancarlo Ronci: esperienza, formazione e competenze in Data & Analytics.',
@@ -64,6 +73,15 @@ export const UI = {
     draft: 'draft',
     categories: 'Categories',
     category: 'Category',
+    project: {
+      label: 'Project',
+      parts: 'Articles in this project',
+      count: (total: number) => (total === 1 ? '1 part' : `${total} parts`),
+      position: (position: number, total: number) => `Part ${position} of ${total}`,
+      navLabel: 'Project navigation',
+      previous: 'Previous',
+      next: 'Next',
+    },
     cv: {
       title: 'Curriculum Vitae',
       description: 'Curriculum of Giancarlo Ronci: experience, education and skills in Data & Analytics.',
