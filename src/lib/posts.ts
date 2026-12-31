@@ -30,8 +30,13 @@ export async function getPublishedPosts(lang: Lang) {
   return posts.sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
 }
 
+// Articolo principale di un progetto: di tipo project e senza parent
+export function isMainProject(post: CollectionEntry<'posts'>) {
+  return post.data.type === 'project' && !post.data.parent;
+}
+
 function isParentOf(project: CollectionEntry<'posts'>, post: CollectionEntry<'posts'>) {
-  return project.data.type === 'project' && getTranslationKey(project) === post.data.parent;
+  return isMainProject(project) && getTranslationKey(project) === post.data.parent;
 }
 
 // Un parent sbagliato ferma la build, invece di pubblicare un sotto-articolo staccato dal progetto
@@ -39,8 +44,8 @@ function checkParents(posts: CollectionEntry<'posts'>[], lang: Lang) {
   for (const post of posts) {
     if (post.data.parent && !posts.some((other) => isParentOf(other, post))) {
       throw new Error(
-        `Articolo "${post.id}": il parent "${post.data.parent}" non corrisponde a nessun articolo ` +
-          `pubblicato con "type: project" in "${lang}". Controlla translationKey (o nome del file), type e draft.`,
+        `Articolo "${post.id}": il parent "${post.data.parent}" non corrisponde all'articolo principale di un progetto ` +
+          `pubblicato in "${lang}" ("type: project", senza parent). Controlla translationKey (o nome del file), type e draft.`,
       );
     }
   }

@@ -3,7 +3,7 @@
 // "Progetto: <titolo> · Parte 2 di 5" per un sotto-articolo. Niente per gli articoli standard.
 import type { CollectionEntry } from 'astro:content';
 import { useTranslations } from '../i18n/ui';
-import { getPostLang, getPostUrl, getProjectParts, getSeries } from '../lib/posts';
+import { getPostLang, getPostUrl, getProjectParts, getSeries, isMainProject } from '../lib/posts';
 
 interface Props {
   post: CollectionEntry<'posts'>;
@@ -11,7 +11,7 @@ interface Props {
 
 const { post } = Astro.props;
 const t = useTranslations(getPostLang(post));
-const isProject = post.data.type === 'project';
+const isProject = isMainProject(post);
 const total = isProject ? (await getProjectParts(post)).length : 0;
 const series = await getSeries(post);
 ---
