@@ -3,22 +3,30 @@ import type { CollectionEntry } from 'astro:content';
 import CategoryLinks from './CategoryLinks.astro';
 import ProjectInfo from './ProjectInfo.astro';
 import { getLang, useTranslations } from '../i18n/ui';
-import { formatDate, formatDateTime, getLastModified, getPostUrl } from '../lib/posts';
+import { formatDate, formatDateTime, getLastModified, getPostUrl, getProjectParts, isMainProject } from '../lib/posts';
 
 interface Props {
   posts: CollectionEntry<'posts'>[];
   // true: mostra data e ora dell'ultima modifica invece della data di pubblicazione
   showLastModified?: boolean;
+  // true: sotto ogni progetto elenca i titoli dei suoi sotto-articoli
+  showParts?: boolean;
 }
 
-const { posts, showLastModified = false } = Astro.props;
+const { posts, showLastModified = false, showParts = false } = Astro.props;
 const lang = getLang(Astro.currentLocale);
 const t = useTranslations(lang);
+const items = await Promise.all(
+  posts.map(async (post) => ({
+    post,
+    parts: showParts && isMainProject(post) ? await getProjectParts(post) : [],
+  })),
+);
 ---
 
 <ul class="post-list">
   {
-    posts.map((post) => (
+    items.map(({ post, parts }) => (
       <li class:list={{ 'post-list__item--cover': post.data.cover }}>
         {post.data.cover && (
           <a class="post-list__cover" href={getPostUrl(post)} tabindex="-1" aria-hidden="true">
@@ -39,6 +47,16 @@ const t = useTranslations(lang);
           )}
           <ProjectInfo post={post} />
           <p>{post.data.description}</p>
+          {parts.length > 0 && (
+            <ul class="post-list__parts">
+              {parts.map((part) => (
+                <li>
+                  <a href={getPostUrl(part)}>{part.data.title}</a>
+                  {part.data.draft && <span class="badge">{t.draft}</span>}
+                </li>
+              ))}
+            </ul>
+          )}
           <CategoryLinks categories={post.data.categories} lang={lang} />
         </div>
       </li>

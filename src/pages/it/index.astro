@@ -34,7 +34,7 @@ const latestPosts = (await getRecentlyUpdatedPosts('it')).slice(0, 5);
 
   {
     latestPosts.length > 0 ? (
-      <PostList posts={latestPosts} showLastModified />
+      <PostList posts={latestPosts} showLastModified showParts />
     ) : (
       <>
         <p>I primi articoli sono in arrivo. Prossimamente:</p>

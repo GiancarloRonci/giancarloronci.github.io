@@ -309,6 +309,17 @@ main.container {
   margin: 0.25rem 0 0;
 }
 
+/* Titoli dei sotto-articoli sotto un progetto, negli ultimi articoli della home */
+.post-list__parts {
+  margin: 0.5rem 0;
+  padding-left: 1.2rem;
+  list-style: disc;
+}
+
+.post-list .post-list__parts li {
+  margin-bottom: 0.25rem;
+}
+
 /* Articolo con copertina: miniatura a sinistra, testo a destra (in colonna su mobile) */
 .post-list__item--cover {
   display: grid;
