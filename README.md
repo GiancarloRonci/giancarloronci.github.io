@@ -103,7 +103,8 @@ order: 1
 
 I sotto-articoli compaiono nell'elenco del blog, nelle categorie e nel feed RSS, con il nome del progetto, ma
 non tra gli ultimi articoli della home, dove l'articolo principale ne elenca i titoli. La pagina del progetto ne mostra l'indice; ogni
-sotto-articolo rimanda al progetto, al precedente e al successivo.
+sotto-articolo rimanda al progetto, al precedente e al successivo. Indice, titoli e numero di parti non contano
+le bozze, nemmeno con `npm run dev`: in locale le bozze si trovano nell'elenco del blog.
 C'è un solo livello: un sotto-articolo non può essere il `parent` di un altro. Se il `parent` non corrisponde
 all'articolo principale di un progetto pubblicato nella stessa lingua, la build si ferma con un errore.
 

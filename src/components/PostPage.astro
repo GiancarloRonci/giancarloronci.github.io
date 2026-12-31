@@ -79,7 +79,6 @@ for (const code of Object.keys(LANGUAGES) as Lang[]) {
             {parts.map((part) => (
               <li>
                 <a href={getPostUrl(part)}>{part.data.title}</a>
-                {part.data.draft && <span class="badge">{t.draft}</span>}
                 <p>{part.data.description}</p>
               </li>
             ))}

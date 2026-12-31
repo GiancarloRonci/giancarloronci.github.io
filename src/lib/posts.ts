@@ -51,11 +51,12 @@ function checkParents(posts: CollectionEntry<'posts'>[], lang: Lang) {
   }
 }
 
-// Sotto-articoli pubblicati di un progetto: prima per `order`, poi dal più vecchio
-export async function getProjectParts(project: CollectionEntry<'posts'>) {
+// Sotto-articoli di un progetto: prima per `order`, poi dal più vecchio. Le bozze sono escluse anche con
+// `npm run dev`; `current` è l'articolo che si sta guardando, incluso anche se è una bozza.
+export async function getProjectParts(project: CollectionEntry<'posts'>, current?: CollectionEntry<'posts'>) {
   const posts = await getPublishedPosts(getPostLang(project));
   return posts
-    .filter((post) => isParentOf(project, post))
+    .filter((post) => isParentOf(project, post) && (!post.data.draft || post.id === current?.id))
     .sort((a, b) => {
       const orderA = a.data.order ?? Number.MAX_SAFE_INTEGER;
       const orderB = b.data.order ?? Number.MAX_SAFE_INTEGER;
@@ -68,7 +69,7 @@ export async function getSeries(post: CollectionEntry<'posts'>) {
   if (!post.data.parent) return undefined;
   const posts = await getPublishedPosts(getPostLang(post));
   const project = posts.find((other) => isParentOf(other, post))!;
-  const parts = await getProjectParts(project);
+  const parts = await getProjectParts(project, post);
   const index = parts.findIndex((part) => part.id === post.id);
   return {
     project,
