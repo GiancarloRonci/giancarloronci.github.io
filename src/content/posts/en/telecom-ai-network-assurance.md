@@ -89,16 +89,24 @@ Back to Thursday evening.
 
 **The hypotheses.** The coordinator opens three: a radio problem, congestion from too many users, a problem in the transport network that connects the antennas to the rest of the network.
 
-**The checks.** The radio specialist finds normal signal quality and radio resources that are not saturated: the first two hypotheses lose ground. The transport specialist discovers that all 14 cells go through the same aggregation node, which is losing packets. Neighbouring cells, served by another node, are working well.
+**The checks.** The radio specialist finds normal signal quality and radio resources that are not saturated: the first two hypotheses lose ground, but stay open. The transport specialist discovers that all 14 cells go through the same aggregation node, the point where traffic from many antennas comes together, and that packets are being lost there. Neighbouring cells, served by another node, are working well.
 
-**The decisive clue.** The change specialist finds a configuration change on that node, made at 2:10 am the previous night: a bandwidth limit set too low. At night, with little traffic, nobody could have noticed. With the evening peak, the limit was reached.
+**The decisive clue.** The change specialist finds a configuration change on that node, made at 2:10 am the previous night: a bandwidth limit set too low. As long as traffic stays below the limit, nothing happens. When traffic exceeds it, the node drops the excess packets: data has to be sent again, throughput falls and videos freeze.
 
-**The diagnosis.** The system does not just answer “it’s the transport node”. It delivers a report:
+**The review.** A recent change on the right node is a strong clue, but it could be a coincidence. The reviewer tries to disprove the diagnosis with three questions:
+
+- *If the limit is the cause, why did nothing happen all day?* Traffic on the node stayed below the threshold until late afternoon. The losses begin when it gets there, with the evening peak.
+- *Are there degraded cells that do not go through that node?* No: the problem stops where the node’s reach ends.
+- *Was the same change made elsewhere?* The change log is not enough to tell. The question stays open, and has to be declared.
+
+**The decision.** The coordinator closes the investigation when three conditions hold: one hypothesis explains all the observed facts, each of the others is contradicted by at least one piece of evidence, and the reviewer has found nothing that disproves the diagnosis. Here all three hold, and only now do the radio problem and congestion go from “weak” to “ruled out”.
+
+**The diagnosis.** The system does not just answer “it’s the transport node”. The remediation agent adds the proposal, and whoever has to decide receives a report:
 
 | Field | Content |
 | --- | --- |
 | Probable cause | Wrong bandwidth limit on the aggregation node, introduced at 2:10 am |
-| Supporting evidence | Node shared by the 14 cells, packet loss, recent change, healthy neighbouring cells |
+| Supporting evidence | Node shared by the 14 cells, packet loss that begins when the limit is reached, healthy neighbouring cells |
 | Hypotheses ruled out | Radio problem (normal signal), radio congestion (resources not saturated) |
 | What we don’t know | Whether other nodes received the same change |
 | Proposal | Restore the previous configuration and monitor the cells for 30 minutes |
@@ -119,11 +127,22 @@ Three of the project’s choices come from here. The **evidence** beside every c
 
 ## How much autonomy
 
-The industry already has a scale for thinking about this. TM Forum, the association of operators and their suppliers, defines six levels of network autonomy, from level 0, all manual, to level 5, fully autonomous. According to a May 2026 report, the industry as a whole sits between level 1 and level 2.
+The industry already has a scale for thinking about this. TM Forum, the association of operators and their suppliers, defines six levels of network autonomy. In short:
 
-Standards are moving in this direction too: 3GPP, which writes the specifications for mobile networks, describes in TS 28.104 management data analytics that can include the root cause and recommended actions. Our system does not replace these components: it can use them as sources.
+- **0**: the system helps with monitoring, everything else is manual;
+- **1**: the system runs some repetitive, preconfigured tasks;
+- **2**: under defined conditions, some parts of the network correct themselves;
+- **3**: in some domains, the system adapts to changes on its own;
+- **4**: the system analyses and decides across domains, even ahead of problems;
+- **5**: the network is autonomous in everything.
 
-In any case, autonomy is granted by type of action, not all at once. Reading data is different from restarting a cell, which is different from changing the configuration of a node that serves dozens of them.
+In May 2026, according to TM Forum, the industry as a whole sat between level 1 and level 2.
+
+**And this project?** It does not sit on a single step. In the investigation it is ambitious: it connects different domains, radio and transport, on its own, as the higher levels require. In the intervention it stays low by choice: no change goes ahead without a person’s approval, so the network does not correct itself. This is the combination we want, because a wrong investigation wastes time, while a wrong change can cause another failure.
+
+That is why autonomy is granted by type of action, not all at once. Reading data is different from restarting a cell, which is different from changing the configuration of a node that serves dozens of them.
+
+Finally, part of the analysis may already come from the network. 3GPP, which writes the specifications for mobile networks, describes in TS 28.104 a management data analytics function that can indicate the cause of a problem and recommended actions. Where an operator has one, our system does not replace it: it uses the results as one more source, to be checked like the others.
 
 ## What comes next
 

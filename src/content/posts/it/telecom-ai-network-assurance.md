@@ -89,16 +89,24 @@ Torniamo a giovedì sera.
 
 **Le ipotesi.** Il coordinatore ne apre tre: un problema radio, una congestione dovuta a troppi utenti, un problema nella rete di trasporto che collega le antenne al resto della rete.
 
-**Le verifiche.** Lo specialista radio trova una qualità del segnale normale e risorse radio non sature: le prime due ipotesi perdono forza. Lo specialista del trasporto scopre che le 14 celle passano dallo stesso nodo di aggregazione, dove si perdono pacchetti. Le celle vicine, servite da un altro nodo, funzionano bene.
+**Le verifiche.** Lo specialista radio trova una qualità del segnale normale e risorse radio non sature: le prime due ipotesi perdono forza, ma restano aperte. Lo specialista del trasporto scopre che le 14 celle passano dallo stesso nodo di aggregazione, il punto in cui il traffico di molte antenne si riunisce, e che lì si perdono pacchetti. Le celle vicine, servite da un altro nodo, funzionano bene.
 
-**L’indizio decisivo.** Lo specialista delle modifiche trova un intervento sulla configurazione di quel nodo, eseguito alle 02:10 della notte precedente: un limite di banda troppo basso. Di notte, con poco traffico, nessuno poteva accorgersene. Con il picco della sera il limite è stato raggiunto.
+**L’indizio decisivo.** Lo specialista delle modifiche trova un intervento sulla configurazione di quel nodo, eseguito alle 02:10 della notte precedente: un limite di banda troppo basso. Finché il traffico resta sotto il limite, non succede nulla. Quando lo supera, il nodo scarta i pacchetti in eccesso: i dati vanno ritrasmessi, la velocità cala e i video si bloccano.
 
-**La diagnosi.** Il sistema non risponde soltanto “è il nodo di trasporto”. Consegna una scheda:
+**La revisione.** Una modifica recente sul nodo giusto è un indizio forte, ma potrebbe essere una coincidenza. Il revisore prova a smentire la diagnosi con tre domande:
+
+- *Se la causa è il limite, perché per tutto il giorno non è successo nulla?* Il traffico del nodo è rimasto sotto la soglia fino al tardo pomeriggio. Le perdite iniziano quando la raggiunge, con il picco della sera.
+- *Ci sono celle degradate che non passano da quel nodo?* No: il problema si ferma dove finisce il nodo.
+- *La stessa modifica è stata fatta altrove?* Il registro non permette di stabilirlo. La domanda resta aperta, e va dichiarata.
+
+**La decisione.** Il coordinatore chiude l’indagine quando valgono tre condizioni: un’ipotesi spiega tutti i fatti osservati, ognuna delle altre è contraddetta da almeno una prova, e il revisore non ha trovato smentite. Qui valgono tutte e tre, e solo ora i problemi radio e la congestione passano da “deboli” a “scartati”.
+
+**La diagnosi.** Il sistema non risponde soltanto “è il nodo di trasporto”. L’agente di rimedio aggiunge la proposta, e a chi deve decidere arriva una scheda:
 
 | Campo | Contenuto |
 | --- | --- |
 | Causa probabile | Limite di banda errato sul nodo di aggregazione, introdotto alle 02:10 |
-| Prove a favore | Nodo comune alle 14 celle, perdita di pacchetti, modifica recente, celle vicine sane |
+| Prove a favore | Nodo comune alle 14 celle, perdita di pacchetti che inizia al raggiungimento del limite, celle vicine sane |
 | Ipotesi scartate | Problema radio (segnale normale), congestione radio (risorse non sature) |
 | Che cosa non sappiamo | Se altri nodi hanno ricevuto la stessa modifica |
 | Proposta | Ripristinare la configurazione precedente e controllare le celle per 30 minuti |
@@ -119,11 +127,22 @@ Da qui vengono tre scelte del progetto. Le **prove** accanto a ogni conclusione 
 
 ## Quanta autonomia
 
-Il settore ha già una scala per ragionarne. TM Forum, l’associazione degli operatori e dei loro fornitori, definisce sei livelli di autonomia della rete, dal livello 0, tutto manuale, al livello 5, completamente autonomo. Secondo quanto riportato nel maggio 2026, il settore nel suo insieme si trova tra il livello 1 e il livello 2.
+Il settore ha già una scala per ragionarne. TM Forum, l’associazione degli operatori e dei loro fornitori, definisce sei livelli di autonomia della rete. In breve:
 
-Anche gli standard vanno in questa direzione: 3GPP, che scrive le specifiche delle reti mobili, prevede nella TS 28.104 analisi dei dati di gestione che possono includere la causa radice e le azioni consigliate. Il nostro sistema non sostituisce questi componenti: li può usare come fonti.
+- **0**: il sistema aiuta a osservare, tutto il resto è manuale;
+- **1**: il sistema esegue alcune attività ripetitive, già configurate;
+- **2**: in condizioni definite, alcune parti della rete si correggono da sole;
+- **3**: in alcuni domini, il sistema si adatta da solo a ciò che cambia;
+- **4**: il sistema analizza e decide attraverso più domini, anche in anticipo sui problemi;
+- **5**: la rete è autonoma in tutto.
 
-L’autonomia, in ogni caso, si concede per tipo di azione e non in blocco. Leggere dati è diverso da riavviare una cella, che è diverso da cambiare la configurazione di un nodo che ne serve decine.
+A maggio 2026, secondo TM Forum, il settore nel suo insieme si trovava tra il livello 1 e il livello 2.
+
+**E questo progetto?** Non sta su un solo gradino. Nell’indagine è ambizioso: collega da solo domini diversi, radio e trasporto, come si chiede ai livelli alti. Nell’intervento resta in basso per scelta: nessuna modifica parte senza l’approvazione di una persona, quindi la rete non si corregge da sola. È la combinazione che ci interessa, perché un’indagine sbagliata fa perdere tempo, mentre una modifica sbagliata può creare un altro guasto.
+
+Per questo l’autonomia si concede per tipo di azione e non in blocco. Leggere dati è diverso da riavviare una cella, che è diverso da cambiare la configurazione di un nodo che ne serve decine.
+
+Parte dell’analisi, infine, può arrivare già dalla rete. 3GPP, che scrive le specifiche delle reti mobili, descrive nella TS 28.104 una funzione di analisi dei dati di gestione, che può indicare la causa di un problema e le azioni consigliate. Dove un operatore ne ha una, il nostro sistema non la sostituisce: ne usa i risultati come una fonte in più, da verificare come le altre.
 
 ## Come continua
 
