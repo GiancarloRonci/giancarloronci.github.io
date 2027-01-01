@@ -43,8 +43,8 @@ Le sue capacità principali sono le fondamenta del progetto:
 
 | Capacità AIOps | Domanda a cui risponde | Nel nostro scenario |
 | --- | --- | --- |
-| Rilevamento delle anomalie | Questo valore è insolito, per questa cella a quest’ora? | La velocità è molto sotto il livello tipico del giovedì sera |
-| Correlazione degli eventi | Questi segnali sono lo stesso problema? | 14 celle degradate diventano un solo incidente |
+| Rilevamento delle anomalie | Questo valore è insolito, per questa cella a quest’ora? | La velocità è molto sotto il livello tipico del giovedì alle 18:20 |
+| Correlazione degli eventi | Questi segnali sono lo stesso problema? | 14 celle degradate dalle 18:20 diventano un solo incidente |
 | Analisi della causa radice | Che cosa lo ha provocato? | Le 14 celle hanno in comune un nodo di trasporto |
 | Rimedio guidato | Che cosa conviene fare, e con quale rischio? | Annullare una modifica recente, dopo l’approvazione |
 | Apprendimento dagli incidenti | La prossima volta possiamo arrivarci prima? | L’esito entra nella base di conoscenza |
@@ -111,9 +111,9 @@ Questa divisione ha un prezzo. Anthropic, raccontando il proprio sistema di rice
 
 ## L’indagine, passo per passo
 
-Torniamo a giovedì sera.
+Torniamo a giovedì, ore 18:20.
 
-**L’incidente.** Il rilevamento segnala 14 celle con velocità in calo e latenza in aumento. La correlazione le raggruppa: stessa zona, stesso momento di inizio.
+**L’incidente.** Il rilevamento segnala 14 celle con velocità in calo e latenza in aumento dalle 18:20. La correlazione le raggruppa: stessa zona, stesso orario di inizio.
 
 **Le ipotesi.** Il coordinatore ne apre tre: un problema radio, una congestione dovuta a troppi utenti, un problema nella rete di trasporto che collega le antenne al resto della rete.
 
@@ -123,7 +123,7 @@ Torniamo a giovedì sera.
 
 **La revisione.** Una modifica recente sul nodo giusto è un indizio forte, ma potrebbe essere una coincidenza. Il revisore prova a smentire la diagnosi con tre domande:
 
-- *Se la causa è il limite, perché per tutto il giorno non è successo nulla?* Il traffico del nodo è rimasto sotto la soglia fino al tardo pomeriggio. Le perdite iniziano quando la raggiunge, con il picco della sera.
+- *Se la causa è il limite, perché per tutto il giorno non è successo nulla?* Il traffico del nodo è rimasto sotto la soglia fino al tardo pomeriggio. Le perdite iniziano alle 18:20, quando la raggiunge con il picco della sera.
 - *Ci sono celle degradate che non passano da quel nodo?* No: il problema si ferma dove finisce il nodo.
 - *La stessa modifica è stata fatta altrove?* Il registro non permette di stabilirlo. La domanda resta aperta, e va dichiarata.
 
@@ -133,13 +133,14 @@ Torniamo a giovedì sera.
 
 | Campo | Contenuto |
 | --- | --- |
-| Causa probabile | Limite di banda errato sul nodo di aggregazione, introdotto alle 02:10 |
-| Prove a favore | Nodo comune alle 14 celle, perdita di pacchetti che inizia al raggiungimento del limite, celle vicine sane |
+| Inizio dell’incidente | Giovedì, ore 18:20 |
+| Causa probabile | Limite di banda errato sul nodo di aggregazione, introdotto alle 02:10 della notte precedente |
+| Prove a favore | Nodo comune alle 14 celle, perdita di pacchetti che inizia alle 18:20, al raggiungimento del limite, celle vicine sane |
 | Ipotesi scartate | Problema radio (segnale normale), congestione radio (risorse non sature) |
 | Che cosa non sappiamo | Se altri nodi hanno ricevuto la stessa modifica |
 | Proposta | Ripristinare la configurazione precedente e controllare le celle per 30 minuti |
 
-La riga più utile è forse la quarta. Una diagnosi che dichiara i propri limiti si può valutare; una che mostra solo sicurezza si può soltanto credere.
+La riga più utile è forse “Che cosa non sappiamo”. Una diagnosi che dichiara i propri limiti si può valutare; una che mostra solo sicurezza si può soltanto credere.
 
 ## Perché è difficile
 
@@ -181,7 +182,7 @@ La serie segue le fasi di un progetto, in dieci articoli che usciranno uno alla 
 - **l’esercizio**: automazione a ciclo chiuso, controllo di modelli e agenti, messa in produzione (7-9);
 - **il bilancio**: benchmark, KPI e valore per l’azienda (10).
 
-Ognuno si può leggere da solo, ma lo scenario resta quello di giovedì sera.
+Ognuno si può leggere da solo, ma lo scenario resta quello di giovedì, ore 18:20.
 
 ## Fonti
 

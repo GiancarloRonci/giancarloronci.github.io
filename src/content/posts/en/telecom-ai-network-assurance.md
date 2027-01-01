@@ -43,8 +43,8 @@ Its main capabilities are the foundations of the project:
 
 | AIOps capability | The question it answers | In our scenario |
 | --- | --- | --- |
-| Anomaly detection | Is this value unusual, for this cell at this hour? | Throughput is well below the typical Thursday evening level |
-| Event correlation | Are these signals the same problem? | 14 degraded cells become a single incident |
+| Anomaly detection | Is this value unusual, for this cell at this hour? | Throughput is well below the typical level for a Thursday at 6:20 pm |
+| Event correlation | Are these signals the same problem? | 14 cells degraded since 6:20 pm become a single incident |
 | Root cause analysis | What caused it? | The 14 cells share a transport node |
 | Guided remediation | What should we do, and at what risk? | Roll back a recent change, after approval |
 | Learning from incidents | Can we get there sooner next time? | The outcome goes into the knowledge base |
@@ -111,9 +111,9 @@ This division has a price. Describing its own multi-agent research system, Anthr
 
 ## The investigation, step by step
 
-Back to Thursday evening.
+Back to Thursday, 6:20 pm.
 
-**The incident.** Detection flags 14 cells with falling throughput and rising latency. Correlation groups them: same area, same starting time.
+**The incident.** Detection flags 14 cells with falling throughput and rising latency since 6:20 pm. Correlation groups them: same area, same starting time.
 
 **The hypotheses.** The coordinator opens three: a radio problem, congestion from too many users, a problem in the transport network that connects the antennas to the rest of the network.
 
@@ -123,7 +123,7 @@ Back to Thursday evening.
 
 **The review.** A recent change on the right node is a strong clue, but it could be a coincidence. The reviewer tries to disprove the diagnosis with three questions:
 
-- *If the limit is the cause, why did nothing happen all day?* Traffic on the node stayed below the threshold until late afternoon. The losses begin when it gets there, with the evening peak.
+- *If the limit is the cause, why did nothing happen all day?* Traffic on the node stayed below the threshold until late afternoon. The losses begin at 6:20 pm, when it gets there with the evening peak.
 - *Are there degraded cells that do not go through that node?* No: the problem stops where the node’s reach ends.
 - *Was the same change made elsewhere?* The change log is not enough to tell. The question stays open, and has to be declared.
 
@@ -133,13 +133,14 @@ Back to Thursday evening.
 
 | Field | Content |
 | --- | --- |
-| Probable cause | Wrong bandwidth limit on the aggregation node, introduced at 2:10 am |
-| Supporting evidence | Node shared by the 14 cells, packet loss that begins when the limit is reached, healthy neighbouring cells |
+| Start of the incident | Thursday, 6:20 pm |
+| Probable cause | Wrong bandwidth limit on the aggregation node, introduced at 2:10 am the previous night |
+| Supporting evidence | Node shared by the 14 cells, packet loss that begins at 6:20 pm, when the limit is reached, healthy neighbouring cells |
 | Hypotheses ruled out | Radio problem (normal signal), radio congestion (resources not saturated) |
 | What we don’t know | Whether other nodes received the same change |
 | Proposal | Restore the previous configuration and monitor the cells for 30 minutes |
 
-The fourth row may be the most useful. A diagnosis that states its own limits can be assessed; one that shows only confidence can only be believed.
+The “What we don’t know” row may be the most useful. A diagnosis that states its own limits can be assessed; one that shows only confidence can only be believed.
 
 ## Why it is hard
 
@@ -181,7 +182,7 @@ The series follows the phases of a project, in ten articles that will come out o
 - **operations**: closed-loop automation, keeping models and agents under control, going to production (7-9);
 - **the balance sheet**: benchmarks, KPIs and business value (10).
 
-Each one can be read on its own, but the scenario is always that Thursday evening.
+Each one can be read on its own, but the scenario is always that Thursday at 6:20 pm.
 
 ## Sources
 

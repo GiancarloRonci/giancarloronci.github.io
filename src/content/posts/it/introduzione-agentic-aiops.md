@@ -15,7 +15,7 @@ draft: false
 
 In un centro operativo di rete, la parte più lunga di un guasto spesso non è ripararlo. È capire che cosa si è guastato.
 
-Nello [scenario di questo progetto](/it/posts/telecom-ai-network-assurance/), un giovedì sera 14 celle rallentano senza che scatti un solo allarme critico. La causa è una modifica sbagliata su un nodo di trasporto, fatta la notte prima. Correggerla richiede pochi minuti. Arrivarci richiede di consultare cinque sistemi, formulare qualche ipotesi e scartare quelle sbagliate.
+Nello [scenario di questo progetto](/it/posts/telecom-ai-network-assurance/), alle 18:20 di un giovedì 14 celle rallentano senza che scatti un solo allarme critico. La causa è una modifica sbagliata su un nodo di trasporto, fatta la notte prima. Correggerla richiede pochi minuti. Arrivarci richiede di consultare cinque sistemi, formulare qualche ipotesi e scartare quelle sbagliate.
 
 L’AIOps è nata per accorciare questo percorso. Gli agenti AI promettono di accorciarlo ancora, occupandosi proprio della parte che finora restava alle persone: l’indagine. In questo articolo chiarisco i due concetti, dove si dividono i compiti e quali scelte strategiche vengono prima della tecnologia.
 

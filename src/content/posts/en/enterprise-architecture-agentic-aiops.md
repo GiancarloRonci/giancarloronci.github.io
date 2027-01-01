@@ -83,7 +83,7 @@ On the other side, the incidents worth investigating might be a few dozen a day.
 
 ## The path of an event
 
-Let’s follow the Thursday evening degradation through the layers. The times are a design budget: how long each step may take, not how long it took.
+Let’s follow Thursday’s degradation, which began at 6:20 pm, through the layers. The times are a design budget: how long each step may take, not how long it took.
 
 | Step | Layer | What happens | Budget |
 | --- | --- | --- | --- |

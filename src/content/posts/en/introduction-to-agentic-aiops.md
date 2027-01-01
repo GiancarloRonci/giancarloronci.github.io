@@ -15,7 +15,7 @@ draft: false
 
 In a network operations centre, the longest part of a fault is often not fixing it. It is understanding what broke.
 
-In [this project’s scenario](/posts/telecom-ai-network-assurance/), one Thursday evening 14 cells slow down without triggering a single critical alarm. The cause is a wrong change on a transport node, made the night before. Correcting it takes a few minutes. Getting there means consulting five systems, forming a few hypotheses and ruling out the wrong ones.
+In [this project’s scenario](/posts/telecom-ai-network-assurance/), at 6:20 pm one Thursday, 14 cells slow down without triggering a single critical alarm. The cause is a wrong change on a transport node, made the night before. Correcting it takes a few minutes. Getting there means consulting five systems, forming a few hypotheses and ruling out the wrong ones.
 
 AIOps was created to shorten that path. AI agents promise to shorten it further, by taking on the very part that has so far been left to people: the investigation. In this article I clarify the two concepts, how the work is divided, and which strategic choices come before the technology.
 

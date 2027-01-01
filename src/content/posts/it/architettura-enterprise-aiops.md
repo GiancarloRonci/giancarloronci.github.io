@@ -83,7 +83,7 @@ Il **controllo** attraversa tutti i livelli, perché identità, permessi, tracce
 
 ## Il percorso di un evento
 
-Seguiamo il degrado di giovedì sera attraverso i livelli. I tempi sono un budget di progetto: quanto ogni passo può durare, non quanto è durato.
+Seguiamo il degrado di giovedì, iniziato alle 18:20, attraverso i livelli. I tempi sono un budget di progetto: quanto ogni passo può durare, non quanto è durato.
 
 | Passo | Livello | Che cosa succede | Budget |
 | --- | --- | --- | --- |
