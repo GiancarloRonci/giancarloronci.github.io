@@ -51,6 +51,34 @@ Its main capabilities are the foundations of the project:
 
 One point needs clearing up, because it causes confusion: **AIOps does not mean putting a language model in front of the alarms**. Watching thousands of time series is a job for statistical methods and machine learning, which are cheap and give repeatable results. LLM-based agents come later, when someone has to decide where to look, connect clues of different kinds and explain the conclusion.
 
+## What an AI agent is
+
+A **large language model** (LLM) takes in a text and produces another. If we ask it why a cell is slow, it can list the most common causes, but it does not know what is happening in that cell: it cannot go and look.
+
+An **AI agent** is a system that puts the model in a position to do so. It has four elements:
+
+- **a goal**: for example, finding the cause of a slowdown;
+- **a language model**, which reasons over what it knows and chooses the next step;
+- **tools**: the functions it can use, such as reading a cell’s measurements or searching the change log;
+- **a working memory**: what it has already checked and what it has found.
+
+The model does not touch the systems directly. It asks to use a tool, an ordinary program carries out the request and returns the result. This creates a loop:
+
+```text
+ goal
+   │
+   ▼
+ decides the step ──► uses a tool ──► reads the result
+   ▲                                         │
+   └───────── goal not yet reached ──────────┘
+```
+
+An example: the agent asks for the signal quality of a slow cell. It is normal, so the problem must be looked for elsewhere, and the next request is about the link that serves the cell. Had the signal been poor, it would have asked a different question. That is the difference from an automated procedure, which follows steps written in advance: **the agent chooses the next step based on what it has just discovered**.
+
+The same freedom is also its limit. An agent can take the wrong path, stop too soon or misread a piece of data. That is why the boundaries are set by whoever designs it: which tools it can use, with what permissions, for how many steps, and when it must stop and ask a person.
+
+The [introduction to Agentic AIOps](/posts/introduction-to-agentic-aiops/) goes into detail on when an agent is worth using and when a procedure is enough.
+
 ## The agents
 
 A single agent with access to everything would have to know every domain and keep every piece of data in mind. The project divides the work the way an operations centre would, with a coordinator and a few specialists:

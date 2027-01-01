@@ -51,6 +51,34 @@ Le sue capacità principali sono le fondamenta del progetto:
 
 Un punto va chiarito, perché genera confusione: **AIOps non significa mettere un modello linguistico davanti agli allarmi**. Sorvegliare migliaia di serie temporali è un lavoro da metodi statistici e machine learning, che costano poco e danno risultati ripetibili. Gli agenti basati su LLM servono dopo, quando bisogna decidere dove guardare, collegare indizi di natura diversa e spiegare la conclusione.
 
+## Che cos’è un agente AI
+
+Un **modello linguistico** (LLM, *Large Language Model*) riceve un testo e ne produce un altro. Se gli chiediamo perché una cella è lenta, può elencare le cause più comuni, ma non sa che cosa sta succedendo in quella cella: non può andare a guardare.
+
+Un **agente AI** è un sistema che mette quel modello in condizione di farlo. Ha quattro elementi:
+
+- **un obiettivo**: per esempio, trovare la causa di un rallentamento;
+- **un modello linguistico**, che ragiona su ciò che sa e sceglie il passo successivo;
+- **gli strumenti**: le funzioni che può usare, come leggere le misure di una cella o cercare nel registro delle modifiche;
+- **una memoria di lavoro**: che cosa ha già controllato e che cosa ha trovato.
+
+Il modello non tocca direttamente i sistemi. Chiede di usare uno strumento, un normale programma esegue la richiesta e gli restituisce il risultato. Da qui nasce un ciclo:
+
+```text
+ obiettivo
+     │
+     ▼
+ decide il passo ──► usa uno strumento ──► legge il risultato
+     ▲                                             │
+     └────────── l’obiettivo non è raggiunto ──────┘
+```
+
+Un esempio: l’agente chiede la qualità del segnale di una cella lenta. È normale, quindi il problema va cercato altrove, e la richiesta successiva riguarda il collegamento che la serve. Se il segnale fosse stato scarso, avrebbe fatto un’altra domanda. È questa la differenza con una procedura automatica, che segue passi scritti in anticipo: **l’agente sceglie il passo successivo in base a ciò che ha appena scoperto**.
+
+La stessa libertà è anche il suo limite. Un agente può scegliere la strada sbagliata, fermarsi troppo presto o interpretare male un dato. Per questo i confini li decide chi progetta: quali strumenti può usare, con quali permessi, per quanti passi, e quando deve fermarsi e chiedere a una persona.
+
+Su quando conviene un agente e quando basta una procedura entra nel dettaglio l’[introduzione all’Agentic AIOps](/it/posts/introduzione-agentic-aiops/).
+
 ## Gli agenti
 
 Un solo agente con accesso a tutto dovrebbe conoscere ogni dominio e tenere a mente ogni dato. Il progetto divide invece il lavoro come farebbe un centro operativo, con un coordinatore e alcuni specialisti:
