@@ -14,7 +14,9 @@ draft: false
 
 Thursday, 6:20 pm. In an area on the east side of the city, videos freeze and pages struggle to load. Phones show full signal bars. Calls to customer care are rising, while the network operations centre sees no critical alarm: the antennas are on and the links are up.
 
-And yet something is wrong. To find out what, an experienced engineer opens one system after another: the alarms, the cell statistics, the map of the transport network, the change log, the tickets. Each one tells part of the story. Putting the parts together is the real work.
+And yet something is wrong. Traditional alarms go off when a device fails or when a measurement crosses a threshold set in advance. Here nothing has failed and no critical threshold has been crossed: the network works, but much more slowly than usual for that hour.
+
+To find out why, an experienced engineer opens one system after another: the alarms, the statistics of the cells (the areas covered by the antennas), the map of the transport network (the links between the antennas and the rest of the network), the change log, the tickets. Each one tells part of the story. Putting the parts together is the real work.
 
 This project starts here: how do you design a system of AI agents that can run that investigation on its own, and reach a reasoned diagnosis with the evidence beside it?
 
@@ -81,7 +83,14 @@ The [introduction to Agentic AIOps](/posts/introduction-to-agentic-aiops/) goes 
 
 ## The agents
 
-A single agent with access to everything would have to know every domain and keep every piece of data in mind. The project divides the work the way an operations centre would, with a coordinator and a few specialists:
+The simplest route would be a single agent with access to everything. For many problems that is enough, and it is the right place to start. In an investigation like this one, though, dividing the work brings four advantages:
+
+- **Attention.** A model can keep only a limited amount of information in view. Each specialist examines the data of its own domain and reports only the useful facts, so the coordinator does not get lost in the details.
+- **Expertise.** Each specialist has the instructions and tools of its domain, and only the permissions it needs.
+- **Time.** The checks on radio, transport and changes can run side by side.
+- **Control.** Whoever has built a diagnosis tends to confirm it. A separate agent can call it into question.
+
+So the project divides the work the way an operations centre would, with a coordinator and a few specialists:
 
 ```text
  measurements, alarms, events
@@ -107,7 +116,7 @@ A single agent with access to everything would have to know every domain and kee
 - The **reviewer** has the opposite job: looking for evidence that contradicts the diagnosis.
 - The **remediation agent** turns the cause into a proposal, starting from existing operating procedures.
 
-This division has a price. Describing its own multi-agent research system, Anthropic reports token usage about 15 times that of a normal chat. That is why the agents do not start at every fluctuation, but only when detection has already produced an incident worth investigating.
+This division has a price: more agents mean more steps to coordinate and more text to process. Describing its own multi-agent research system, Anthropic reports token usage about 15 times that of a normal chat. That is why the agents do not start at every fluctuation, but only when detection has already produced an incident worth investigating. The criteria for choosing between one agent and several will have their own article, the sixth in the series.
 
 ## The investigation, step by step
 
@@ -115,9 +124,9 @@ Back to Thursday, 6:20 pm.
 
 **The incident.** Detection flags 14 cells with falling throughput and rising latency since 6:20 pm. Correlation groups them: same area, same starting time.
 
-**The hypotheses.** The coordinator opens three: a radio problem, congestion from too many users, a problem in the transport network that connects the antennas to the rest of the network.
+**The hypotheses.** The coordinator opens three: a radio problem, congestion from too many users, a problem in the transport network.
 
-**The checks.** The radio specialist finds normal signal quality and radio resources that are not saturated: the first two hypotheses lose ground, but stay open. The transport specialist discovers that all 14 cells go through the same aggregation node, the point where traffic from many antennas comes together, and that packets are being lost there. Neighbouring cells, served by another node, are working well.
+**The checks.** The radio specialist finds normal signal quality and radio resources that are not saturated: the first two hypotheses lose ground, but stay open. The transport specialist discovers that all 14 cells go through the same aggregation node, the point where traffic from many cells comes together, and that packets are being lost there. Neighbouring cells, served by another node, are working well.
 
 **The decisive clue.** The change specialist finds a configuration change on that node, made at 2:10 am the previous night: a bandwidth limit set too low. As long as traffic stays below the limit, nothing happens. When traffic exceeds it, the node drops the excess packets: data has to be sent again, throughput falls and videos freeze.
 
@@ -150,9 +159,18 @@ One public measurement exists, on a task very similar to ours. **OpenRCA**, pres
 
 Models have improved since then, but for a designer what matters most is understanding **why** they get it wrong. A 2026 study covering 1,675 runs of the same test finds two errors common to all the models, from the smallest to the most capable: **inventing an interpretation of the data** and **exploring incompletely**. The authors conclude that these depend on the agent’s architecture more than on the individual model, and that rewriting the prompts is not enough to solve them.
 
-Those are not telecom networks, but the lesson applies here too. And telecom research points the same way: recent papers propose multi-agent systems for the radio and core networks, and report that general-purpose models struggle without domain-specific knowledge.
+Those are not telecom networks, but the lesson applies here too. And telecom research points the same way: recent papers propose multi-agent systems for the radio network and the core network (the central part, which manages access and routes users’ traffic), and report that general-purpose models struggle without domain-specific knowledge.
 
-Three of the project’s choices come from here. The **evidence** beside every conclusion is there to counter invented interpretations. The **reviewer** is there to counter investigations that stop too soon. **Evaluation** is there to tell us how often the system is right, before we trust it. These are architectural choices: they matter more than the model we will use.
+Three of the project’s choices come from here. The first two concern the architecture, meaning how the system is built:
+
+- **Evidence**, against invented interpretations. Every statement must point to the data it comes from. If the data is not there, or says something else, the error can be seen.
+- **The reviewer**, against incomplete investigations. Disproving a diagnosis means looking where nobody has looked yet: the cells outside the node, the earlier hours, the other nodes. Searching for contradictions therefore forces further exploration before closing.
+
+The third is a method of verification, which is why it does not appear in the diagram of the agents:
+
+- **Evaluation**, to know how often the system is right. Before using it, we give it past incidents whose cause is known and compare its answers with the true ones. The test is repeated every time the system changes.
+
+None of the three guarantees the right answer. Together, though, they make errors less likely and easier to discover, whichever model we use.
 
 ## How much autonomy
 

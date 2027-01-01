@@ -14,7 +14,9 @@ draft: false
 
 Giovedì, ore 18:20. In una zona a est della città i video si bloccano e le pagine si aprono a fatica. Il telefono mostra tutte le tacche. Al customer care le chiamate aumentano, mentre nel centro operativo di rete non c’è nessun allarme critico: le antenne sono accese e i collegamenti sono attivi.
 
-Eppure qualcosa non va. Per capire cosa, una persona esperta apre uno dopo l’altro il sistema degli allarmi, le statistiche delle celle, la mappa della rete di trasporto, il registro delle modifiche e i ticket. Ogni sistema racconta un pezzo della storia. Metterli insieme è il lavoro vero.
+Eppure qualcosa non va. Gli allarmi classici scattano quando un apparato si guasta o quando una misura supera una soglia fissata in anticipo. Qui nulla è guasto e nessuna soglia critica è stata superata: la rete funziona, ma molto più lentamente del solito per quell’ora.
+
+Per capire perché, una persona esperta apre uno dopo l’altro il sistema degli allarmi, le statistiche delle celle (le zone coperte dalle antenne), la mappa della rete di trasporto (i collegamenti tra le antenne e il resto della rete), il registro delle modifiche e i ticket. Ogni sistema racconta un pezzo della storia. Metterli insieme è il lavoro vero.
 
 Questo progetto parte da qui: come si progetta un sistema di agenti AI che faccia quell’indagine da solo, e che arrivi a una diagnosi motivata, con le prove accanto?
 
@@ -81,7 +83,14 @@ Su quando conviene un agente e quando basta una procedura entra nel dettaglio l�
 
 ## Gli agenti
 
-Un solo agente con accesso a tutto dovrebbe conoscere ogni dominio e tenere a mente ogni dato. Il progetto divide invece il lavoro come farebbe un centro operativo, con un coordinatore e alcuni specialisti:
+La strada più semplice sarebbe un solo agente con accesso a tutto. Per molti problemi basta, ed è da lì che conviene partire. In un’indagine come questa, però, dividere il lavoro dà quattro vantaggi:
+
+- **Attenzione.** Un modello può tenere presente una quantità limitata di informazioni. Ogni specialista esamina i dati del proprio dominio e riporta solo i fatti utili, così il coordinatore non si perde nei dettagli.
+- **Competenza.** Ogni specialista ha le istruzioni e gli strumenti del suo dominio, e soltanto i permessi che gli servono.
+- **Tempo.** Le verifiche su radio, trasporto e modifiche possono procedere insieme.
+- **Controllo.** Chi ha costruito una diagnosi tende a confermarla. Un agente separato può metterla in dubbio.
+
+Il progetto divide quindi il lavoro come farebbe un centro operativo, con un coordinatore e alcuni specialisti:
 
 ```text
  misure, allarmi, eventi
@@ -107,7 +116,7 @@ Un solo agente con accesso a tutto dovrebbe conoscere ogni dominio e tenere a me
 - Il **revisore** ha il compito opposto agli altri: cercare le prove che contraddicono la diagnosi.
 - L’**agente di rimedio** traduce la causa in una proposta, partendo dalle procedure operative esistenti.
 
-Questa divisione ha un prezzo. Anthropic, raccontando il proprio sistema di ricerca multi-agente, riporta un consumo di token circa 15 volte superiore a quello di una normale chat. Per questo gli agenti non partono a ogni oscillazione, ma solo quando il rilevamento ha già prodotto un incidente che merita un’indagine.
+Questa divisione ha un prezzo: più agenti significano più passaggi da coordinare e più testo da elaborare. Anthropic, raccontando il proprio sistema di ricerca multi-agente, riporta un consumo di token circa 15 volte superiore a quello di una normale chat. Per questo gli agenti non partono a ogni oscillazione, ma solo quando il rilevamento ha già prodotto un incidente che merita un’indagine. I criteri per scegliere tra uno e più agenti avranno un articolo dedicato, il sesto della serie.
 
 ## L’indagine, passo per passo
 
@@ -115,9 +124,9 @@ Torniamo a giovedì, ore 18:20.
 
 **L’incidente.** Il rilevamento segnala 14 celle con velocità in calo e latenza in aumento dalle 18:20. La correlazione le raggruppa: stessa zona, stesso orario di inizio.
 
-**Le ipotesi.** Il coordinatore ne apre tre: un problema radio, una congestione dovuta a troppi utenti, un problema nella rete di trasporto che collega le antenne al resto della rete.
+**Le ipotesi.** Il coordinatore ne apre tre: un problema radio, una congestione dovuta a troppi utenti, un problema nella rete di trasporto.
 
-**Le verifiche.** Lo specialista radio trova una qualità del segnale normale e risorse radio non sature: le prime due ipotesi perdono forza, ma restano aperte. Lo specialista del trasporto scopre che le 14 celle passano dallo stesso nodo di aggregazione, il punto in cui il traffico di molte antenne si riunisce, e che lì si perdono pacchetti. Le celle vicine, servite da un altro nodo, funzionano bene.
+**Le verifiche.** Lo specialista radio trova una qualità del segnale normale e risorse radio non sature: le prime due ipotesi perdono forza, ma restano aperte. Lo specialista del trasporto scopre che le 14 celle passano dallo stesso nodo di aggregazione, il punto in cui il traffico di molte celle si riunisce, e che lì si perdono pacchetti. Le celle vicine, servite da un altro nodo, funzionano bene.
 
 **L’indizio decisivo.** Lo specialista delle modifiche trova un intervento sulla configurazione di quel nodo, eseguito alle 02:10 della notte precedente: un limite di banda troppo basso. Finché il traffico resta sotto il limite, non succede nulla. Quando lo supera, il nodo scarta i pacchetti in eccesso: i dati vanno ritrasmessi, la velocità cala e i video si bloccano.
 
@@ -150,9 +159,18 @@ Una misura pubblica esiste, su un compito molto simile al nostro. **OpenRCA**, p
 
 Da allora i modelli sono migliorati, ma per chi progetta conta soprattutto capire **perché** sbagliano. Uno studio del 2026, su 1.675 esecuzioni della stessa prova, trova due errori frequenti in tutti i modelli, dai più piccoli ai più capaci: **interpretare i dati in modo inventato** ed **esplorare in modo incompleto**. Gli autori concludono che dipendono dall’architettura dell’agente più che dal singolo modello, e che riscrivere i prompt non basta a risolverli.
 
-Non sono reti di telecomunicazioni, ma la lezione vale anche qui. E nel settore telecom la ricerca va nella stessa direzione: lavori recenti propongono sistemi multi-agente per la rete radio e la rete core, e segnalano che i modelli generici faticano senza conoscenza specifica del dominio.
+Non sono reti di telecomunicazioni, ma la lezione vale anche qui. E nel settore telecom la ricerca va nella stessa direzione: lavori recenti propongono sistemi multi-agente per la rete radio e la rete core (la parte centrale, che gestisce gli accessi e instrada il traffico degli utenti), e segnalano che i modelli generici faticano senza conoscenza specifica del dominio.
 
-Da qui vengono tre scelte del progetto. Le **prove** accanto a ogni conclusione servono contro le interpretazioni inventate. Il **revisore** serve contro le indagini interrotte troppo presto. La **valutazione** serve a sapere quanto spesso il sistema ha ragione, prima di fidarsene. Sono scelte di architettura: contano più del modello che useremo.
+Da qui vengono tre scelte del progetto. Le prime due riguardano l’architettura, cioè come è costruito il sistema:
+
+- **Le prove**, contro le interpretazioni inventate. Ogni affermazione deve indicare il dato da cui viene. Se il dato non c’è, o dice altro, l’errore si può vedere.
+- **Il revisore**, contro le indagini incomplete. Per smentire una diagnosi bisogna guardare dove nessuno ha ancora guardato: le celle fuori dal nodo, le ore precedenti, gli altri nodi. Cercare smentite obbliga quindi a esplorare ancora, prima di chiudere.
+
+La terza è un metodo di verifica, e per questo non compare nello schema degli agenti:
+
+- **La valutazione**, per sapere quanto spesso il sistema ha ragione. Prima di usarlo, gli si sottopongono incidenti passati di cui si conosce la causa e si confrontano le sue risposte con quelle vere. La prova si ripete a ogni modifica del sistema.
+
+Nessuna delle tre garantisce la risposta giusta. Insieme, però, rendono gli errori meno probabili e più facili da scoprire, qualunque modello useremo.
 
 ## Quanta autonomia
 
