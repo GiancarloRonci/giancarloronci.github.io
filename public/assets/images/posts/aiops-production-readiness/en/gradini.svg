@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 390" width="800" height="390" font-family="'Segoe UI', Helvetica, Arial, sans-serif">
+  <rect width="800" height="390" rx="8" fill="#ffffff"/>
+  <text x="30" y="40" font-size="17" font-weight="600" fill="#1f2d33">What reaches the operator when a piece is missing</text>
+  <text x="30" y="63" font-size="14" fill="#56636b">We go down one step at a time: never from everything to nothing.</text>
+  <rect x="30" y="90" width="740" height="60" rx="10" fill="#1f5a68"/><text x="50" y="115" font-size="13" fill="#ffffff">Everything works</text><text x="50" y="136" font-size="16" font-weight="600" fill="#ffffff">Diagnosis, evidence and proposal</text>
+  <rect x="30" y="160" width="610" height="60" rx="10" fill="#2f7f93"/><text x="50" y="185" font-size="13" fill="#ffffff">The model is missing</text><text x="50" y="206" font-size="16" font-weight="600" fill="#ffffff">One incident, the suspect node</text>
+  <rect x="30" y="230" width="480" height="60" rx="10" fill="#9cc6d1"/><text x="50" y="255" font-size="13" fill="#1f2d33">Topology missing too</text><text x="50" y="276" font-size="16" font-weight="600" fill="#1f2d33">The anomalous cells, one by one</text>
+  <rect x="30" y="300" width="350" height="60" rx="10" fill="#e7f1f4"/><text x="50" y="325" font-size="13" fill="#1f2d33">Measurements missing too</text><text x="50" y="346" font-size="16" font-weight="600" fill="#1f2d33">The alarms from the equipment</text>
+</svg>

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <!-- Copertina: un ponte su cinque piloni, uno dei quali manca; il carico passa lo stesso -->
+  <defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6f7f8"/><stop offset="1" stop-color="#e7f1f4"/></linearGradient></defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <g fill="#2f7f93" opacity="0.10"><circle cx="1040" cy="40" r="3"/><circle cx="1080" cy="40" r="3"/><circle cx="1120" cy="40" r="3"/></g>
+  <rect x="158" y="310" width="64" height="215" rx="6" fill="#2f7f93"/>
+  <rect x="363" y="310" width="64" height="215" rx="6" fill="#2f7f93"/>
+  <rect x="568" y="310" width="64" height="215" rx="6" fill="#2f7f93"/>
+  <rect x="773" y="322" width="64" height="200" rx="6" fill="none" stroke="#e0a94a" stroke-width="6" stroke-dasharray="16 12"/>
+  <rect x="978" y="310" width="64" height="215" rx="6" fill="#2f7f93"/>
+  <rect x="90" y="270" width="1020" height="48" rx="12" fill="#1f5a68"/>
+  <rect x="90" y="520" width="1020" height="16" rx="8" fill="#c9d3d8"/>
+  <rect x="170" y="181" width="90" height="81" rx="12" fill="#9cc6d1"/>
+  <rect x="300" y="154" width="120" height="108" rx="12" fill="#3a8ea3"/>
+  <rect x="460" y="181" width="90" height="81" rx="12" fill="#9cc6d1"/>
+  <rect x="590" y="127" width="150" height="135" rx="12" fill="#e0a94a"/>
+  <rect x="780" y="181" width="90" height="81" rx="12" fill="#9cc6d1"/>
+  <rect x="910" y="154" width="120" height="108" rx="12" fill="#3a8ea3"/>
+</svg>
