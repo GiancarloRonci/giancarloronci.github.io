@@ -193,12 +193,12 @@ Finally, part of the analysis may already come from the network. 3GPP, which wri
 
 ## What comes next
 
-The series follows the phases of a project, in ten articles that will come out one at a time:
+The series follows the phases of a project, in ten articles:
 
-- **the foundations**: what Agentic AIOps is, the overall architecture, data and observability (1-3);
-- **the intelligence**: anomaly detection, correlation and root cause, the multi-agent system (4-6);
-- **operations**: closed-loop automation, keeping models and agents under control, going to production (7-9);
-- **the balance sheet**: benchmarks, KPIs and business value (10).
+- **the foundations**: [what Agentic AIOps is](/posts/introduction-to-agentic-aiops/) (1), [the overall architecture](/posts/enterprise-architecture-agentic-aiops/) (2), [data and observability](/posts/telecom-data-observability/) (3);
+- **the intelligence**: [anomaly detection](/posts/intelligent-anomaly-detection/) (4), [correlation and root cause](/posts/event-correlation-root-cause-analysis/) (5), [the multi-agent system](/posts/multi-agent-systems-aiops/) (6);
+- **operations**: [closed-loop automation](/posts/closed-loop-automation-aiops/) (7), [keeping models and agents under control](/posts/mlops-llmops-agentops/) (8), [going to production](/posts/aiops-production-readiness/) (9);
+- **the balance sheet**: [benchmarks, KPIs and business value](/posts/results-lessons-learned-agentic-aiops/) (10).
 
 Each one can be read on its own, but the scenario is always that Thursday at 6:20 pm.
 

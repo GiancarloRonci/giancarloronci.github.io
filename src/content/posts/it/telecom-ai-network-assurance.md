@@ -193,12 +193,12 @@ Parte dell’analisi, infine, può arrivare già dalla rete. 3GPP, che scrive le
 
 ## Come continua
 
-La serie segue le fasi di un progetto, in dieci articoli che usciranno uno alla volta:
+La serie segue le fasi di un progetto, in dieci articoli:
 
-- **le basi**: che cos’è l’Agentic AIOps, l’architettura complessiva, i dati e l’osservabilità (1-3);
-- **l’intelligenza**: rilevamento delle anomalie, correlazione e causa radice, sistema multi-agente (4-6);
-- **l’esercizio**: automazione a ciclo chiuso, controllo di modelli e agenti, messa in produzione (7-9);
-- **il bilancio**: benchmark, KPI e valore per l’azienda (10).
+- **le basi**: [che cos’è l’Agentic AIOps](/it/posts/introduzione-agentic-aiops/) (1), [l’architettura complessiva](/it/posts/architettura-enterprise-aiops/) (2), [i dati e l’osservabilità](/it/posts/dati-telecom-osservabilita/) (3);
+- **l’intelligenza**: [rilevamento delle anomalie](/it/posts/rilevamento-intelligente-anomalie/) (4), [correlazione e causa radice](/it/posts/correlazione-eventi-root-cause-analysis/) (5), [sistema multi-agente](/it/posts/sistemi-multi-agente-aiops/) (6);
+- **l’esercizio**: [automazione a ciclo chiuso](/it/posts/closed-loop-automation-aiops/) (7), [controllo di modelli e agenti](/it/posts/mlops-llmops-agentops/) (8), [messa in produzione](/it/posts/aiops-production-readiness/) (9);
+- **il bilancio**: [benchmark, KPI e valore per l’azienda](/it/posts/risultati-lezioni-agentic-aiops/) (10).
 
 Ognuno si può leggere da solo, ma lo scenario resta quello di giovedì, ore 18:20.
 
