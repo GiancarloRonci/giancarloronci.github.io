@@ -28,7 +28,7 @@ Userò questo caso per tutto l’articolo, perché la differenza si capisce molt
 
 Nella modellazione dimensionale ci sono i fatti, cioè gli eventi che si misurano (ordini, pagamenti, spedizioni), e le dimensioni, che danno il contesto: il cliente, il prodotto, il negozio, la data. La tabella dei fatti sta al centro e le dimensioni le stanno intorno, da cui il nome star schema.
 
-Prima di disegnare qualsiasi cosa va decisa la grana, ossia che cosa rappresenta una riga della tabella dei fatti. Qui teniamo una riga per ordine. Se ci servisse analizzare i prodotti dovremmo scendere alla riga d’ordine, e il modello sarebbe un altro. È anche una delle voci che servono per [definire bene una metrica](/it/posts/definire-una-metrica/).
+Prima di disegnare qualsiasi cosa va decisa la [grana](/it/glossary/#grain), ossia che cosa rappresenta una riga della tabella dei fatti. Qui teniamo una riga per ordine. Se ci servisse analizzare i prodotti dovremmo scendere alla riga d’ordine, e il modello sarebbe un altro. È anche una delle voci che servono per [definire bene una metrica](/it/posts/definire-una-metrica/).
 
 La dimensione cliente, dopo il trasloco, si presenta così:
 
@@ -54,7 +54,7 @@ GROUP BY d.citta;
 -- Milano 100, Torino 200
 ```
 
-Basta un join. La parte faticosa è finita nell’ETL, che ha dovuto riconoscere il cambiamento, gestire le date e assegnare a ogni ordine la chiave giusta.
+Basta un join. La parte faticosa è finita nell’[ETL](/it/glossary/#etl), che ha dovuto riconoscere il cambiamento, gestire le date e assegnare a ogni ordine la chiave giusta.
 
 L’altro concetto da conoscere è quello di dimensione conforme. Se vendite e resi usano la stessa dimensione cliente e la stessa dimensione prodotto, i loro numeri si possono mettere uno accanto all’altro in un report. Nell’approccio di Kimball l’integrazione tra le aree dell’azienda passa quasi tutta da qui, e infatti mettersi d’accordo sulle dimensioni conformi richiede di solito più riunioni che SQL.
 
@@ -119,7 +119,7 @@ SELECT MD5('C042');
 
 Una funzione di hash come MD5 prende un testo qualsiasi e restituisce una stringa di lunghezza fissa. Lo stesso testo dà sempre lo stesso risultato, su qualunque macchina e in qualunque momento. Nel Data Vault 2.0 le chiavi `_hk` (sta per hash key) si ottengono così: si prende la chiave di business, cioè il codice con cui l’azienda riconosce quel cliente, e la si passa alla funzione. Per i link si uniscono le chiavi coinvolte: `8be…` è l’hash di `O-1001||C042`.
 
-Per capire a che cosa serve conviene tornare allo star schema, dove Rossi aveva le chiavi 1 e 2. Quei numeri li assegna il data warehouse in ordine di arrivo, e dal codice C042 non si possono dedurre. Il job che carica gli ordini deve quindi aspettare che la dimensione cliente sia pronta, e poi andarci a cercare il numero giusto. Con l’hash non c’è niente da cercare. Il job del CRM, quello dell’e-commerce e quello degli ordini leggono tutti C042, calcolano ciascuno per conto proprio `783…` e scrivono nelle rispettive tabelle, anche nello stesso momento. Al momento del join le chiavi coincidono.
+Per capire a che cosa serve conviene tornare allo star schema, dove Rossi aveva le chiavi 1 e 2. Quei numeri li assegna il [data warehouse](/it/glossary/#data-warehouse) in ordine di arrivo, e dal codice C042 non si possono dedurre. Il job che carica gli ordini deve quindi aspettare che la dimensione cliente sia pronta, e poi andarci a cercare il numero giusto. Con l’hash non c’è niente da cercare. Il job del CRM, quello dell’e-commerce e quello degli ordini leggono tutti C042, calcolano ciascuno per conto proprio `783…` e scrivono nelle rispettive tabelle, anche nello stesso momento. Al momento del join le chiavi coincidono.
 
 Con molte fonti, poter caricare tutto in parallelo fa una bella differenza sulla finestra notturna. E siccome le tabelle si caricano solo in inserimento, un job fallito a metà è anche più semplice da rilanciare.
 

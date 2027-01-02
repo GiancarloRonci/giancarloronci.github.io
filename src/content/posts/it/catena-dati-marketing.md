@@ -13,7 +13,7 @@ draft: false
 
 Lunedì parte una campagna su un nuovo canale. Giovedì la dashboard delle conversioni segna un calo del 30% rispetto alla settimana prima, e il team marketing chiede cosa sta succedendo.
 
-Il team che gestisce gli strumenti di marketing controlla il tag manager: i tag partono, gli eventi arrivano allo strumento di analytics. Il team della piattaforma dati controlla le pipeline: tutti i job sono verdi, nessun errore di caricamento. Il team di analisi controlla la query della dashboard: non è cambiata da mesi.
+Il team che gestisce gli strumenti di marketing controlla il tag manager: i tag partono, gli eventi arrivano allo strumento di analytics. Il team della piattaforma dati controlla le [pipeline](/it/glossary/#pipeline): tutti i job sono verdi, nessun errore di caricamento. Il team di analisi controlla la query della dashboard: non è cambiata da mesi.
 
 Hanno ragione tutti e tre. E il numero è comunque sbagliato.
 
@@ -25,17 +25,17 @@ Nella maggior parte delle aziende di una certa dimensione, un dato di marketing 
 
 - **Chi usa i dati**: il marketing e i team di analisi che misurano campagne e canali, segmentano i clienti, costruiscono modelli di attribuzione o di propensione.
 - **Chi gestisce gli strumenti martech**: spesso un team IT o digitale che sceglie, acquista e configura tag manager, CDP, SDK delle app, piattaforme pubblicitarie e di marketing automation.
-- **Chi gestisce la piattaforma dati**: il team centrale che porta i dati nel data warehouse, li trasforma e ne garantisce disponibilità e sicurezza per tutta l’azienda.
+- **Chi gestisce la piattaforma dati**: il team centrale che porta i dati nel [data warehouse](/it/glossary/#data-warehouse), li trasforma e ne garantisce disponibilità e sicurezza per tutta l’azienda.
 
 Ognuno di questi team ha obiettivi ragionevoli e misura il proprio lavoro in modo ragionevole. Il team martech misura se gli strumenti sono attivi e configurati. Il team della piattaforma misura se le pipeline girano. Il marketing misura le campagne. Nessuno dei tre, per come è costruito, misura se il dato arriva dall’inizio alla fine con il significato giusto.
 
-Il risultato è che i problemi vivono nelle giunture: un campo rinominato in un evento, uno strumento nuovo che esporta i dati con una granularità diversa dal precedente, una modifica al consenso, un fuso orario diverso tra due sistemi. Sono problemi che nessuno ha causato da solo e che nessuno, da solo, ha il compito di trovare.
+Il risultato è che i problemi vivono nelle giunture: un campo rinominato in un evento, uno strumento nuovo che esporta i dati con una [granularità](/it/glossary/#grain) diversa dal precedente, una modifica al consenso, un fuso orario diverso tra due sistemi. Sono problemi che nessuno ha causato da solo e che nessuno, da solo, ha il compito di trovare.
 
 ## Il ruolo che manca
 
 La risposta classica è un comitato. Quella che funziona meglio è una persona: qualcuno che sia responsabile della catena intera, dai sistemi in cui nascono gli eventi fino ai dati pronti per l’analisi, e che rappresenti chi quei dati li usa.
 
-Nelle aziende questo ruolo prende nomi diversi: data platform manager, data product owner, responsabile della governance dei dati di marketing. Il nome conta poco. Contano tre cose che fa.
+Nelle aziende questo ruolo prende nomi diversi: data platform manager, data product owner, responsabile della [governance dei dati](/it/glossary/#data-governance) di marketing. Il nome conta poco. Contano tre cose che fa.
 
 1. **Traduce.** Trasforma le esigenze del marketing in requisiti che un team tecnico può costruire, e spiega al marketing cosa è possibile, con quali tempi e a quale costo.
 2. **Negozia.** Il team martech e il team della piattaforma hanno le loro priorità e le loro code di lavoro, che servono anche altre parti dell’azienda. Questa persona porta le esigenze del marketing nella loro pianificazione e concorda tempi e livelli di servizio.
@@ -55,9 +55,9 @@ Un requisito utile risponde ad alcune domande precise:
 - **Con quali chiavi**: come si collega un destinatario a un cliente del CRM o a un utente del sito? Se lo strumento non esporta un identificativo condiviso, nessuna pipeline lo potrà ricostruire.
 - **Con quale latenza**: serve il dato entro pochi minuti, entro la mattina dopo, o una volta a settimana basta? Più avanti c’è un esempio di quanto questa domanda pesi.
 - **Con quali vincoli di consenso e privacy**: in quali mercati, con quali basi giuridiche, per quanto tempo si possono conservare.
-- **Per quali usi**: report, attivazione verso altre piattaforme, modelli di machine learning.
+- **Per quali usi**: report, attivazione verso altre piattaforme, modelli di [machine learning](/it/glossary/#machine-learning).
 
-L’ultima domanda è quella che si dimentica più spesso, e oggi è quella che costa di più dimenticare. Un modello di propensione o di churn ha bisogno di cose che un report non chiede: uno storico lungo e stabile, identificativi coerenti nel tempo, definizioni che non cambiano a metà serie, e la possibilità di ricostruire com’erano i dati in una certa data. Se questi requisiti non entrano all’inizio, i dati che serviranno al primo progetto di AI saranno pronti per i report e inutilizzabili per il modello.
+L’ultima domanda è quella che si dimentica più spesso, e oggi è quella che costa di più dimenticare. Un modello di propensione o di [churn](/it/glossary/#churn) ha bisogno di cose che un report non chiede: uno storico lungo e stabile, identificativi coerenti nel tempo, definizioni che non cambiano a metà serie, e la possibilità di ricostruire com’erano i dati in una certa data. Se questi requisiti non entrano all’inizio, i dati che serviranno al primo progetto di AI saranno pronti per i report e inutilizzabili per il modello.
 
 ## Il tracking plan è un contratto
 
@@ -104,9 +104,9 @@ Conviene invertire l’ordine e trattare l’ingresso di uno strumento come un p
 
 “Ci servono i dati in tempo reale” è uno dei requisiti più frequenti e uno dei meno discussi. Il tempo reale costa, e soprattutto ha caratteristiche diverse da quelle che spesso si immaginano.
 
-Un esempio concreto è l’export di Google Analytics 4 verso BigQuery. Ci sono due modalità principali. L’**export giornaliero** scrive una tabella al giorno con tutti gli eventi del giorno precedente, di solito nel pomeriggio, a volte più tardi. L’**export in streaming** scrive i dati in una tabella intraday entro pochi minuti.
+Un esempio concreto è l’export di Google Analytics 4 verso BigQuery. Ci sono due modalità principali. L’**export giornaliero** scrive una tabella al giorno con tutti gli eventi del giorno precedente, di solito nel pomeriggio, a volte più tardi. L’**export in [streaming](/it/glossary/#batch-streaming)** scrive i dati in una tabella intraday entro pochi minuti.
 
-Il dettaglio che conta sta nella documentazione: lo streaming è un servizio *best effort*, senza un obiettivo di completezza, e può contenere buchi. Alcuni dati, come la sorgente di traffico dei nuovi utenti e delle nuove sessioni, non vengono esportati in streaming. Google stessa consiglia di usare la tabella giornaliera quando serve un dato stabile. E anche la tabella giornaliera non è definitiva subito: Analytics la può aggiornare per altri due giorni di calendario oltre la data della tabella, per gli eventi che arrivano in ritardo.
+Il dettaglio che conta sta nella documentazione: lo streaming è un servizio *best effort*, senza un obiettivo di [completezza](/it/glossary/#completeness), e può contenere buchi. Alcuni dati, come la sorgente di traffico dei nuovi utenti e delle nuove sessioni, non vengono esportati in streaming. Google stessa consiglia di usare la tabella giornaliera quando serve un dato stabile. E anche la tabella giornaliera non è definitiva subito: Analytics la può aggiornare per altri due giorni di calendario oltre la data della tabella, per gli eventi che arrivano in ritardo.
 
 Le conseguenze pratiche sono due. Un report che legge lo streaming e uno che legge l’export giornaliero daranno numeri diversi per lo stesso giorno, ed entrambi saranno corretti per quello che sono. E il numero di ieri, letto stamattina, potrebbe cambiare domani.
 
@@ -137,7 +137,7 @@ Il linguaggio più utile per farlo viene dalla gestione dei servizi informatici.
 Per i dati di marketing, gli indicatori che contano sono pochi:
 
 - **Completezza**: gli acquisti registrati come eventi, confrontati con gli ordini nel sistema gestionale dello stesso giorno. Il gestionale è la fonte ufficiale; lo scarto tra i due è il primo segnale di un problema nella catena.
-- **Freschezza**: a che ora i dati di ieri sono disponibili e stabili nel warehouse.
+- **[Freschezza](/it/glossary/#freshness)**: a che ora i dati di ieri sono disponibili e stabili nel warehouse.
 - **Latenza**: quanto tempo passa tra un evento e la sua disponibilità, per i casi d’uso che richiedono dati rapidi.
 - **Validità**: la quota di eventi scartati o segnalati perché non rispettano lo schema.
 - **Consenso**: la quota di eventi con consenso pieno, per mercato. Una variazione improvvisa è quasi sempre una modifica a monte, non un cambiamento nel comportamento degli utenti.
@@ -166,7 +166,7 @@ Quando un indicatore esce dalla soglia, serve un percorso chiaro: chi riceve l�
 
 ## Prodotti di dati, non richieste
 
-Un rischio di questo ruolo è diventare uno sportello che raccoglie richieste e le gira ad altri team. Funziona meglio pensare in termini di prodotti di dati: insiemi di dati con un nome, un responsabile, una documentazione, un livello di servizio e degli utenti che si possono contare.
+Un rischio di questo ruolo è diventare uno sportello che raccoglie richieste e le gira ad altri team. Funziona meglio pensare in termini di [prodotti di dati](/it/glossary/#data-product): insiemi di dati con un nome, un responsabile, una documentazione, un livello di servizio e degli utenti che si possono contare.
 
 “Le performance giornaliere per canale e mercato” è un prodotto. “Il profilo unificato del cliente per l’attivazione delle campagne” è un altro. Ognuno ha i suoi utenti, i suoi requisiti di latenza e qualità, e un valore che si può misurare.
 

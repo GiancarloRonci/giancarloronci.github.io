@@ -15,7 +15,7 @@ Prendi una domanda semplice: quanti clienti attivi abbiamo?
 
 Falla a tre reparti. Il marketing conta chi ha aperto l’app nell’ultimo mese. Il commerciale conta chi ha un contratto in essere. La finanza conta solo chi ha generato ricavi nel periodo. Arrivano tre numeri diversi, ognuno corretto secondo la propria definizione, e la riunione che doveva servire a decidere qualcosa finisce a discutere quale sia quello giusto.
 
-Chi lavora con i dati conosce bene questa scena. La novità è quello che succede quando la stessa domanda viene fatta a un assistente AI collegato al data warehouse.
+Chi lavora con i dati conosce bene questa scena. La novità è quello che succede quando la stessa domanda viene fatta a un assistente AI collegato al [data warehouse](/it/glossary/#data-warehouse).
 
 ## La parte difficile non era l’SQL
 
@@ -70,10 +70,10 @@ Qui non c’è nulla di nuovo: sono le basi che il nostro mestiere conosce da de
 1. **Scegli le metriche che contano.** Non serve mappare tutto. Parti da quelle che arrivano alle riunioni di direzione.
 2. **Scrivi definizione e responsabile.** Per ogni metrica servono regola di calcolo, inclusioni, esclusioni, periodo e il nome di chi decide. Questo passaggio è organizzativo, non tecnico. Se marketing e finanza hanno bisogno di concetti diversi, vanno bene entrambi, purché abbiano nomi diversi: “utenti attivi in app” e “clienti paganti attivi”.
 3. **Dai una data alle definizioni.** Una definizione può cambiare: se a giugno “cliente attivo” passa da 30 a 60 giorni, il confronto con l’anno precedente non regge più, e l’assistente non lo segnala da solo. Ogni versione deve avere una data di validità, così l’assistente sa quale regola applicare a ogni periodo e può avvisare quando un trend attraversa un cambio di definizione.
-4. **Rendi le definizioni eseguibili.** Un glossario su una wiki non basta. Le metriche devono vivere in un semantic layer o in viste certificate, così l’assistente usa quella definizione invece di ricostruirla ogni volta.
+4. **Rendi le definizioni eseguibili.** Un glossario su una wiki non basta. Le metriche devono vivere in un [semantic layer](/it/glossary/#semantic-layer) o in viste certificate, così l’assistente usa quella definizione invece di ricostruirla ogni volta.
 5. **Cura la qualità dei dati.** Una metrica ben definita su dati incompleti o in ritardo dà un numero sbagliato con grande coerenza. Servono test automatici e controlli sull’aggiornamento dei dati.
 6. **Verifica le risposte.** Prepara una serie di domande di prova con il risultato atteso e ripetila a ogni modifica. Fai in modo che l’assistente mostri quale definizione ha usato e la query eseguita, e che chieda un chiarimento quando la domanda è ambigua.
-7. **Distingui le risposte certificate da quelle esplorative.** Non tutte le domande richiedono lo stesso rigore. Se la risposta poggia su una metrica certificata, l’assistente lo dichiara. Se sta improvvisando, la segnala come analisi esplorativa, utile per farsi un’idea ma da non portare in direzione. Così l’AI resta utile anche sulle domande non ancora coperte.
+7. **Distingui le risposte certificate da quelle esplorative.** Non tutte le domande richiedono lo stesso rigore. Se la risposta poggia su una [metrica certificata](/it/glossary/#certified-content), l’assistente lo dichiara. Se sta improvvisando, la segnala come analisi esplorativa, utile per farsi un’idea ma da non portare in direzione. Così l’AI resta utile anche sulle domande non ancora coperte.
 
 ## Le domande dicono cosa definire
 

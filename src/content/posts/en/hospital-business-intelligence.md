@@ -12,7 +12,7 @@ updated: 2026-11-16
 draft: false
 ---
 
-Take a multi-site hospital: a thousand beds spread across several institutes, tens of thousands of admissions a year, hundreds of thousands of outpatient visits. Whoever leads its Business Intelligence team is asked for what you would expect: leading the team, evolving the platform, developing the data warehouse and analyses. But also for less obvious things: building dashboards together with the clinical information system team, sitting on the data governance board, knowing tools for real-time data analysis.
+Take a multi-site hospital: a thousand beds spread across several institutes, tens of thousands of admissions a year, hundreds of thousands of outpatient visits. Whoever leads its Business Intelligence team is asked for what you would expect: leading the team, evolving the platform, developing the [data warehouse](/glossary/#data-warehouse) and analyses. But also for less obvious things: building dashboards together with the clinical information system team, sitting on the [data governance](/glossary/#data-governance) board, knowing tools for real-time data analysis.
 
 That set of duties captures something anyone who has worked with healthcare data already knows: BI in a hospital is a job of its own. The tools are the same as in any other company. What changes is the context, the timing and the cost of a wrong number.
 

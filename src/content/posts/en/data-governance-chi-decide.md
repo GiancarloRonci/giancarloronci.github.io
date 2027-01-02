@@ -11,7 +11,7 @@ updated: 2026-11-09
 draft: false
 ---
 
-The data governance program starts with everything in place. There's a sponsor on the executive team, a steering committee that meets every month, a forty-page policy document. A data catalog tool gets bought and the data team spends months documenting tables and columns.
+The data governance program starts with everything in place. There's a sponsor on the executive team, a steering committee that meets every month, a forty-page policy document. A [data catalog](/glossary/#data-catalog) tool gets bought and the data team spends months documenting tables and columns.
 
 Eighteen months later, the catalog holds thousands of described objects, the committee minutes fill a shared folder and the policy has been approved. Then, in a budget meeting, sales presents one figure for quarterly revenue and finance presents another. The gap is a few percentage points, enough to change the discussion.
 
@@ -52,7 +52,7 @@ The governance literature uses many names for roles. Three are enough, as long a
 
 - **The data owner.** A business person accountable for the meaning and use of a set of data: for example, the head of finance for revenue. They make the definition decisions, accept or reject quality thresholds, approve sensitive access. They don't need to know the tables; they need to know the process and have the authority to decide.
 - **The data steward.** The person who knows that data in everyday work: where it originates, which exceptions exist, why a number sometimes doesn't add up. They keep definitions up to date, collect questions, prepare decisions for the owner. Often the most important figure and the least recognized.
-- **The data custodian.** The team that runs the platforms and pipelines and turns decisions into practice: implementing quality checks, configuring access, applying changes.
+- **The data custodian.** The team that runs the platforms and [pipelines](/glossary/#pipeline) and turns decisions into practice: implementing quality checks, configuring access, applying changes.
 
 The most common mistake is merging the first and third roles, making the data team accountable for decisions that belong to the business. The second mistake is naming someone too senior as owner, who delegates everything without delegating authority. A good owner is close enough to the process to understand the question and senior enough to make the answer stick.
 
@@ -86,10 +86,10 @@ A decision that stays in a document gets forgotten at the first reorganization. 
 
 That's why governance works better when its decisions are turned into something the systems enforce on their own:
 
-- **definitions** become metrics in a semantic layer, calculated in one place and reused by every tool;
+- **definitions** become metrics in a [semantic layer](/glossary/#semantic-layer), calculated in one place and reused by every tool;
 - **quality rules** become tests in the pipelines, which stop or flag data before it reaches a report;
 - **access rules** become policies configured on the platform, not exceptions granted by hand;
-- **change rules** become data contracts between those who produce data and those who use it, checked automatically at every release.
+- **change rules** become [data contracts](/glossary/#data-contract) between those who produce data and those who use it, checked automatically at every release.
 
 It's the same principle data mesh calls federated computational governance: rules are decided together, but enforced by the platform, not by a person checking. You don't need to adopt data mesh to use the idea. Just ask, for every decision made, where it will be enforced.
 

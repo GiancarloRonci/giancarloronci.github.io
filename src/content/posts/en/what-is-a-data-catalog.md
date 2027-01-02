@@ -44,7 +44,7 @@ Now imagine the same library, but with a well-made catalog: a terminal with a se
 
 - **Find what data exists**: indicators, datasets, reports, tables, all listed in one place.
 - **Understand it**: for each entry there is the definition, the formula and the rules it is built on.
-- **Know who to ask**: every piece of data has someone responsible for it, the *data owner* or *data steward*, the "librarian" for that piece of knowledge.
+- **Know who to ask**: every piece of data has someone responsible for it, the *[data owner](/glossary/#data-owner)* or *[data steward](/glossary/#data-steward)*, the "librarian" for that piece of knowledge.
 - **Trust it**: the catalog shows the status of the data, its quality and guidance on how to use it. You know whether it is certified, whether to use it with caution, or whether it is better left alone.
 
 The difference between the two scenarios is not in the data, which is the same. It is in being able to find your way around.

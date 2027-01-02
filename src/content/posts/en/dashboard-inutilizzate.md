@@ -41,7 +41,7 @@ On top of that there's an ownership problem. In many companies a dashboard has a
 
 A dashboard nobody opens looks harmless. It isn't, for at least five reasons.
 
-**Maintenance cost.** Every dashboard depends on tables, views and queries. When a source changes or a data model is modified, someone has to check what breaks. With 400 dashboards, every change to the data warehouse becomes a long and uncertain impact analysis, and improvements to the model are often dropped for fear of breaking something that maybe nobody looks at.
+**Maintenance cost.** Every dashboard depends on tables, views and queries. When a source changes or a data model is modified, someone has to check what breaks. With 400 dashboards, every change to the [data warehouse](/glossary/#data-warehouse) becomes a long and uncertain impact analysis, and improvements to the model are often dropped for fear of breaking something that maybe nobody looks at.
 
 **Compute cost.** Many dashboards have scheduled refreshes, nightly extracts, automatic email deliveries. They consume data warehouse resources and BI tool licences even when nobody looks at them. It's not unusual to discover that a significant share of nightly refreshes feeds reports that haven't been opened in months.
 

@@ -11,7 +11,7 @@ updated: 2026-11-08
 draft: false
 ---
 
-Anyone who has ever built a near real-time pipeline from an application database to a data warehouse knows the sequence. A Change Data Capture service reads the database logs. A message broker or an S3 bucket acts as a staging area. A job, scheduled or streaming, picks up the files and loads them with a `COPY`. Another job merges updates and deletes into the final tables. And around all of this there's monitoring, error handling, reprocessing, and someone on call when a column changes type at three in the morning.
+Anyone who has ever built a [near real-time](/glossary/#near-real-time) [pipeline](/glossary/#pipeline) from an application database to a [data warehouse](/glossary/#data-warehouse) knows the sequence. A [Change Data Capture](/glossary/#cdc) service reads the database logs. A message broker or an S3 bucket acts as a staging area. A job, scheduled or [streaming](/glossary/#batch-streaming), picks up the files and loads them with a `COPY`. Another job merges updates and deletes into the final tables. And around all of this there's monitoring, error handling, reprocessing, and someone on call when a column changes type at three in the morning.
 
 Each piece makes sense on its own. Lined up together, they're a small platform to maintain just to move data that already exists from one system to another, without changing it.
 
@@ -102,8 +102,8 @@ Having the application tables in Redshift, updated within seconds, is an excelle
 The model that works best is to use the replicated database as the **bronze layer** of a medallion architecture, and build the other layers on top of it.
 
 - **Materialized views with automatic refresh.** Redshift lets you create, in another database, materialized views with auto refresh built on the replicated tables. It's the most direct way to keep a silver or gold layer almost as fresh as the source, without external schedulers.
-- **Transformation tools such as dbt.** They work as usual: they read from the replicated database and write to a separate one. The frequency is worth choosing carefully, because a model refreshed every hour cancels out the advantage of a replication that arrives within seconds.
-- **History mode.** By default, replication only shows the current state of rows: if a customer changes address, the old value disappears. By turning on *history mode* for specific tables, Redshift keeps every version of every row, with three extra columns (`_record_is_active`, `_record_create_time`, `_record_delete_time`) telling when a version was created and when it was superseded. The result is very close to a type 2 slowly changing dimension managed by the platform. For master data and statuses needed to reconstruct the past, it's a valuable feature. Worth knowing: materialized views on history-mode tables are always fully recomputed.
+- **Transformation tools such as [dbt](/glossary/#dbt).** They work as usual: they read from the replicated database and write to a separate one. The frequency is worth choosing carefully, because a model refreshed every hour cancels out the advantage of a replication that arrives within seconds.
+- **History mode.** By default, replication only shows the current state of rows: if a customer changes address, the old value disappears. By turning on *history mode* for specific tables, Redshift keeps every version of every row, with three extra columns (`_record_is_active`, `_record_create_time`, `_record_delete_time`) telling when a version was created and when it was superseded. The result is very close to a type 2 [slowly changing dimension](/glossary/#slowly-changing-dimension) managed by the platform. For master data and statuses needed to reconstruct the past, it's a valuable feature. Worth knowing: materialized views on history-mode tables are always fully recomputed.
 - **Refresh interval.** With `ALTER DATABASE ... INTEGRATION SET REFRESH_INTERVAL` you set how many seconds to wait between one refresh cycle and the next: the default is 0, meaning no pause. Lengthening it reduces compute usage when a few seconds aren't really needed.
 
 In other words, zero-ETL removes the plumbing, not the design. Those who adopt it thinking they can do without data modelling end up with a very fast data warehouse that's hard to use.
@@ -132,7 +132,7 @@ Zero-ETL is the right choice for a very specific case: bringing tables from an A
 
 - **Transformations in flight.** If data has to be enriched, filtered by row or anonymised before reaching the data warehouse, zero-ETL doesn't allow it. You need AWS DMS, Glue or a streaming pipeline.
 - **Unsupported sources.** The list of sources keeps growing, and now includes self-managed databases too, but an engine that isn't on it needs a traditional CDC solution.
-- **Targets other than Redshift.** If the architecture is centred on a lakehouse, there are zero-ETL integrations towards the Amazon SageMaker lakehouse too, with different characteristics to be assessed separately.
+- **Targets other than Redshift.** If the architecture is centred on a [lakehouse](/glossary/#lakehouse), there are zero-ETL integrations towards the Amazon SageMaker lakehouse too, with different characteristics to be assessed separately.
 - **Events rather than tables.** Clickstream, IoT data or application events don't live in a relational database. For those, Redshift offers *streaming ingestion* from Kinesis and Kafka, which sits well alongside zero-ETL.
 
 In practice, mature architectures use both worlds: zero-ETL for operational databases, which are the majority of cases, and dedicated pipelines only where they're really needed.

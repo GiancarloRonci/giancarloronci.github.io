@@ -28,7 +28,7 @@ None of the three gets the calculation wrong. Each calculates something differen
 
 Each of these questions has more than one reasonable answer. If nobody chooses, whoever writes the query chooses, every time, often without noticing. That's how three revenues are born.
 
-The same goes for any metric: active customers, conversion rate, margin, churn. I wrote about it in the context of AI answering questions in plain language, in the post on ["active customer"](/posts/ai-active-customer/): an AI assistant facing a metric with no definition doesn't stop to ask, it picks a plausible version and presents it with confidence.
+The same goes for any metric: active customers, conversion rate, margin, [churn](/glossary/#churn). I wrote about it in the context of AI answering questions in plain language, in the post on ["active customer"](/posts/ai-active-customer/): an AI assistant facing a metric with no definition doesn't stop to ask, it picks a plausible version and presents it with confidence.
 
 ## The parts of a definition
 
@@ -38,10 +38,10 @@ A useful definition isn't a paragraph of free text. It's a card with a few fixed
 2. **Formula in words.** The calculation written so that someone who doesn't know the tables can follow it: "sum of the net amounts of invoices issued, minus credit notes issued in the same period".
 3. **What it includes and excludes.** The explicit list of edge cases: returns, cancelled orders, test orders, internal customers, free items. It's the longest part, and the one that prevents the most arguments.
 4. **Reference date.** Which date places an event in a period: order date, shipping date, invoice date. With the time zone and, where needed, the currency conversion rule.
-5. **Grain and dimensions.** At what level of detail the metric makes sense, and by which dimensions it can be broken down: market, channel, product category. Not every breakdown is legitimate.
+5. **[Grain](/glossary/#grain) and dimensions.** At what level of detail the metric makes sense, and by which dimensions it can be broken down: market, channel, product category. Not every breakdown is legitimate.
 6. **How it aggregates.** Whether the metric can be summed across periods and groups, or not. I'll come back to this shortly, because it's the most underrated point.
 7. **Official source.** The table, view or semantic layer metric the number must be taken from. Just one.
-8. **Freshness.** How often it's updated, and when a period counts as closed. Can yesterday's revenue, read this morning, still change?
+8. **[Freshness](/glossary/#freshness).** How often it's updated, and when a period counts as closed. Can yesterday's revenue, read this morning, still change?
 9. **Owner.** The business person accountable for the metric's meaning who approves changes. With a name, as I wrote in the post on [data governance](/posts/data-governance-chi-decide/).
 10. **Change history.** What changed, when and why. A metric whose definition changes without a trace produces time series that look comparable and aren't.
 
@@ -83,7 +83,7 @@ For non-additive metrics, the definition must say how they are recomputed at eac
 
 A definition that lives only in a document is forgotten at the first reorganisation. The next step is to turn the card into code, in one place.
 
-That's the job of the **semantic layer**: a layer between the data warehouse and the tools that use it, where each metric is defined once, with its formula, its dimensions and its aggregation. Reports, spreadsheets and AI assistants ask for the metric by name, and the semantic layer generates the correct SQL each time. Several tools do this, from the dbt Semantic Layer to LookML in Looker, to the semantic models of BI tools.
+That's the job of the **semantic layer**: a layer between the [data warehouse](/glossary/#data-warehouse) and the tools that use it, where each metric is defined once, with its formula, its dimensions and its aggregation. Reports, spreadsheets and AI assistants ask for the metric by name, and the semantic layer generates the correct SQL each time. Several tools do this, from the [dbt](/glossary/#dbt) Semantic Layer to LookML in Looker, to the [semantic models](/glossary/#semantic-model) of BI tools.
 
 The tool matters less than the discipline. Some fields of the card end up in code: formula, dimensions, aggregation, source. Others stay as text: business question, edge cases, owner, history. What matters is that the two parts live together and change together.
 

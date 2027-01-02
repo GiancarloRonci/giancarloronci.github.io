@@ -22,7 +22,7 @@ Le differenze tra i due strumenti si capiscono meglio partendo da dove vengono.
 
 **Tableau** nasce nel 2003 da un progetto di ricerca dell’università di Stanford sulla visualizzazione interattiva dei dati. L’idea di partenza era semplice e potente: trascinare campi su uno spazio di lavoro e vedere subito un grafico, per poi cambiarlo, filtrarlo e scomporlo seguendo il filo del ragionamento. Per anni Tableau è stato lo standard di riferimento per l’analisi visiva. Nel 2019 è stato acquisito da Salesforce, e da allora la sua evoluzione è sempre più legata a quella della piattaforma Salesforce.
 
-**Power BI** arriva nel 2015, da Microsoft. Eredita componenti che Microsoft aveva già sviluppato per Excel (Power Query, Power Pivot, il motore di Analysis Services) e li mette in un prodotto unico, con un prezzo molto aggressivo. Oggi Power BI è una parte di **Microsoft Fabric**, la piattaforma dati di Microsoft che riunisce data engineering, data warehouse, data science e reportistica su un unico spazio di archiviazione, OneLake.
+**Power BI** arriva nel 2015, da Microsoft. Eredita componenti che Microsoft aveva già sviluppato per Excel (Power Query, Power Pivot, il motore di Analysis Services) e li mette in un prodotto unico, con un prezzo molto aggressivo. Oggi Power BI è una parte di **Microsoft Fabric**, la piattaforma dati di Microsoft che riunisce data engineering, [data warehouse](/it/glossary/#data-warehouse), data science e reportistica su un unico spazio di archiviazione, OneLake.
 
 Entrambi sono indicati da Gartner tra i leader del Magic Quadrant per le piattaforme di Analytics e BI, rispettivamente da diciannove e da quattordici anni. Non si tratta quindi di scegliere tra uno strumento serio e uno improvvisato.
 
@@ -50,9 +50,9 @@ In sintesi: Power BI spinge a costruire un modello centrale e a riusarlo, Tablea
 
 Sulla visualizzazione Tableau parte in vantaggio, ed è un vantaggio che conserva.
 
-In Tableau un grafico si costruisce mettendo campi su righe, colonne, colore, dimensione ed etichette. Non si sceglie da un catalogo di tipi di grafico: si combinano gli elementi, e il grafico è il risultato. Questo rende naturali cose che in altri strumenti sono complicate: assi doppi, grafici a punti con più livelli, piccoli multipli, mappe con dati personalizzati. Per un analista abituato a esplorare, è uno strumento difficile da lasciare.
+In Tableau un grafico si costruisce mettendo campi su righe, colonne, colore, dimensione ed etichette. Non si sceglie da un catalogo di tipi di grafico: si combinano gli elementi, e il grafico è il risultato. Questo rende naturali cose che in altri strumenti sono complicate: assi doppi, grafici a punti con più livelli, [piccoli multipli](/it/glossary/#small-multiples), mappe con dati personalizzati. Per un analista abituato a esplorare, è uno strumento difficile da lasciare.
 
-In Power BI si sceglie un tipo di visual da una galleria e lo si riempie con i campi. Per i grafici più comuni, a barre, linee, tabelle e card dei KPI, il risultato è rapido e pulito. Per quelli meno comuni si ricorre ai visual personalizzati del marketplace, o a strumenti come Deneb, con cui si scrivono grafici in Vega-Lite. Il modello “a mattoncini” è meno libero, ma ha un pregio spesso sottovalutato: report fatti da persone diverse tendono ad assomigliarsi, e per una reportistica aziendale diffusa è un vantaggio.
+In Power BI si sceglie un tipo di visual da una galleria e lo si riempie con i campi. Per i grafici più comuni, a barre, linee, tabelle e card dei [KPI](/it/glossary/#kpi), il risultato è rapido e pulito. Per quelli meno comuni si ricorre ai visual personalizzati del marketplace, o a strumenti come Deneb, con cui si scrivono grafici in Vega-Lite. Il modello “a mattoncini” è meno libero, ma ha un pregio spesso sottovalutato: report fatti da persone diverse tendono ad assomigliarsi, e per una reportistica aziendale diffusa è un vantaggio.
 
 Ho scritto in un altro articolo che [il grafico a barre](/it/posts/grafico-a-barre/) da solo copre una gran parte delle visualizzazioni aziendali. Per quel tipo di uso, i due strumenti si equivalgono. La differenza emerge quando l’analisi diventa più esplorativa e meno standard.
 
@@ -60,7 +60,7 @@ Ho scritto in un altro articolo che [il grafico a barre](/it/posts/grafico-a-bar
 
 Un report che resta sul portatile di chi l’ha fatto non serve a nessuno. Il modo in cui uno strumento distribuisce i contenuti conta quanto il modo in cui li crea.
 
-**Power BI** pubblica sul servizio cloud di Microsoft, organizzato in **workspace**. Da un workspace si distribuiscono **app** a gruppi di utenti, si gestiscono i ruoli di sicurezza a livello di riga, si promuovono contenuti tra ambienti di sviluppo, test e produzione con le pipeline di deployment. L’identità è quella di Microsoft Entra ID, la stessa di posta e Teams, e questo semplifica molto la gestione degli accessi. Il rischio opposto è la proliferazione: creare un workspace è così facile che, senza regole, in poco tempo se ne contano centinaia.
+**Power BI** pubblica sul servizio cloud di Microsoft, organizzato in **workspace**. Da un workspace si distribuiscono **app** a gruppi di utenti, si gestiscono i ruoli di [sicurezza a livello di riga](/it/glossary/#row-level-security), si promuovono contenuti tra ambienti di sviluppo, test e produzione con le pipeline di deployment. L’identità è quella di Microsoft Entra ID, la stessa di posta e Teams, e questo semplifica molto la gestione degli accessi. Il rischio opposto è la proliferazione: creare un workspace è così facile che, senza regole, in poco tempo se ne contano centinaia.
 
 **Tableau** pubblica su **Tableau Cloud** (il servizio in cloud) o su **Tableau Server** (installato nell’infrastruttura dell’azienda). I contenuti sono organizzati in progetti con permessi ereditabili, le sorgenti dati si possono pubblicare e **certificare**, in modo che gli utenti sappiano quale usare. Il modello di governance è maturo e apprezzato dalle aziende che hanno molti autori.
 
@@ -90,7 +90,7 @@ Entrambi i fornitori stanno investendo moltissimo sull’AI, ed è l’area che 
 
 In Power BI l’assistente è **Copilot**: genera pagine di report a partire da una richiesta in linguaggio naturale, scrive e spiega misure DAX, riassume un report, risponde a domande sui dati. È integrato con il resto di Microsoft Fabric, ma in genere richiede una capacità Fabric a pagamento: la sola licenza Pro non basta.
 
-In Tableau le funzioni sono più di una. **Tableau Agent** assiste nella creazione di calcoli e visualizzazioni. **Tableau Pulse**, disponibile su Tableau Cloud, monitora le metriche e invia agli utenti riepiloghi e segnalazioni in linguaggio naturale. **Tableau Next** è la nuova piattaforma costruita sopra Salesforce, pensata per l’analisi “agentica”, in cui agenti AI non solo rispondono ma propongono azioni.
+In Tableau le funzioni sono più di una. **Tableau Agent** assiste nella creazione di calcoli e visualizzazioni. **Tableau Pulse**, disponibile su Tableau Cloud, monitora le metriche e invia agli utenti riepiloghi e segnalazioni in linguaggio naturale. **Tableau Next** è la nuova piattaforma costruita sopra Salesforce, pensata per l’analisi “agentica”, in cui [agenti AI](/it/glossary/#ai-agent) non solo rispondono ma propongono azioni.
 
 Un’avvertenza vale per entrambi: un assistente AI è affidabile quanto il modello dati su cui lavora. Se le metriche non hanno una definizione univoca, l’assistente sceglierà una versione plausibile e la presenterà con sicurezza. Ne ho parlato a proposito del [“cliente attivo”](/it/posts/ai-active-customer/). Prima di valutare l’AI di uno strumento, conviene valutare la qualità del proprio modello semantico.
 

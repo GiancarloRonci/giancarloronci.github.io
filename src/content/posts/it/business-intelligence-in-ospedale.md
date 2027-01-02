@@ -12,7 +12,7 @@ updated: 2026-11-16
 draft: false
 ---
 
-Prendiamo un ospedale multisito: mille posti letto distribuiti su più istituti, decine di migliaia di ricoveri all’anno, centinaia di migliaia di visite ambulatoriali. A chi guida il suo team di Business Intelligence si chiedono le cose che ci si aspetta: guidare il team, far evolvere la piattaforma, sviluppare data warehouse e analisi. Ma anche cose meno scontate: costruire dashboard insieme al team del sistema informativo clinico, partecipare al board di data governance, conoscere strumenti per l’analisi dei dati in tempo reale.
+Prendiamo un ospedale multisito: mille posti letto distribuiti su più istituti, decine di migliaia di ricoveri all’anno, centinaia di migliaia di visite ambulatoriali. A chi guida il suo team di Business Intelligence si chiedono le cose che ci si aspetta: guidare il team, far evolvere la piattaforma, sviluppare [data warehouse](/it/glossary/#data-warehouse) e analisi. Ma anche cose meno scontate: costruire dashboard insieme al team del sistema informativo clinico, partecipare al board di [data governance](/it/glossary/#data-governance), conoscere strumenti per l’analisi dei dati in tempo reale.
 
 Questo insieme di compiti descrive bene una cosa che chi ha lavorato con i dati in sanità sa già: la BI in ospedale è un mestiere a sé. Gli strumenti sono gli stessi di qualunque altra azienda. Cambiano il contesto, i tempi e il peso di un numero sbagliato.
 

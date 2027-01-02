@@ -28,7 +28,7 @@ Nessuno dei tre sbaglia il calcolo. Ognuno calcola una cosa diversa, con lo stes
 
 Ognuna di queste domande ha più di una risposta ragionevole. Se nessuno le sceglie, le sceglie chi scrive la query, ogni volta, spesso senza accorgersene. Ed è così che nascono tre fatturati.
 
-Lo stesso vale per qualunque metrica: clienti attivi, tasso di conversione, margine, churn. Ne ho scritto a proposito dell’AI che interroga i dati in linguaggio naturale, nell’articolo sul [“cliente attivo”](/it/posts/ai-active-customer/): un assistente AI davanti a una metrica senza definizione non si ferma a chiedere, sceglie una versione plausibile e la presenta con sicurezza.
+Lo stesso vale per qualunque metrica: clienti attivi, tasso di conversione, margine, [churn](/it/glossary/#churn). Ne ho scritto a proposito dell’AI che interroga i dati in linguaggio naturale, nell’articolo sul [“cliente attivo”](/it/posts/ai-active-customer/): un assistente AI davanti a una metrica senza definizione non si ferma a chiedere, sceglie una versione plausibile e la presenta con sicurezza.
 
 ## Le parti di una definizione
 
@@ -38,10 +38,10 @@ Una definizione utile non è un paragrafo di testo libero. È una scheda con poc
 2. **Formula in parole.** Il calcolo scritto in modo che lo capisca chi non conosce le tabelle: “somma degli importi netti delle fatture emesse, meno le note di credito emesse nello stesso periodo”.
 3. **Cosa include e cosa esclude.** L’elenco esplicito dei casi di confine: resi, ordini annullati, ordini di prova, clienti interni, omaggi. È la parte più lunga, ed è quella che evita più discussioni.
 4. **Data di riferimento.** Quale data colloca un evento in un periodo: la data dell’ordine, della spedizione, della fattura. Con il fuso orario e, se serve, la regola di conversione delle valute.
-5. **Grana e dimensioni.** A quale livello di dettaglio la metrica ha senso, e per quali dimensioni la si può scomporre: mercato, canale, categoria di prodotto. Non tutte le scomposizioni sono legittime.
+5. **[Grana](/it/glossary/#grain) e dimensioni.** A quale livello di dettaglio la metrica ha senso, e per quali dimensioni la si può scomporre: mercato, canale, categoria di prodotto. Non tutte le scomposizioni sono legittime.
 6. **Come si aggrega.** Se la metrica si può sommare tra periodi e tra gruppi, oppure no. Su questo punto torno tra poco, perché è il più sottovalutato.
 7. **Fonte ufficiale.** La tabella, la vista o la metrica nel semantic layer da cui il numero va preso. Una sola.
-8. **Freschezza.** Ogni quanto si aggiorna, e da quando un periodo si considera chiuso. Il fatturato di ieri, letto stamattina, può ancora cambiare?
+8. **[Freschezza](/it/glossary/#freshness).** Ogni quanto si aggiorna, e da quando un periodo si considera chiuso. Il fatturato di ieri, letto stamattina, può ancora cambiare?
 9. **Responsabile.** La persona di business che risponde del significato della metrica e che approva le modifiche. Con nome e cognome, come ho scritto parlando di [data governance](/it/posts/data-governance-chi-decide/).
 10. **Storico delle modifiche.** Cosa è cambiato, quando e perché. Una metrica la cui definizione cambia senza traccia produce serie storiche che sembrano confrontabili e non lo sono.
 
@@ -83,7 +83,7 @@ Per le metriche non additive, la definizione deve dire come si ricalcolano a ogn
 
 Una definizione che vive solo in un documento viene dimenticata alla prima riorganizzazione. Il passo successivo è far sì che la scheda diventi codice, in un posto solo.
 
-È il compito del **semantic layer**: uno strato tra il data warehouse e gli strumenti che lo usano, in cui ogni metrica è definita una volta, con la sua formula, le sue dimensioni e il suo modo di aggregarsi. Report, fogli di calcolo e assistenti AI chiedono la metrica per nome, e il semantic layer genera ogni volta l’SQL corretto. Esistono diversi strumenti che fanno questo lavoro, dal semantic layer di dbt a LookML in Looker, fino ai modelli semantici degli strumenti di BI.
+È il compito del **semantic layer**: uno strato tra il [data warehouse](/it/glossary/#data-warehouse) e gli strumenti che lo usano, in cui ogni metrica è definita una volta, con la sua formula, le sue dimensioni e il suo modo di aggregarsi. Report, fogli di calcolo e assistenti AI chiedono la metrica per nome, e il semantic layer genera ogni volta l’SQL corretto. Esistono diversi strumenti che fanno questo lavoro, dal semantic layer di [dbt](/it/glossary/#dbt) a LookML in Looker, fino ai [modelli semantici](/it/glossary/#semantic-model) degli strumenti di BI.
 
 Lo strumento conta meno della disciplina. Alcune voci della scheda finiscono nel codice: formula, dimensioni, aggregazione, fonte. Altre restano testo: domanda di business, casi di confine, responsabile, storico. La cosa importante è che le due parti stiano insieme e che si cambino insieme.
 

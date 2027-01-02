@@ -41,7 +41,7 @@ A questo si aggiunge un problema di responsabilità. In molte aziende una dashbo
 
 Una dashboard che nessuno apre sembra innocua. Non lo è, per almeno cinque motivi.
 
-**Il costo di manutenzione.** Ogni dashboard dipende da tabelle, viste e query. Quando cambia una sorgente o si modifica un modello dati, qualcuno deve verificare cosa si rompe. Con 400 dashboard, ogni modifica al data warehouse diventa un’analisi d’impatto lunga e incerta, e spesso si rinuncia a migliorare il modello per paura di rompere qualcosa che forse nessuno guarda.
+**Il costo di manutenzione.** Ogni dashboard dipende da tabelle, viste e query. Quando cambia una sorgente o si modifica un modello dati, qualcuno deve verificare cosa si rompe. Con 400 dashboard, ogni modifica al [data warehouse](/it/glossary/#data-warehouse) diventa un’analisi d’impatto lunga e incerta, e spesso si rinuncia a migliorare il modello per paura di rompere qualcosa che forse nessuno guarda.
 
 **Il costo di calcolo.** Molte dashboard hanno refresh pianificati, estrazioni notturne, invii automatici via email. Consumano risorse sul data warehouse e licenze sullo strumento di BI anche quando nessuno le guarda. Non è raro scoprire che una parte rilevante dei refresh notturni alimenta report che non vengono aperti da mesi.
 

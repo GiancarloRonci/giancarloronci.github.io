@@ -28,7 +28,7 @@ I will use this case for the whole article, because the difference is much easie
 
 Dimensional modeling has facts, the events you measure (orders, payments, shipments), and dimensions, which give them context: the customer, the product, the store, the date. The fact table sits in the middle with the dimensions around it, hence the name star schema.
 
-Before drawing anything you have to settle the grain, that is, what one row of the fact table stands for. Here we keep one row per order. If we needed to analyse products we would have to go down to the order line, and that would be a different model. Grain is also one of the things you need to pin down when you [define a metric](/posts/how-to-define-a-metric/).
+Before drawing anything you have to settle the [grain](/glossary/#grain), that is, what one row of the fact table stands for. Here we keep one row per order. If we needed to analyse products we would have to go down to the order line, and that would be a different model. Grain is also one of the things you need to pin down when you [define a metric](/posts/how-to-define-a-metric/).
 
 After the move, the customer dimension looks like this:
 
@@ -54,7 +54,7 @@ GROUP BY d.city;
 -- Milan 100, Turin 200
 ```
 
-One join is enough. The laborious part happened in the ETL, which had to detect the change, manage the dates and give each order the right key.
+One join is enough. The laborious part happened in the [ETL](/glossary/#etl), which had to detect the change, manage the dates and give each order the right key.
 
 The other concept worth knowing is the conformed dimension. If sales and returns use the same customer dimension and the same product dimension, their numbers can sit side by side in a report. In Kimball’s approach, integration across the company happens almost entirely here, which is why agreeing on conformed dimensions usually takes more meetings than SQL.
 
@@ -119,7 +119,7 @@ SELECT MD5('C042');
 
 A hash function such as MD5 takes any text and returns a string of fixed length. The same text always gives the same result, on any machine and at any time. In Data Vault 2.0 the `_hk` keys (short for hash key) are produced this way: you take the business key, meaning the code the company uses to recognise that customer, and pass it to the function. For links you join the keys involved: `8be…` is the hash of `O-1001||C042`.
 
-To see what this is for, it helps to go back to the star schema, where Rossi had keys 1 and 2. The data warehouse hands out those numbers in order of arrival, and you cannot work them out from code C042. So the job that loads the orders has to wait until the customer dimension is ready, and then look up the right number in it. With a hash there is nothing to look up. The CRM job, the e-commerce job and the orders job all read C042, each works out `783…` on its own, and they write to their respective tables, even at the same moment. When the time comes to join, the keys match.
+To see what this is for, it helps to go back to the star schema, where Rossi had keys 1 and 2. The [data warehouse](/glossary/#data-warehouse) hands out those numbers in order of arrival, and you cannot work them out from code C042. So the job that loads the orders has to wait until the customer dimension is ready, and then look up the right number in it. With a hash there is nothing to look up. The CRM job, the e-commerce job and the orders job all read C042, each works out `783…` on its own, and they write to their respective tables, even at the same moment. When the time comes to join, the keys match.
 
 With many sources, being able to load everything in parallel makes a real difference to the nightly window. And since tables are insert-only, a job that fails halfway is also easier to rerun.
 

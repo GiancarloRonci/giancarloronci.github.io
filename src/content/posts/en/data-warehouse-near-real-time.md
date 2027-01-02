@@ -49,7 +49,7 @@ A data warehouse updated within seconds removes the very reason for these shortc
 
 ### AI and machine learning need fresh context
 
-A fraud detection model working on features computed the night before sees a customer as they were yesterday, not as they are now. The same goes for recommendation systems, for churn models that need to catch a signal while the customer is still active, and for AI assistants that answer questions about company data. An assistant answering with yesterday's data gives answers that are correct but stale, and in many contexts a stale answer is a wrong answer.
+A fraud detection model working on features computed the night before sees a customer as they were yesterday, not as they are now. The same goes for recommendation systems, for [churn](/glossary/#churn) models that need to catch a signal while the customer is still active, and for AI assistants that answer questions about company data. An assistant answering with yesterday's data gives answers that are correct but stale, and in many contexts a stale answer is a wrong answer.
 
 ### Data that becomes product
 
@@ -68,12 +68,12 @@ For years the standard answer was the **lambda architecture**: a batch path for 
 In recent years several technology shifts have made the picture much simpler.
 
 - **Log-based Change Data Capture.** Instead of periodically querying source databases, you read their transaction logs and propagate every insert, update and delete as it happens. The load on production systems is minimal, and you also capture deletes, which traditional incremental loads often miss.
-- **"Zero-ETL" integrations and native streaming ingestion.** The major cloud providers now offer continuous replication from operational databases into the data warehouse, with delays measured in seconds and no pipelines to write and maintain. One example is the zero-ETL integration between Amazon Aurora and Amazon Redshift, which can also read directly from streams such as Kinesis and Kafka. Platforms like Databricks and Snowflake offer similar capabilities.
-- **Incremental transformations.** Auto-refreshing materialized views, declarative tables and streaming pipelines recompute only what has changed, instead of reprocessing everything on every load.
+- **"[Zero-ETL](/glossary/#zero-etl)" integrations and native streaming ingestion.** The major cloud providers now offer continuous replication from operational databases into the data warehouse, with delays measured in seconds and no [pipelines](/glossary/#pipeline) to write and maintain. One example is the zero-ETL integration between Amazon Aurora and Amazon Redshift, which can also read directly from streams such as Kinesis and Kafka. Platforms like Databricks and Snowflake offer similar capabilities.
+- **Incremental transformations.** Auto-refreshing [materialized views](/glossary/#materialized-view), declarative tables and streaming pipelines recompute only what has changed, instead of reprocessing everything on every load.
 - **Open table formats for the lakehouse.** Delta Lake and Apache Iceberg support continuous writes, updates and deletes with transactional guarantees. The same table can be fed by a stream and queried like any other data warehouse table.
 - **Separation of storage and compute.** Continuous loading and analytical queries no longer compete for the same resources, so a steady stream of incoming data doesn't slow down the people analyzing it.
 
-The result is an architecture with a single path: data comes in continuously, is transformed incrementally through the layers of the **medallion architecture** (bronze, silver, gold) and reaches the semantic layer and dashboards a few seconds later. In practice it's the **kappa architecture** made accessible: streaming as the default mode, batch as a special case.
+The result is an architecture with a single path: data comes in continuously, is transformed incrementally through the layers of the **[medallion architecture](/glossary/#medallion-architecture)** (bronze, silver, gold) and reaches the [semantic layer](/glossary/#semantic-layer) and dashboards a few seconds later. In practice it's the **kappa architecture** made accessible: streaming as the default mode, batch as a special case.
 
 That's why near real time is no longer an exotic choice for a handful of extreme use cases. It's the direction modern data platforms are heading.
 
@@ -95,7 +95,7 @@ Working on continuous flows calls for concepts you could ignore with batch: the 
 
 ### Agreements with the owners of source systems
 
-With CDC, every change to application databases reaches the data warehouse immediately. That's why an explicit agreement with product teams, often called a data contract, becomes important: which tables and fields are considered stable, how changes are announced, who gets notified. It's a conversation that strengthens collaboration between engineering and data, and it's best started before the first incident, not after.
+With CDC, every change to application databases reaches the data warehouse immediately. That's why an explicit agreement with product teams, often called a [data contract](/glossary/#data-contract), becomes important: which tables and fields are considered stable, how changes are announced, who gets notified. It's a conversation that strengthens collaboration between engineering and data, and it's best started before the first incident, not after.
 
 ## The price to pay
 
@@ -105,7 +105,7 @@ It would be misleading to present it as free. A data warehouse that updates with
 - **Data that arrives out of order.** In a continuous flow, events can arrive late, duplicated or in a different sequence from the one in which they happened. Pipelines need to be idempotent and handle these cases without double counting.
 - **Schema changes.** With a nightly batch, a column added in the source system is a problem to fix the next morning. With CDC it propagates immediately, and the pipeline has to be ready to take it without stopping.
 - **Metrics "in motion".** Today's revenue changes every minute. Users need to learn the difference between a partial figure for the current day and a consolidated one for a closed period, and dashboards need to make it obvious.
-- **Freshness becomes a commitment.** Once the business gets used to data that's a few seconds old, a thirty-minute delay becomes an incident. Latency needs to be monitored like a service level indicator, with thresholds and alerts.
+- **[Freshness](/glossary/#freshness) becomes a commitment.** Once the business gets used to data that's a few seconds old, a thirty-minute delay becomes an incident. Latency needs to be monitored like a service level indicator, with thresholds and alerts.
 
 None of these is a reason to give up. They're reasons to design it well.
 

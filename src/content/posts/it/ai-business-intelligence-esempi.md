@@ -12,7 +12,7 @@ updated: 2026-12-25
 draft: false
 ---
 
-In questo articolo provo a mostrare, con qualche esempio, che cosa può fare un assistente AI per chi si occupa di Business Intelligence e Data Analytics: scrivere una query, documentare una tabella, cercare anomalie nelle vendite, rispondere a una domanda sulla dashboard, preparare il commento a un report. Per ogni esempio faccio vedere che cosa si chiede, che cosa torna indietro e dove conviene ricontrollare, perché le risposte sbagliate di solito hanno un aspetto del tutto normale. Proviamo anche a dire il motivo per cui l’assistente AI potrebbe sbagliare, che spesso sta nel poco contesto che gli abbiamo dato.
+In questo articolo provo a mostrare, con qualche esempio, che cosa può fare un assistente AI per chi si occupa di Business Intelligence e Data Analytics: scrivere una query, documentare una tabella, cercare anomalie nelle vendite, rispondere a una domanda sulla dashboard, preparare il commento a un report. Per ogni esempio faccio vedere che cosa si chiede, che cosa torna indietro e dove conviene ricontrollare, perché le risposte sbagliate di solito hanno un aspetto del tutto normale. Proviamo anche a dire il motivo per cui l’assistente AI potrebbe sbagliare, che spesso sta nel poco [contesto](/it/glossary/#context) che gli abbiamo dato.
 
 È pensato per chi con i dati ci lavora e vuole capire da quale attività cominciare. Gli esempi vengono da una catena di negozi di articoli per la casa che ho inventato per avere qualche numero da mostrare; ogni esempio ha i suoi, e non vanno confrontati tra loro. Anche le risposte dell’assistente sono costruite apposta, con errori verosimili. Il discorso vale per un chatbot generico come per le funzioni AI dei software di BI; dove parlo di un prodotto in particolare lo nomino.
 
@@ -31,7 +31,7 @@ WHERE o.data_ordine >= '2026-11-01'
 GROUP BY o.canale;
 ```
 
-Gira al primo colpo. Il venduto è giusto e le spese di spedizione sono gonfiate. Per capire come mai bisogna farsi una domanda a cui la query non risponde: che cosa rappresenta una riga in ciascuna delle due tabelle? In `ordini` una riga è un ordine intero, in `righe_ordine` è un singolo prodotto dentro un ordine. Chi lavora con i data warehouse la chiama granularità, in inglese *data grain*, ed è il livello di dettaglio a cui una tabella registra i fatti. Le spese di spedizione stanno al livello dell’ordine, le quantità e i prezzi a quello della riga.
+Gira al primo colpo. Il venduto è giusto e le spese di spedizione sono gonfiate. Per capire come mai bisogna farsi una domanda a cui la query non risponde: che cosa rappresenta una riga in ciascuna delle due tabelle? In `ordini` una riga è un ordine intero, in `righe_ordine` è un singolo prodotto dentro un ordine. Chi lavora con i [data warehouse](/it/glossary/#data-warehouse) la chiama granularità, in inglese *data grain*, ed è il livello di dettaglio a cui una tabella registra i fatti. Le spese di spedizione stanno al livello dell’ordine, le quantità e i prezzi a quello della riga.
 
 Lo vedi con due ordini. Il primo ha tre prodotti da 20, 30 e 50 euro e 6 euro di spedizione; il secondo ha un prodotto da 40 e 5 di spedizione. Il join mette insieme i due livelli e tiene quello più fine, quindi le righe diventano quattro:
 

@@ -50,9 +50,9 @@ In short: Power BI pushes you to build a central model and reuse it, Tableau mak
 
 On visualisation Tableau starts ahead, and it keeps that lead.
 
-In Tableau you build a chart by placing fields on rows, columns, colour, size and labels. You don’t pick from a catalogue of chart types: you combine elements, and the chart is the result. That makes things natural that are complicated elsewhere: dual axes, multi-layer dot charts, small multiples, maps with custom data. For an analyst used to exploring, it’s a hard tool to give up.
+In Tableau you build a chart by placing fields on rows, columns, colour, size and labels. You don’t pick from a catalogue of chart types: you combine elements, and the chart is the result. That makes things natural that are complicated elsewhere: dual axes, multi-layer dot charts, [small multiples](/glossary/#small-multiples), maps with custom data. For an analyst used to exploring, it’s a hard tool to give up.
 
-In Power BI you pick a visual type from a gallery and fill it with fields. For the most common charts, bars, lines, tables and KPI cards, the result is quick and clean. For less common ones you turn to custom visuals from the marketplace, or to tools such as Deneb, which lets you write charts in Vega-Lite. The “building block” model is less free, but it has an often underrated benefit: reports made by different people tend to look alike, and for company-wide reporting that’s an advantage.
+In Power BI you pick a visual type from a gallery and fill it with fields. For the most common charts, bars, lines, tables and [KPI](/glossary/#kpi) cards, the result is quick and clean. For less common ones you turn to custom visuals from the marketplace, or to tools such as Deneb, which lets you write charts in Vega-Lite. The “building block” model is less free, but it has an often underrated benefit: reports made by different people tend to look alike, and for company-wide reporting that’s an advantage.
 
 I wrote in another article that [the bar chart](/posts/bar-chart/) alone covers a large share of business visualisations. For that kind of use, the two tools are on a par. The difference shows when analysis becomes more exploratory and less standard.
 
@@ -60,7 +60,7 @@ I wrote in another article that [the bar chart](/posts/bar-chart/) alone covers 
 
 A report that stays on its author’s laptop is no use to anyone. How a tool distributes content matters as much as how it creates it.
 
-**Power BI** publishes to Microsoft’s cloud service, organised into **workspaces**. From a workspace you distribute **apps** to groups of users, manage row-level security roles and promote content between development, test and production with deployment pipelines. Identity is Microsoft Entra ID, the same as for email and Teams, which makes access management much simpler. The opposite risk is sprawl: creating a workspace is so easy that, without rules, you soon count hundreds of them.
+**Power BI** publishes to Microsoft’s cloud service, organised into **workspaces**. From a workspace you distribute **apps** to groups of users, manage [row-level security](/glossary/#row-level-security) roles and promote content between development, test and production with deployment pipelines. Identity is Microsoft Entra ID, the same as for email and Teams, which makes access management much simpler. The opposite risk is sprawl: creating a workspace is so easy that, without rules, you soon count hundreds of them.
 
 **Tableau** publishes to **Tableau Cloud** (the cloud service) or **Tableau Server** (installed in the company’s own infrastructure). Content is organised into projects with inheritable permissions, and data sources can be published and **certified**, so users know which one to use. The governance model is mature and well liked by companies with many authors.
 
@@ -90,7 +90,7 @@ Both vendors are investing heavily in AI, and it’s the area changing fastest.
 
 In Power BI the assistant is **Copilot**: it generates report pages from a natural language request, writes and explains DAX measures, summarises a report and answers questions about the data. It’s integrated with the rest of Microsoft Fabric, but it generally requires a paid Fabric capacity: a Pro licence alone isn’t enough.
 
-In Tableau there’s more than one feature. **Tableau Agent** helps create calculations and visualisations. **Tableau Pulse**, available on Tableau Cloud, monitors metrics and sends users natural language summaries and alerts. **Tableau Next** is the new platform built on top of Salesforce, designed for “agentic” analytics, where AI agents don’t just answer but propose actions.
+In Tableau there’s more than one feature. **Tableau Agent** helps create calculations and visualisations. **Tableau Pulse**, available on Tableau Cloud, monitors metrics and sends users natural language summaries and alerts. **Tableau Next** is the new platform built on top of Salesforce, designed for “agentic” analytics, where [AI agents](/glossary/#ai-agent) don’t just answer but propose actions.
 
 One caveat applies to both: an AI assistant is only as reliable as the data model it works on. If metrics don’t have a single definition, the assistant will pick a plausible version and present it with confidence. I discussed this in the article on the [“active customer”](/posts/ai-active-customer/). Before assessing a tool’s AI, it’s worth assessing the quality of your own semantic model.
 

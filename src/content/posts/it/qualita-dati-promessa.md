@@ -12,7 +12,7 @@ updated: 2026-12-13
 draft: false
 ---
 
-Lunedì mattina il report delle vendite della settimana è sbagliato. Lo nota il direttore commerciale, non il team dati. Il team dati apre il monitoraggio e trova tutto verde: trecento test superati, nessuna pipeline fallita, nessun allarme nella notte.
+Lunedì mattina il report delle vendite della settimana è sbagliato. Lo nota il direttore commerciale, non il team dati. Il team dati apre il monitoraggio e trova tutto verde: trecento test superati, nessuna [pipeline](/it/glossary/#pipeline) fallita, nessun allarme nella notte.
 
 Il problema, alla fine, è banale. Il sistema di origine ha caricato solo metà degli ordini di venerdì, e i test controllavano che le colonne non fossero vuote e che le chiavi fossero uniche. Lo erano. Nessun test sapeva che il venerdì gli ordini sono il doppio del lunedì, e nessuno aveva mai detto per iscritto che il report del lunedì deve contenere tutti gli ordini della settimana prima.
 
@@ -32,7 +32,7 @@ Il punto è che nessuno di questi tre aggettivi ha senso in assoluto. “Aggiorn
 
 La differenza tra un controllo e una promessa è semplice: il controllo lo scrive il team dati per sé, la promessa la fa il team dati a chi usa il dato. Una promessa ha un destinatario, una soglia concordata e qualcuno che ne risponde.
 
-Nel software questa idea esiste da tempo: gli SRE parlano di *service level objective*, un obiettivo misurabile su quello che l’utente percepisce, non su quello che il sistema fa. Nei dati se ne parla come di *data contract* o di *SLA sui dati*. Il nome conta poco. Conta che per ogni dataset importante ci sia una scheda breve, scritta in modo che la capisca chi non conosce le tabelle.
+Nel software questa idea esiste da tempo: gli SRE parlano di *service level objective*, un obiettivo misurabile su quello che l’utente percepisce, non su quello che il sistema fa. Nei dati se ne parla come di *data contract* o di *[SLA](/it/glossary/#sli-slo-sla) sui dati*. Il nome conta poco. Conta che per ogni dataset importante ci sia una scheda breve, scritta in modo che la capisca chi non conosce le tabelle.
 
 ## Cosa contiene una promessa
 
@@ -81,7 +81,7 @@ Una nota pratica: lo storico delle promesse rispettate è anche il miglior argom
 
 ## Risolvere alla radice, non a valle
 
-Quando una promessa salta, la reazione più comune è correggere il dato nel data warehouse: una regola che scarta i duplicati, una tabella di correzione, un filtro nel report. Il problema sparisce dalla dashboard e resta nella fonte, dove tornerà la settimana dopo, in un altro report.
+Quando una promessa salta, la reazione più comune è correggere il dato nel [data warehouse](/it/glossary/#data-warehouse): una regola che scarta i duplicati, una tabella di correzione, un filtro nel report. Il problema sparisce dalla dashboard e resta nella fonte, dove tornerà la settimana dopo, in un altro report.
 
 La correzione a valle a volte serve, come misura di emergenza. Ma ogni volta che si fa, va aperta anche la domanda vera: perché la fonte ha prodotto quel dato? Spesso la risposta è fuori dal team dati: un campo che in negozio si compila a mano, un’integrazione che nessuno controlla, un processo cambiato senza avvisare. È qui che il responsabile del dominio diventa indispensabile, perché è l’unico con l’autorità per far cambiare il processo da cui il dato nasce.
 
@@ -97,9 +97,9 @@ Uno standard semplice che il business usa davvero vale più di un framework comp
 
 ## E l’AI?
 
-C’è un motivo in più per scrivere le promesse adesso. Sempre più spesso i dati vengono letti da assistenti e agenti AI, non solo da persone. Una persona che apre un report vecchio di tre giorni di solito se ne accorge: la data in alto, un numero che non torna, un collega che lo fa notare. Un assistente AI no. Risponde con sicurezza usando il dato che trova.
+C’è un motivo in più per scrivere le promesse adesso. Sempre più spesso i dati vengono letti da assistenti e [agenti AI](/it/glossary/#ai-agent), non solo da persone. Una persona che apre un report vecchio di tre giorni di solito se ne accorge: la data in alto, un numero che non torna, un collega che lo fa notare. Un assistente AI no. Risponde con sicurezza usando il dato che trova.
 
-Se la promessa e il suo stato sono scritti in un posto leggibile, nel catalogo o nei metadati del dataset, l’assistente può controllarli prima di rispondere e dire “gli ordini di ieri non sono ancora completi”. Se non sono scritti da nessuna parte, l’assistente non ha modo di saperlo. È lo stesso problema che ho descritto per il [“cliente attivo”](/it/posts/ai-active-customer/): l’AI non inventa il significato dei dati, ma non può nemmeno indovinare quello che nessuno ha messo per iscritto.
+Se la promessa e il suo stato sono scritti in un posto leggibile, nel catalogo o nei [metadati](/it/glossary/#metadata) del dataset, l’assistente può controllarli prima di rispondere e dire “gli ordini di ieri non sono ancora completi”. Se non sono scritti da nessuna parte, l’assistente non ha modo di saperlo. È lo stesso problema che ho descritto per il [“cliente attivo”](/it/posts/ai-active-customer/): l’AI non inventa il significato dei dati, ma non può nemmeno indovinare quello che nessuno ha messo per iscritto.
 
 ## Un esercizio per cominciare
 

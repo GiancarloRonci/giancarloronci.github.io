@@ -12,7 +12,7 @@ updated: 2026-12-29
 draft: false
 ---
 
-Per molto tempo analizzare dei dati con ChatGPT ha voluto dire esportare un file, caricarlo e fare domande. Si può fare ancora, e per un’analisi al volo va benissimo. Nel corso del 2026 però OpenAI ha aggiunto parecchio: un agente che va a prendersi i dati nel data warehouse, dashboard da pubblicare, collegamenti con Power BI e Tableau, una versione che lavora dentro Excel.
+Per molto tempo analizzare dei dati con ChatGPT ha voluto dire esportare un file, caricarlo e fare domande. Si può fare ancora, e per un’analisi al volo va benissimo. Nel corso del 2026 però OpenAI ha aggiunto parecchio: un agente che va a prendersi i dati nel [data warehouse](/it/glossary/#data-warehouse), dashboard da pubblicare, collegamenti con Power BI e Tableau, una versione che lavora dentro Excel.
 
 In questo articolo metto in fila le novità che riguardano la Business Intelligence e l’analytics, con quello che serve sapere per decidere se provarle. È il seguito di quello sulle [novità di Claude](/it/posts/claude-novita-business-intelligence/), e il metodo è lo stesso: ho usato la documentazione di OpenAI e Microsoft letta a fine dicembre, quindi racconto quello che i prodotti dichiarano di fare. Se lo facciano bene sui vostri dati va provato.
 
@@ -30,7 +30,7 @@ Un avviso sui nomi, che cambiano spesso. ChatGPT Work è la modalità per i lavo
 
 ## Il Data agent
 
-È la novità principale. OpenAI lo chiama Data agent, ma nell’elenco dei plugin si trova sotto il nome Data. Si collega a Redshift, BigQuery, ClickHouse, Databricks, MongoDB o Snowflake, può leggere anche documenti da Google Drive e SharePoint, e risponde a richieste come “Confronta il fatturato di questo trimestre con il precedente e spiega le differenze più grandi”.
+È la novità principale. OpenAI lo chiama Data agent, ma nell’elenco dei [plugin](/it/glossary/#plugin) si trova sotto il nome Data. Si collega a Redshift, BigQuery, ClickHouse, Databricks, MongoDB o Snowflake, può leggere anche documenti da Google Drive e SharePoint, e risponde a richieste come “Confronta il fatturato di questo trimestre con il precedente e spiega le differenze più grandi”.
 
 Rispetto alla semplice generazione di una query, qui l’agente fa più passaggi da solo. Cerca i dati, li interroga, prova a capire da che cosa dipende una variazione e poi, se glielo si chiede, trasforma il risultato in una dashboard interattiva. Si può continuare a chiedere: un altro confronto, un grafico diverso, i colori aziendali.
 
@@ -44,7 +44,7 @@ La pagina più utile che ho letto non parla di un prodotto in vendita. A gennaio
 
 La loro conclusione è che conoscere nomi e tipi delle colonne non basta. All’agente interno hanno dato anche le query usate in passato, le descrizioni scritte da chi conosce le tabelle, il codice che le genera, i documenti aziendali e una memoria delle correzioni ricevute. In più lo mettono alla prova di continuo con domande di cui conoscono già la risposta. Se serve a loro, che il modello lo costruiscono, serve anche a noi.
 
-Nel Data agent questo lavoro si fa in due modi. Se avete già un livello semantico, cioè un posto dove le metriche sono definite una volta per tutte, lo può leggere: OpenAI cita dbt, Databricks Genie, Snowflake Horizon e le dashboard esistenti. Se non lo avete, si può creare una *context skill*, un insieme di istruzioni che l’agente richiama quando servono, con le definizioni principali e le regole del team. La si prepara con una procedura guidata e poi si condivide con i colleghi.
+Nel Data agent questo lavoro si fa in due modi. Se avete già un [livello semantico](/it/glossary/#semantic-layer), cioè un posto dove le metriche sono definite una volta per tutte, lo può leggere: OpenAI cita [dbt](/it/glossary/#dbt), Databricks Genie, Snowflake Horizon e le dashboard esistenti. Se non lo avete, si può creare una *context [skill](/it/glossary/#skill)*, un insieme di istruzioni che l’agente richiama quando servono, con le definizioni principali e le regole del team. La si prepara con una procedura guidata e poi si condivide con i colleghi.
 
 Prendiamo una regola qualsiasi, inventata per l’occasione: è attivo il cliente che ha comprato negli ultimi dodici mesi, esclusi i dipendenti. Se sta nella skill, chi chiede i clienti attivi ottiene quel numero. Se non c’è, l’agente deve scegliere una definizione, e due colleghi che scrivono la domanda in modo un po’ diverso possono ricevere due risposte. Su quante cose possa voler dire [“cliente attivo”](/it/posts/ai-active-customer/) ho già scritto, e l’AI non ha semplificato la faccenda.
 
@@ -64,7 +64,7 @@ Per chi ci legge dall’Italia: a luglio la pubblicazione aperta a tutti non era
 
 Chi usa Power BI trova due plugin, e scegliere quello sbagliato fa perdere tempo.
 
-**Microsoft Fabric IQ** è pubblicato da Microsoft ed è quello che proverei per primo. Si fanno domande a parole, ChatGPT cerca il report o il modello semantico, scrive ed esegue le query DAX e spiega il risultato. È in sola lettura e rispetta i permessi di Power BI, comprese le regole che limitano le righe e gli oggetti visibili a ciascuno. Lavora quindi sulle misure che avete già definito, e questo è un bel vantaggio. È ancora in anteprima, richiede un account Microsoft aziendale con la licenza per i contenuti che si interrogano, e non funziona se l’azienda blocca l’accesso a Fabric dalla rete pubblica.
+**Microsoft Fabric IQ** è pubblicato da Microsoft ed è quello che proverei per primo. Si fanno domande a parole, ChatGPT cerca il report o il [modello semantico](/it/glossary/#semantic-model), scrive ed esegue le query [DAX](/it/glossary/#dax) e spiega il risultato. È in sola lettura e rispetta i permessi di Power BI, comprese le regole che limitano le righe e gli oggetti visibili a ciascuno. Lavora quindi sulle misure che avete già definito, e questo è un bel vantaggio. È ancora in anteprima, richiede un account Microsoft aziendale con la licenza per i contenuti che si interrogano, e non funziona se l’azienda blocca l’accesso a Fabric dalla rete pubblica.
 
 Il plugin chiamato **Microsoft Power BI** invece è fatto da OpenAI e lavora in un altro modo: usa Power BI dal browser, cliccando nell’interfaccia come farebbe una persona. Può costruire report e modificare grafici, cosa che l’altro non fa. Funziona solo con l’applicazione per computer, non dal web né dal telefono. Può anche cambiare un report che altri stanno usando, quindi lo proverei su una copia.
 

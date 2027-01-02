@@ -13,7 +13,7 @@ draft: false
 
 On Monday a campaign goes live on a new channel. On Thursday the conversions dashboard shows a 30% drop on the week before, and the marketing team asks what is going on.
 
-The team that runs the marketing tools checks the tag manager: the tags fire, the events reach the analytics tool. The data platform team checks the pipelines: every job is green, no load errors. The analytics team checks the dashboard query: it hasn't changed in months.
+The team that runs the marketing tools checks the tag manager: the tags fire, the events reach the analytics tool. The data platform team checks the [pipelines](/glossary/#pipeline): every job is green, no load errors. The analytics team checks the dashboard query: it hasn't changed in months.
 
 All three are right. And the number is still wrong.
 
@@ -25,17 +25,17 @@ In most companies of a certain size, a piece of marketing data passes through at
 
 - **The people who use the data**: marketing and the analytics teams that measure campaigns and channels, segment customers, and build attribution or propensity models.
 - **The people who run the martech tools**: often an IT or digital team that selects, buys and configures tag managers, CDPs, app SDKs, advertising and marketing automation platforms.
-- **The people who run the data platform**: the central team that brings data into the data warehouse, transforms it, and keeps it available and secure for the whole company.
+- **The people who run the data platform**: the central team that brings data into the [data warehouse](/glossary/#data-warehouse), transforms it, and keeps it available and secure for the whole company.
 
 Each of these teams has sensible goals and measures its work in a sensible way. The martech team measures whether the tools are live and configured. The platform team measures whether the pipelines run. Marketing measures campaigns. None of the three, by design, measures whether the data gets from start to finish with the right meaning.
 
-So problems live in the joints: a renamed field in an event, a new tool that exports data at a different grain from the old one, a consent change, a different time zone between two systems. Problems nobody caused alone, and nobody alone has the job of finding.
+So problems live in the joints: a renamed field in an event, a new tool that exports data at a different [grain](/glossary/#grain) from the old one, a consent change, a different time zone between two systems. Problems nobody caused alone, and nobody alone has the job of finding.
 
 ## The missing role
 
 The classic answer is a committee. The one that works better is a person: someone who owns the whole chain, from the systems where events are born to the data ready for analysis, and who speaks for the people who use that data.
 
-Companies give this role different names: data platform manager, data product owner, marketing data governance lead. The name matters little. Three things it does matter.
+Companies give this role different names: data platform manager, data product owner, marketing [data governance](/glossary/#data-governance) lead. The name matters little. Three things it does matter.
 
 1. **It translates.** It turns marketing's needs into requirements a technical team can build, and explains to marketing what is possible, how long it takes and what it costs.
 2. **It negotiates.** The martech and platform teams have their own priorities and backlogs, which serve other parts of the company too. This person brings marketing's needs into their planning and agrees timelines and service levels.
@@ -55,9 +55,9 @@ A useful requirement answers a few precise questions:
 - **With which keys**: how does a recipient join to a CRM customer or a website user? If the tool doesn't export a shared identifier, no pipeline can rebuild it.
 - **With what latency**: is the data needed within minutes, by the next morning, or is once a week enough? There's an example further down of how much this question weighs.
 - **Under which consent and privacy constraints**: in which markets, on which legal bases, for how long it can be kept.
-- **For which uses**: reporting, activation towards other platforms, machine learning models.
+- **For which uses**: reporting, activation towards other platforms, [machine learning](/glossary/#machine-learning) models.
 
-The last question is the one most often forgotten, and today it's the most expensive one to forget. A propensity or churn model needs things a report doesn't ask for: a long and stable history, identifiers consistent over time, definitions that don't change halfway through a series, and the ability to rebuild what the data looked like on a given date. If these requirements don't go in at the start, the data the first AI project needs will be ready for reports and useless for the model.
+The last question is the one most often forgotten, and today it's the most expensive one to forget. A propensity or [churn](/glossary/#churn) model needs things a report doesn't ask for: a long and stable history, identifiers consistent over time, definitions that don't change halfway through a series, and the ability to rebuild what the data looked like on a given date. If these requirements don't go in at the start, the data the first AI project needs will be ready for reports and useless for the model.
 
 ## The tracking plan is a contract
 
@@ -104,9 +104,9 @@ It pays to reverse the order and treat a new tool as a single project, with all 
 
 "We need the data in real time" is one of the most common requirements and one of the least discussed. Real time costs money, and above all it behaves differently from how people often imagine.
 
-A concrete example is the Google Analytics 4 export to BigQuery. There are two main modes. The **daily export** writes one table per day with all the events of the previous day, usually in the afternoon, sometimes later. The **streaming export** writes data to an intraday table within minutes.
+A concrete example is the Google Analytics 4 export to BigQuery. There are two main modes. The **daily export** writes one table per day with all the events of the previous day, usually in the afternoon, sometimes later. The **[streaming](/glossary/#batch-streaming) export** writes data to an intraday table within minutes.
 
-The detail that matters is in the documentation: streaming is a best-effort service, with no completeness objective, and may contain gaps. Some data, such as the traffic source of new users and new sessions, isn't exported in streaming. Google itself recommends using the daily table when you need stable data. And even the daily table isn't final straight away: Analytics may update it for two more calendar days past the table date, for events that arrive late.
+The detail that matters is in the documentation: streaming is a best-effort service, with no [completeness](/glossary/#completeness) objective, and may contain gaps. Some data, such as the traffic source of new users and new sessions, isn't exported in streaming. Google itself recommends using the daily table when you need stable data. And even the daily table isn't final straight away: Analytics may update it for two more calendar days past the table date, for events that arrive late.
 
 There are two practical consequences. A report reading the streaming table and one reading the daily export will give different numbers for the same day, and both will be correct for what they are. And yesterday's number, read this morning, may change tomorrow.
 
@@ -137,7 +137,7 @@ The most useful vocabulary for this comes from running IT services. An **SLI** i
 For marketing data, the indicators that matter are few:
 
 - **Completeness**: purchases recorded as events, compared with orders in the order management system for the same day. That system is the official source; the gap between the two is the first sign of a problem in the chain.
-- **Freshness**: at what time yesterday's data is available and stable in the warehouse.
+- **[Freshness](/glossary/#freshness)**: at what time yesterday's data is available and stable in the warehouse.
 - **Latency**: how long it takes from an event to its availability, for use cases that need fast data.
 - **Validity**: the share of events rejected or flagged because they don't match the schema.
 - **Consent**: the share of events with full consent, by market. A sudden change is almost always an upstream change, not a change in user behaviour.
@@ -166,7 +166,7 @@ When an indicator crosses its threshold, there has to be a clear path: who gets 
 
 ## Data products, not requests
 
-One risk of this role is turning into a help desk that collects requests and forwards them to other teams. It works better to think in terms of data products: sets of data with a name, an owner, documentation, a service level and users you can count.
+One risk of this role is turning into a help desk that collects requests and forwards them to other teams. It works better to think in terms of [data products](/glossary/#data-product): sets of data with a name, an owner, documentation, a service level and users you can count.
 
 "Daily performance by channel and market" is a product. "The unified customer profile for campaign activation" is another. Each has its users, its latency and quality requirements, and a value that can be measured.
 

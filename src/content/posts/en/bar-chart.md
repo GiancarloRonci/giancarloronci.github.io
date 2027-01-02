@@ -122,7 +122,7 @@ The **bullet chart** was proposed by Stephen Few as an alternative to the gauges
 
 ![Bullet chart for four regions: for each one a thin dark bar with sales, a vertical tick for the target and three grey background ranges for poor, good and excellent. North and Islands beat the target, Centre and South don’t](/assets/images/posts/grafico-a-barre/en/bullet-chart.svg)
 
-There are three elements: the bar with the current value, a vertical tick for the target and a few background ranges, in shades of grey, marking the performance thresholds. At a glance you see whether the value has passed the target and which performance range it falls in. It’s one of the most compact ways to put several KPIs with their targets on an executive dashboard.
+There are three elements: the bar with the current value, a vertical tick for the target and a few background ranges, in shades of grey, marking the performance thresholds. At a glance you see whether the value has passed the target and which performance range it falls in. It’s one of the most compact ways to put several [KPIs](/glossary/#kpi) with their targets on an executive dashboard.
 
 ### Pareto: who really matters
 

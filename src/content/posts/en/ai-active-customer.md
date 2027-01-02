@@ -15,7 +15,7 @@ Take a simple question: how many active customers do we have?
 
 Ask three departments. Marketing counts the people who opened the app in the last month. Sales counts those with a contract in place. Finance counts only those who generated revenue in the period. You get three different numbers, each correct by its own definition, and the meeting that was supposed to produce a decision turns into a debate about which one is right.
 
-Anyone who works with data knows this scene. What's new is what happens when the same question goes to an AI assistant connected to the data warehouse.
+Anyone who works with data knows this scene. What's new is what happens when the same question goes to an AI assistant connected to the [data warehouse](/glossary/#data-warehouse).
 
 ## SQL was never the hard part
 
@@ -70,10 +70,10 @@ None of this is new: these are the foundations our profession has known for deca
 1. **Choose the metrics that matter.** You don't need to map everything. Start with the ones that reach leadership meetings.
 2. **Write down the definition and the owner.** Each metric needs a calculation rule, inclusions, exclusions, a time period and the name of whoever decides. This step is organizational, not technical. If marketing and finance need different concepts, both are fine as long as they have different names: "active app users" and "active paying customers".
 3. **Put a date on definitions.** A definition can change: if in June "active customer" moves from 30 to 60 days, the comparison with the previous year no longer holds, and the assistant won't flag that on its own. Each version needs a validity date, so the assistant knows which rule applies to each period and can warn you when a trend crosses a change of definition.
-4. **Make definitions executable.** A glossary on a wiki isn't enough. Metrics need to live in a semantic layer or in certified views, so the assistant uses that definition instead of rebuilding it each time.
-5. **Look after data quality.** A well-defined metric on incomplete or late data gives you a wrong number very consistently. You need automated tests and checks on data freshness.
+4. **Make definitions executable.** A glossary on a wiki isn't enough. Metrics need to live in a [semantic layer](/glossary/#semantic-layer) or in certified views, so the assistant uses that definition instead of rebuilding it each time.
+5. **Look after data quality.** A well-defined metric on incomplete or late data gives you a wrong number very consistently. You need automated tests and checks on data [freshness](/glossary/#freshness).
 6. **Verify the answers.** Prepare a set of test questions with expected results and rerun it after every change. Make sure the assistant shows the definition it used and the query it ran, and asks for clarification when a question is ambiguous.
-7. **Separate certified answers from exploratory ones.** Not every question needs the same rigor. When an answer rests on a certified metric, the assistant says so. When it's improvising, it labels the answer as exploratory: useful for getting a sense of things, but not something to take to a leadership meeting. That keeps AI useful on questions the definitions don't cover yet.
+7. **Separate certified answers from exploratory ones.** Not every question needs the same rigor. When an answer rests on a [certified metric](/glossary/#certified-content), the assistant says so. When it's improvising, it labels the answer as exploratory: useful for getting a sense of things, but not something to take to a leadership meeting. That keeps AI useful on questions the definitions don't cover yet.
 
 ## Questions show what to define
 

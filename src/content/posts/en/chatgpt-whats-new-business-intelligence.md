@@ -12,7 +12,7 @@ updated: 2026-12-29
 draft: false
 ---
 
-For a long time, analysing data with ChatGPT meant exporting a file, uploading it and asking questions. You still can, and for a quick analysis it works very well. Over the course of 2026, though, OpenAI has added a lot: an agent that goes and gets the data from the data warehouse, dashboards you can publish, connections to Power BI and Tableau, a version that works inside Excel.
+For a long time, analysing data with ChatGPT meant exporting a file, uploading it and asking questions. You still can, and for a quick analysis it works very well. Over the course of 2026, though, OpenAI has added a lot: an agent that goes and gets the data from the [data warehouse](/glossary/#data-warehouse), dashboards you can publish, connections to Power BI and Tableau, a version that works inside Excel.
 
 In this article I line up the new features that concern Business Intelligence and analytics, with what you need to know to decide whether to try them. It follows the one on [what’s new in Claude](/posts/claude-whats-new-business-intelligence/), and the method is the same: I used the documentation of OpenAI and Microsoft as read at the end of December, so I’m reporting what the products say they do. Whether they do it well on your data has to be tested.
 
@@ -30,7 +30,7 @@ A warning about names, which change often. ChatGPT Work is the mode for long job
 
 ## The Data agent
 
-This is the main one. OpenAI calls it the Data agent, but in the plugin directory it’s listed as Data. It connects to Redshift, BigQuery, ClickHouse, Databricks, MongoDB or Snowflake, can also read documents from Google Drive and SharePoint, and answers requests such as “Compare revenue this quarter with last quarter and explain the largest changes”.
+This is the main one. OpenAI calls it the Data agent, but in the [plugin](/glossary/#plugin) directory it’s listed as Data. It connects to Redshift, BigQuery, ClickHouse, Databricks, MongoDB or Snowflake, can also read documents from Google Drive and SharePoint, and answers requests such as “Compare revenue this quarter with last quarter and explain the largest changes”.
 
 Compared with simply generating a query, here the agent does more steps on its own. It looks for the data, queries it, tries to work out what a change depends on and then, if you ask, turns the result into an interactive dashboard. You can keep asking: another comparison, a different chart, the company colours.
 
@@ -44,7 +44,7 @@ The most useful page I read isn’t about a product for sale. In January OpenAI 
 
 Their conclusion is that knowing the names and types of the columns isn’t enough. They also gave their internal agent the queries used in the past, descriptions written by people who know the tables, the code that generates them, company documents and a memory of the corrections it has received. On top of that they keep testing it with questions they already know the answer to. If they need that, and they build the model, so do we.
 
-In the Data agent this work is done in two ways. If you already have a semantic layer, meaning a place where metrics are defined once and for all, it can read it: OpenAI mentions dbt, Databricks Genie, Snowflake Horizon and existing dashboards. If you don’t, you can create a *context skill*, a set of instructions the agent calls on when they’re needed, with the main definitions and the team’s rules. You prepare it through a guided flow and then share it with colleagues.
+In the Data agent this work is done in two ways. If you already have a [semantic layer](/glossary/#semantic-layer), meaning a place where metrics are defined once and for all, it can read it: OpenAI mentions [dbt](/glossary/#dbt), Databricks Genie, Snowflake Horizon and existing dashboards. If you don’t, you can create a *context [skill](/glossary/#skill)*, a set of instructions the agent calls on when they’re needed, with the main definitions and the team’s rules. You prepare it through a guided flow and then share it with colleagues.
 
 Take any rule, made up for the occasion: an active customer is one who has bought in the last twelve months, employees excluded. If it’s in the skill, whoever asks for active customers gets that number. If it isn’t, the agent has to pick a definition, and two colleagues who word the question slightly differently may get two answers. I’ve already written about how many things [“active customer”](/posts/ai-active-customer/) can mean, and AI hasn’t made the matter any simpler.
 
@@ -64,7 +64,7 @@ For those reading from the European Union: in July, publishing to everyone wasn�
 
 People who use Power BI will find two plugins, and picking the wrong one wastes time.
 
-**Microsoft Fabric IQ** is published by Microsoft and is the one I’d try first. You ask questions in words, ChatGPT finds the report or the semantic model, writes and runs the DAX queries and explains the result. It’s read-only and respects Power BI permissions, including the rules that limit which rows and objects each person can see. So it works on the measures you’ve already defined, and that’s a real advantage. It’s still in preview, requires a Microsoft work account licensed for the content you query, and doesn’t work if the company blocks access to Fabric from the public network.
+**Microsoft Fabric IQ** is published by Microsoft and is the one I’d try first. You ask questions in words, ChatGPT finds the report or the [semantic model](/glossary/#semantic-model), writes and runs the [DAX](/glossary/#dax) queries and explains the result. It’s read-only and respects Power BI permissions, including the rules that limit which rows and objects each person can see. So it works on the measures you’ve already defined, and that’s a real advantage. It’s still in preview, requires a Microsoft work account licensed for the content you query, and doesn’t work if the company blocks access to Fabric from the public network.
 
 The plugin called **Microsoft Power BI**, on the other hand, is made by OpenAI and works differently: it uses Power BI from the browser, clicking through the interface as a person would. It can build reports and edit charts, which the other one doesn’t do. It only works with the desktop application, not from the web or a phone. It can also change a report that other people are using, so I’d try it on a copy.
 

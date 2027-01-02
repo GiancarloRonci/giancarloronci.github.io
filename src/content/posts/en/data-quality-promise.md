@@ -12,7 +12,7 @@ updated: 2026-12-13
 draft: false
 ---
 
-Monday morning, the weekly sales report is wrong. The sales director notices it, not the data team. The data team opens the monitoring and finds everything green: three hundred tests passed, no failed pipelines, no alerts overnight.
+Monday morning, the weekly sales report is wrong. The sales director notices it, not the data team. The data team opens the monitoring and finds everything green: three hundred tests passed, no failed [pipelines](/glossary/#pipeline), no alerts overnight.
 
 In the end the problem is trivial. The source system loaded only half of Friday’s orders, and the tests checked that columns were not empty and that keys were unique. They were. No test knew that Friday has twice as many orders as Monday, and nobody had ever written down that the Monday report must contain all of last week’s orders.
 
@@ -32,7 +32,7 @@ The point is that none of these three words means anything in absolute terms. �
 
 The difference between a check and a promise is simple: the data team writes a check for itself, and makes a promise to whoever uses the data. A promise has a recipient, an agreed threshold and someone who answers for it.
 
-Software has had this idea for a long time: SREs talk about *service level objectives*, measurable targets on what the user experiences, not on what the system does. In data people call it a *data contract* or a *data SLA*. The name matters little. What matters is that every important dataset has a short card, written so that someone who does not know the tables can understand it.
+Software has had this idea for a long time: SREs talk about *service level objectives*, measurable targets on what the user experiences, not on what the system does. In data people call it a *data contract* or a *data [SLA](/glossary/#sli-slo-sla)*. The name matters little. What matters is that every important dataset has a short card, written so that someone who does not know the tables can understand it.
 
 ## What a promise contains
 
@@ -81,7 +81,7 @@ A practical note: the history of kept promises is also the best argument a data 
 
 ## Fix the root cause, not downstream
 
-When a promise breaks, the most common reaction is to fix the data in the data warehouse: a rule that drops duplicates, a correction table, a filter in the report. The problem disappears from the dashboard and stays in the source, where it will come back next week, in another report.
+When a promise breaks, the most common reaction is to fix the data in the [data warehouse](/glossary/#data-warehouse): a rule that drops duplicates, a correction table, a filter in the report. The problem disappears from the dashboard and stays in the source, where it will come back next week, in another report.
 
 A downstream fix is sometimes needed, as an emergency measure. But every time you make one, the real question should be opened too: why did the source produce that data? The answer is often outside the data team: a field filled in by hand in the store, an integration nobody monitors, a process changed without notice. This is where the domain owner becomes essential, because they are the only one with the authority to change the process the data comes from.
 
@@ -99,7 +99,7 @@ A simple standard the business actually uses is worth more than a complete frame
 
 There is one more reason to write promises now. More and more often, data is read by AI assistants and agents, not only by people. Someone who opens a three-day-old report usually notices: the date at the top, a number that does not add up, a colleague who points it out. An AI assistant does not. It answers confidently with whatever data it finds.
 
-If the promise and its status are written somewhere readable, in the catalog or in the dataset’s metadata, the assistant can check them before answering and say “yesterday’s orders are not complete yet”. If they are written nowhere, the assistant has no way of knowing. It is the same problem I described for the [“active customer”](/posts/ai-active-customer/): AI does not make up the meaning of data, but it cannot guess what nobody has put in writing either.
+If the promise and its status are written somewhere readable, in the catalog or in the dataset’s [metadata](/glossary/#metadata), the assistant can check them before answering and say “yesterday’s orders are not complete yet”. If they are written nowhere, the assistant has no way of knowing. It is the same problem I described for the [“active customer”](/posts/ai-active-customer/): AI does not make up the meaning of data, but it cannot guess what nobody has put in writing either.
 
 ## An exercise to get started
 

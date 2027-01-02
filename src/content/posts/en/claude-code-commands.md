@@ -14,9 +14,9 @@ draft: false
 
 You can use Claude Code for weeks writing nothing but plain-language requests. It works, but it leaves much of the tool on the table. Commands, the ones starting with a slash and the ones you run from the terminal, do what a request can't: free up context, go back three edits, decide what the agent may do without asking, connect it to the systems you work with.
 
-In this post I've lined up the thirty I find most useful, grouped by stage of work. It isn't the full list: typing `/` in a session shows every available command, including those added by skills and plugins. It's the list of the ones worth knowing.
+In this post I've lined up the thirty I find most useful, grouped by stage of work. It isn't the full list: typing `/` in a session shows every available command, including those added by [skills](/glossary/#skill) and [plugins](/glossary/#plugin). It's the list of the ones worth knowing.
 
-If you're after how I use Claude Code on pipelines and data warehouses, I wrote about it in an [earlier post](/posts/claude-code-data-engineering/). Here the goal is more practical: a map to keep at hand.
+If you're after how I use Claude Code on [pipelines](/glossary/#pipeline) and [data warehouses](/glossary/#data-warehouse), I wrote about it in an [earlier post](/posts/claude-code-data-engineering/). Here the goal is more practical: a map to keep at hand.
 
 ## Starting and resuming sessions
 
@@ -92,7 +92,7 @@ On its own, Claude Code reads files and runs commands. This group connects it to
 
 **Skills** are probably the most useful tool for a team. Every procedure that today lives on a wiki page, how to add a model, how to release, how to write a test, can become a skill that Claude loads by itself when the request matches, or that you invoke by name. The advantage over the wiki is that the skill gets used.
 
-MCP servers are the complement: skills say how to work, MCP servers give access to the systems to work on. In the [data engineering post](/posts/claude-code-data-engineering/) I described how to connect them to dbt and the data warehouse in read-only mode.
+[MCP](/glossary/#mcp) servers are the complement: skills say how to work, MCP servers give access to the systems to work on. In the [data engineering post](/posts/claude-code-data-engineering/) I described how to connect them to [dbt](/glossary/#dbt) and the data warehouse in read-only mode.
 
 ## Reviewing and automating
 

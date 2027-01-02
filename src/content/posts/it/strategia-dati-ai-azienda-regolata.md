@@ -22,7 +22,7 @@ Il primo punto è che la strategia Data, Analytics & AI deve essere allineata al
 
 Per anni, in molte aziende, i dati hanno avuto una strategia propria, spesso nata fuori dall’IT: un Chief Data Officer che riportava al business, un team di data science cresciuto in una funzione, una piattaforma comprata da un reparto. Il risultato era una seconda architettura accanto a quella ufficiale, con i suoi fornitori, i suoi contratti e le sue regole di sicurezza. Funzionava finché i dati restavano un tema da specialisti.
 
-Con l’AI questo equilibrio non regge più. I modelli hanno bisogno dei dati dei sistemi transazionali, girano sulle stesse infrastrutture cloud, devono rispettare le stesse regole di identità e accesso, e finiscono dentro le applicazioni che l’IT gestisce. Una strategia AI separata da quella IT produce due cose: duplicazioni e attriti. Due team che negoziano lo stesso contratto cloud, due modi di gestire le credenziali, due cataloghi dei dati.
+Con l’AI questo equilibrio non regge più. I modelli hanno bisogno dei dati dei sistemi transazionali, girano sulle stesse infrastrutture cloud, devono rispettare le stesse regole di identità e accesso, e finiscono dentro le applicazioni che l’IT gestisce. Una strategia AI separata da quella IT produce due cose: duplicazioni e attriti. Due team che negoziano lo stesso contratto cloud, due modi di gestire le credenziali, due [cataloghi dei dati](/it/glossary/#data-catalog).
 
 Allinearsi non significa sottomettersi. Significa che la roadmap dei dati e quella delle applicazioni si leggono insieme, che le decisioni di architettura si prendono allo stesso tavolo e che le priorità le fissa il business, non la tecnologia preferita da chi la propone. Non a caso chi guida Data & AI è chiamato a essere un partner strategico all’interno dell’IT Leadership Team: i dati non sono più un ospite delle riunioni IT, ne sono una parte.
 
@@ -46,14 +46,14 @@ Il ruolo mette sotto la stessa responsabilità quattro cose: dati, analytics, au
 Metterle insieme ha senso, per tre motivi.
 
 1. **Usano gli stessi dati.** Un’automazione che legge fatture, un modello che prevede la domanda e una dashboard sulle scorte attingono alle stesse tabelle. Se le gestiscono tre team diversi, le stesse regole di qualità si scrivono tre volte, e prima o poi divergono.
-2. **Il confine si sta spostando.** Con i modelli linguistici, molte automazioni diventano “intelligenti”: un processo che prima seguiva regole fisse oggi legge un documento, ne estrae le informazioni e propone una decisione. Separare automazione e AI significherebbe tracciare una linea dove la tecnologia ne sta cancellando una.
+2. **Il confine si sta spostando.** Con i [modelli linguistici](/it/glossary/#llm), molte automazioni diventano “intelligenti”: un processo che prima seguiva regole fisse oggi legge un documento, ne estrae le informazioni e propone una decisione. Separare automazione e AI significherebbe tracciare una linea dove la tecnologia ne sta cancellando una.
 3. **Il valore sta nel processo.** Spesso l’AI da sola produce un suggerimento; è l’automazione che lo porta dentro il flusso di lavoro, senza che qualcuno debba copiarlo a mano in un altro sistema. Gestite insieme, le due cose si progettano insieme.
 
 Possedere queste piattaforme significa garantire che siano sicure, affidabili, scalabili e pronte per i bisogni futuri. È una responsabilità da gestore di servizio, non da sperimentatore: le piattaforme dati oggi sono infrastruttura critica, e vanno trattate come tale.
 
 ## Governance in un ambiente regolato
 
-Il punto più delicato del ruolo è probabilmente questo: costruire una governance dei dati affidabile e un’AI responsabile, bilanciando innovazione, qualità dei dati, privacy, compliance e i requisiti di un ambiente regolato.
+Il punto più delicato del ruolo è probabilmente questo: costruire una [governance dei dati](/it/glossary/#data-governance) affidabile e un’AI responsabile, bilanciando innovazione, qualità dei dati, privacy, compliance e i requisiti di un ambiente regolato.
 
 Nel farmaceutico “regolato” ha un significato molto concreto. I dati che documentano la produzione, la qualità e la sicurezza dei farmaci sono soggetti alle regole GxP: devono essere attribuibili, leggibili, registrati al momento giusto, originali e accurati. I sistemi che li trattano vanno validati, cioè bisogna dimostrare con documenti che fanno quello che devono fare. Ogni modifica va tracciata. A questo si aggiungono il GDPR, che tratta i dati sanitari come categoria particolare, e ora l’AI Act europeo, che classifica i sistemi di AI per livello di rischio.
 
@@ -88,7 +88,7 @@ Una delle responsabilità più interessanti è costruire un modello di delivery 
 Un modello per prodotti cambia alcune cose.
 
 - **Ogni soluzione ha un responsabile** che la segue dopo il rilascio, con metriche di utilizzo e di valore, non solo di accuratezza.
-- **I componenti si riusano.** L’integrazione con un sistema, una pipeline di dati validata, un modello di classificazione dei documenti: costruiti una volta, servono al caso d’uso successivo. È il modo in cui la piattaforma cresce insieme ai casi d’uso.
+- **I componenti si riusano.** L’integrazione con un sistema, una [pipeline](/it/glossary/#pipeline) di dati validata, un modello di classificazione dei documenti: costruiti una volta, servono al caso d’uso successivo. È il modo in cui la piattaforma cresce insieme ai casi d’uso.
 - **Il passaggio in produzione è un percorso noto**, con i suoi controlli di sicurezza, qualità e compliance, non una negoziazione da rifare ogni volta.
 - **Si decide anche cosa spegnere.** Un portafoglio di prodotti vuol dire anche ritirare quelli che non vengono usati, liberando persone e budget.
 

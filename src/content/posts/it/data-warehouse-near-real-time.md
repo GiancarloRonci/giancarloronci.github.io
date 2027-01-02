@@ -49,7 +49,7 @@ Un data warehouse aggiornato in pochi secondi elimina il motivo stesso di queste
 
 ### AI e machine learning hanno bisogno di contesto fresco
 
-Un modello di fraud detection che lavora su feature calcolate la notte prima vede un cliente com’era ieri, non com’è ora. Lo stesso vale per i sistemi di raccomandazione, per i modelli di churn che devono intercettare un segnale di abbandono mentre il cliente è ancora attivo, e per gli assistenti AI che rispondono a domande sui dati aziendali. Un assistente che risponde con dati di ieri dà risposte corrette ma vecchie, e in molti contesti una risposta vecchia è una risposta sbagliata.
+Un modello di fraud detection che lavora su feature calcolate la notte prima vede un cliente com’era ieri, non com’è ora. Lo stesso vale per i sistemi di raccomandazione, per i modelli di [churn](/it/glossary/#churn) che devono intercettare un segnale di abbandono mentre il cliente è ancora attivo, e per gli assistenti AI che rispondono a domande sui dati aziendali. Un assistente che risponde con dati di ieri dà risposte corrette ma vecchie, e in molti contesti una risposta vecchia è una risposta sbagliata.
 
 ### Dati che diventano prodotto
 
@@ -68,12 +68,12 @@ Per anni la risposta standard è stata la **lambda architecture**: un percorso b
 Negli ultimi anni diversi cambiamenti tecnologici hanno reso il quadro molto più semplice.
 
 - **Change Data Capture basato sui log.** Invece di interrogare periodicamente i database sorgente, si leggono i loro log delle transazioni e si propaga ogni inserimento, modifica e cancellazione nel momento in cui avviene. Il carico sui sistemi di produzione è minimo e si catturano anche le cancellazioni, che i caricamenti incrementali tradizionali spesso perdono.
-- **Integrazioni “zero-ETL” e ingestione streaming nativa.** I principali cloud provider offrono oggi la replica continua da database operazionali al data warehouse, con ritardi dell’ordine dei secondi e senza pipeline da scrivere e mantenere. Un esempio è l’integrazione zero-ETL tra Amazon Aurora e Amazon Redshift, che può anche leggere direttamente da stream come Kinesis e Kafka. Piattaforme come Databricks e Snowflake offrono funzionalità analoghe.
-- **Trasformazioni incrementali.** Viste materializzate con aggiornamento automatico, tabelle dichiarative e pipeline streaming permettono di ricalcolare solo ciò che è cambiato, invece di rielaborare tutto a ogni caricamento.
+- **Integrazioni “[zero-ETL](/it/glossary/#zero-etl)” e ingestione streaming nativa.** I principali cloud provider offrono oggi la replica continua da database operazionali al data warehouse, con ritardi dell’ordine dei secondi e senza [pipeline](/it/glossary/#pipeline) da scrivere e mantenere. Un esempio è l’integrazione zero-ETL tra Amazon Aurora e Amazon Redshift, che può anche leggere direttamente da stream come Kinesis e Kafka. Piattaforme come Databricks e Snowflake offrono funzionalità analoghe.
+- **Trasformazioni incrementali.** [Viste materializzate](/it/glossary/#materialized-view) con aggiornamento automatico, tabelle dichiarative e pipeline streaming permettono di ricalcolare solo ciò che è cambiato, invece di rielaborare tutto a ogni caricamento.
 - **Formati di tabella aperti per il lakehouse.** Delta Lake e Apache Iceberg supportano scritture continue, aggiornamenti e cancellazioni con garanzie transazionali. La stessa tabella può essere alimentata in streaming e interrogata come una normale tabella del data warehouse.
 - **Separazione tra storage e calcolo.** Il caricamento continuo e le query analitiche non competono più per le stesse risorse, quindi un flusso costante di dati in ingresso non rallenta chi sta analizzando.
 
-Il risultato è un’architettura con un solo percorso: i dati entrano in continuo, vengono trasformati in modo incrementale attraverso i livelli della **medallion architecture** (bronze, silver, gold) e arrivano al semantic layer e alle dashboard con pochi secondi di ritardo. È, nella pratica, la **kappa architecture** resa accessibile: lo streaming come modalità di default, il batch come caso particolare.
+Il risultato è un’architettura con un solo percorso: i dati entrano in continuo, vengono trasformati in modo incrementale attraverso i livelli della **[medallion architecture](/it/glossary/#medallion-architecture)** (bronze, silver, gold) e arrivano al [semantic layer](/it/glossary/#semantic-layer) e alle dashboard con pochi secondi di ritardo. È, nella pratica, la **kappa architecture** resa accessibile: lo streaming come modalità di default, il batch come caso particolare.
 
 Per questo il near real time oggi non è più una scelta esotica per pochi casi d’uso estremi. È la direzione verso cui si stanno muovendo le piattaforme dati moderne.
 
@@ -95,7 +95,7 @@ Lavorare su flussi continui richiede concetti che nel batch si potevano ignorare
 
 ### Accordi con chi gestisce i sistemi sorgente
 
-Con il CDC, ogni modifica ai database applicativi arriva subito nel data warehouse. Per questo diventa importante un accordo esplicito con i team di prodotto, spesso chiamato data contract: quali tabelle e campi sono considerati stabili, come vengono annunciati i cambiamenti, chi viene avvisato. È una conversazione che rafforza la collaborazione tra tecnologia e dati, e che conviene avviare prima del primo incidente, non dopo.
+Con il CDC, ogni modifica ai database applicativi arriva subito nel data warehouse. Per questo diventa importante un accordo esplicito con i team di prodotto, spesso chiamato [data contract](/it/glossary/#data-contract): quali tabelle e campi sono considerati stabili, come vengono annunciati i cambiamenti, chi viene avvisato. È una conversazione che rafforza la collaborazione tra tecnologia e dati, e che conviene avviare prima del primo incidente, non dopo.
 
 ## Il prezzo da pagare
 
@@ -105,7 +105,7 @@ Sarebbe scorretto presentarlo come gratuito. Un data warehouse che si aggiorna i
 - **Dati che arrivano fuori ordine.** In un flusso continuo gli eventi possono arrivare in ritardo, duplicati o in sequenza diversa da quella in cui sono avvenuti. Le pipeline devono essere idempotenti e saper gestire queste situazioni senza produrre doppi conteggi.
 - **Cambi di schema.** Una colonna aggiunta nel sistema sorgente, con il batch notturno, è un problema da risolvere la mattina dopo. Con il CDC si propaga subito, e la pipeline deve essere pronta a riceverla senza fermarsi.
 - **Metriche “in movimento”.** Il fatturato di oggi cambia ogni minuto. Gli utenti vanno abituati a distinguere tra un dato parziale della giornata in corso e un dato consolidato di un periodo chiuso, e le dashboard devono renderlo evidente.
-- **La freschezza diventa un impegno.** Se il business si abitua ad avere dati di pochi secondi fa, un ritardo di mezz’ora diventa un incidente. La latenza va monitorata come un indicatore di servizio, con soglie e allarmi.
+- **La [freschezza](/it/glossary/#freshness) diventa un impegno.** Se il business si abitua ad avere dati di pochi secondi fa, un ritardo di mezz’ora diventa un incidente. La latenza va monitorata come un indicatore di servizio, con soglie e allarmi.
 
 Nessuno di questi punti è un motivo per rinunciare. Sono motivi per progettare bene.
 

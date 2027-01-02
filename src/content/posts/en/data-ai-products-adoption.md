@@ -12,7 +12,7 @@ updated: 2026-11-15
 draft: false
 ---
 
-The demand forecasting model was good. On test data its average error was 9%, against 22% for the method used until then. The data team had built it in four months, validated it carefully and put it into production. Every morning at six, forecasts for the next two weeks landed on time in a data warehouse table and in a dedicated dashboard.
+The demand forecasting model was good. On test data its average error was 9%, against 22% for the method used until then. The data team had built it in four months, validated it carefully and put it into production. Every morning at six, forecasts for the next two weeks landed on time in a [data warehouse](/glossary/#data-warehouse) table and in a dedicated dashboard.
 
 Six months later, the people planning purchases were still working from their own Excel sheet. The dashboard was opened a couple of times a week, almost always by the same person from the data team, to check it was still running.
 
@@ -75,7 +75,7 @@ With AI, other questions join those about value: what data the model was trained
 It works better to treat them as requirements, on a par with features. Before development starts, every AI product needs written answers to a few questions:
 
 1. **What data does it use, and can we use it for this purpose?** Personal data, third-party data, sensitive data: each has its own rules.
-2. **How much does an error cost?** A wrong suggestion on order quantities costs some waste; a wrong decision about a customer or an employee can cost a lot more. The EU AI Act follows the same logic and classifies systems by level of risk.
+2. **How much does an error cost?** A wrong suggestion on order quantities costs some waste; a wrong decision about a customer or an employee can cost a lot more. The EU [AI Act](/glossary/#ai-act) follows the same logic and classifies systems by level of risk.
 3. **Who has the final say?** The level of human oversight should match the risk: for some decisions a spot check is enough, for others someone must approve every case.
 4. **How will we notice it getting worse?** Models degrade when the world changes. You need performance thresholds and alerts, and an owner who receives them.
 5. **Who is accountable?** A business owner, not just the technical team, as for any other [data that matters](/posts/data-governance-chi-decide/).
@@ -84,7 +84,7 @@ Asked at the start, these questions slow things down very little and often impro
 
 ## The platform as foundation, not goal
 
-Modern data platforms, BI tools, machine learning environments: without solid foundations, every product rebuilds data access, cleaning and metric definitions from scratch. But the platform isn't the outcome. It's what makes the second product faster than the first, and the tenth faster than the second.
+Modern data platforms, BI tools, [machine learning](/glossary/#machine-learning) environments: without solid foundations, every product rebuilds data access, cleaning and metric definitions from scratch. But the platform isn't the outcome. It's what makes the second product faster than the first, and the tenth faster than the second.
 
 A good rule is to ask every product to leave the platform a little better than it found it: one more data source, integrated and tested; a metric [defined once](/posts/how-to-define-a-metric/) and made reusable; a component the next team won't have to rewrite. That way modernisation moves forward with the use cases, and every platform investment has a user to justify it.
 

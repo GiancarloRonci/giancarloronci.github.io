@@ -12,7 +12,7 @@ updated: 2026-12-25
 draft: false
 ---
 
-In this article I try to show, through a few examples, what an AI assistant can do for people who work in Business Intelligence and Data Analytics: write a query, document a table, look for anomalies in sales, answer a question about a dashboard, draft the commentary on a report. For each example I show what you ask, what comes back and where it pays to double-check, because wrong answers usually look perfectly normal. We also try to say why the AI assistant might get it wrong, which often comes down to how little context we gave it.
+In this article I try to show, through a few examples, what an AI assistant can do for people who work in Business Intelligence and Data Analytics: write a query, document a table, look for anomalies in sales, answer a question about a dashboard, draft the commentary on a report. For each example I show what you ask, what comes back and where it pays to double-check, because wrong answers usually look perfectly normal. We also try to say why the AI assistant might get it wrong, which often comes down to how little [context](/glossary/#context) we gave it.
 
 It’s meant for people who work with data and want to figure out which task to start with. The examples come from a chain of homeware shops I made up so as to have some numbers to show; each example has its own, and they aren’t meant to be compared with one another. The assistant’s answers are made up too, with plausible mistakes. All of it applies to a general-purpose chatbot as much as to the AI features in BI software; when I’m talking about a particular product, I name it.
 
@@ -31,7 +31,7 @@ WHERE o.order_date >= '2026-11-01'
 GROUP BY o.channel;
 ```
 
-It runs first time. Sales are right and shipping is inflated. To see why, you have to ask a question the query doesn’t answer: what does one row stand for in each of the two tables? In `orders` a row is a whole order, in `order_lines` it’s a single product within an order. People who work with data warehouses call this granularity, or data grain, and it’s the level of detail at which a table records the facts. Shipping fees sit at the level of the order, quantities and prices at the level of the line.
+It runs first time. Sales are right and shipping is inflated. To see why, you have to ask a question the query doesn’t answer: what does one row stand for in each of the two tables? In `orders` a row is a whole order, in `order_lines` it’s a single product within an order. People who work with [data warehouses](/glossary/#data-warehouse) call this granularity, or data grain, and it’s the level of detail at which a table records the facts. Shipping fees sit at the level of the order, quantities and prices at the level of the line.
 
 Two orders are enough to see it. The first has three products at 20, 30 and 50 euros, plus 6 euros of shipping; the second has one product at 40, plus 5 of shipping. The join brings the two levels together and keeps the finer one, so you end up with four rows:
 

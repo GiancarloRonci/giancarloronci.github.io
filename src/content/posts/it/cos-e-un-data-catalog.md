@@ -44,7 +44,7 @@ Ora immaginate la stessa biblioteca, ma con un catalogo ben fatto: un terminale 
 
 - **Trovare quali dati esistono**: indicatori, dataset, report, tabelle, tutti elencati in un unico posto.
 - **Capirli**: per ogni voce ci sono la definizione, la formula, le regole con cui è costruita.
-- **Sapere a chi chiedere**: ogni dato ha un responsabile, il *data owner* o il *data steward*, il "bibliotecario" di quel pezzo di conoscenza.
+- **Sapere a chi chiedere**: ogni dato ha un responsabile, il *[data owner](/it/glossary/#data-owner)* o il *[data steward](/it/glossary/#data-steward)*, il "bibliotecario" di quel pezzo di conoscenza.
 - **Fidarvi**: il catalogo indica lo stato del dato, la sua qualità e le indicazioni d'uso. Sapete se è certificato, se va usato con cautela o se è meglio lasciarlo stare.
 
 La differenza tra i due scenari non sta nei dati, che sono gli stessi. Sta nella possibilità di orientarsi.

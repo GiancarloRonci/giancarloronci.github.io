@@ -46,14 +46,14 @@ The role puts four things under the same responsibility: data, analytics, automa
 Bringing them together makes sense, for three reasons.
 
 1. **They use the same data.** An automation that reads invoices, a model that forecasts demand and a dashboard on stock levels all draw on the same tables. If three different teams run them, the same quality rules get written three times, and sooner or later they diverge.
-2. **The boundary is moving.** With language models, many automations become "intelligent": a process that used to follow fixed rules now reads a document, extracts the information and proposes a decision. Separating automation and AI would mean drawing a line just where technology is erasing one.
+2. **The boundary is moving.** With [language models](/glossary/#llm), many automations become "intelligent": a process that used to follow fixed rules now reads a document, extracts the information and proposes a decision. Separating automation and AI would mean drawing a line just where technology is erasing one.
 3. **The value is in the process.** On its own, AI often produces a suggestion; it's automation that brings it into the workflow, without someone having to copy it by hand into another system. Managed together, the two are designed together.
 
 Owning these platforms means making sure they are secure, reliable, scalable and fit for future needs. It's the responsibility of a service owner, not of an experimenter: data platforms today are critical infrastructure, and must be treated as such.
 
 ## Governance in a regulated environment
 
-The most delicate part of the role is probably this one: establishing trusted data governance and responsible AI, balancing innovation with data quality, privacy, compliance and the requirements of a regulated environment.
+The most delicate part of the role is probably this one: establishing trusted [data governance](/glossary/#data-governance) and responsible AI, balancing innovation with data quality, privacy, compliance and the requirements of a regulated environment.
 
 In pharmaceuticals, "regulated" has a very concrete meaning. Data documenting the manufacturing, quality and safety of medicines is subject to GxP rules: it must be attributable, legible, recorded at the right time, original and accurate. The systems that handle it must be validated, which means proving with documents that they do what they are supposed to do. Every change must be traceable. On top of that comes the GDPR, which treats health data as a special category, and now the European AI Act, which classifies AI systems by level of risk.
 
@@ -88,7 +88,7 @@ It's the problem almost every company has with AI today: dozens of prototypes, f
 A product model changes a few things.
 
 - **Every solution has an owner** who follows it after release, with usage and value metrics, not just accuracy.
-- **Components get reused.** An integration with a system, a validated data pipeline, a document classification model: built once, they serve the next use case. That's how the platform grows along with the use cases.
+- **Components get reused.** An integration with a system, a validated data [pipeline](/glossary/#pipeline), a document classification model: built once, they serve the next use case. That's how the platform grows along with the use cases.
 - **Going to production is a known path**, with its own security, quality and compliance checks, not a negotiation to restart every time.
 - **Deciding what to switch off is part of it.** A product portfolio also means retiring the products nobody uses, freeing up people and budget.
 

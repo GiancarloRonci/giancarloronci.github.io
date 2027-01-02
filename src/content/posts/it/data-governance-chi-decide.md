@@ -11,7 +11,7 @@ updated: 2026-11-09
 draft: false
 ---
 
-Il programma di data governance parte con tutti i crismi. C’è uno sponsor nel comitato di direzione, un comitato guida che si riunisce ogni mese, un documento di policy di quaranta pagine. Viene acquistato uno strumento di catalogo dati e il team dati passa mesi a documentare tabelle e colonne.
+Il programma di data governance parte con tutti i crismi. C’è uno sponsor nel comitato di direzione, un comitato guida che si riunisce ogni mese, un documento di policy di quaranta pagine. Viene acquistato uno strumento di [catalogo dati](/it/glossary/#data-catalog) e il team dati passa mesi a documentare tabelle e colonne.
 
 Diciotto mesi dopo, il catalogo contiene migliaia di oggetti descritti, i verbali del comitato riempiono una cartella condivisa e la policy è stata approvata. Poi, in una riunione di budget, la direzione commerciale presenta un fatturato del trimestre e l’amministrazione ne presenta un altro. La differenza è di qualche punto percentuale, abbastanza per cambiare la discussione.
 
@@ -52,7 +52,7 @@ La letteratura sulla governance usa molti nomi per i ruoli. Ne bastano tre, a pa
 
 - **Il responsabile del dato** (data owner). Una persona di business che risponde del significato e dell’uso di un insieme di dati: per esempio, il responsabile dell’amministrazione per il fatturato. Prende le decisioni di definizione, accetta o meno le soglie di qualità, approva gli accessi sensibili. Non deve conoscere le tabelle; deve conoscere il processo e avere l’autorità per decidere.
 - **Il referente operativo** (data steward). Chi conosce quel dato nel lavoro di tutti i giorni: sa dove nasce, quali eccezioni ci sono, perché un numero a volte non torna. Tiene aggiornate le definizioni, raccoglie le domande, prepara le decisioni per il responsabile. Spesso è la figura più importante e la meno riconosciuta.
-- **Il custode tecnico** (data custodian). Il team che gestisce le piattaforme e le pipeline e che traduce le decisioni in pratica: implementa i controlli di qualità, configura gli accessi, applica le modifiche.
+- **Il custode tecnico** (data custodian). Il team che gestisce le piattaforme e le [pipeline](/it/glossary/#pipeline) e che traduce le decisioni in pratica: implementa i controlli di qualità, configura gli accessi, applica le modifiche.
 
 L’errore più comune è sovrapporre il primo e il terzo ruolo, cioè rendere il team dati responsabile di decisioni che spettano al business. Il secondo errore è nominare come responsabile qualcuno troppo in alto, che delega tutto senza delegare l’autorità. Un buon responsabile è abbastanza vicino al processo da capire la domanda e abbastanza in alto da far valere la risposta.
 
@@ -86,10 +86,10 @@ Una decisione che resta in un documento viene dimenticata alla prima riorganizza
 
 Per questo la governance funziona meglio quando le sue decisioni vengono tradotte in qualcosa che i sistemi applicano da soli:
 
-- **le definizioni** diventano metriche in un semantic layer, calcolate in un solo punto e riusate da tutti gli strumenti;
+- **le definizioni** diventano metriche in un [semantic layer](/it/glossary/#semantic-layer), calcolate in un solo punto e riusate da tutti gli strumenti;
 - **le regole di qualità** diventano test nelle pipeline, che fermano o segnalano un dato prima che arrivi a un report;
 - **le regole di accesso** diventano policy configurate sulla piattaforma, non eccezioni concesse a mano;
-- **le regole di cambiamento** diventano contratti sui dati tra chi li produce e chi li usa, verificati automaticamente a ogni rilascio.
+- **le regole di cambiamento** diventano [contratti sui dati](/it/glossary/#data-contract) tra chi li produce e chi li usa, verificati automaticamente a ogni rilascio.
 
 È lo stesso principio che il data mesh chiama governance federata e automatizzata: le regole si decidono insieme, ma vengono applicate dalla piattaforma, non da una persona che controlla. Non serve adottare il data mesh per sfruttare l’idea. Basta chiedersi, per ogni decisione presa, dove verrà applicata.
 

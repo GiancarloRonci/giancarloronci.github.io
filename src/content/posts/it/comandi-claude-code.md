@@ -14,9 +14,9 @@ draft: false
 
 Claude Code si può usare per settimane scrivendo solo richieste in linguaggio naturale. Funziona, ma si lascia sul tavolo buona parte dello strumento. I comandi, quelli che iniziano con la barra e quelli che si lanciano dal terminale, servono a fare le cose che una richiesta non può fare: liberare il contesto, tornare indietro di tre modifiche, decidere cosa l’agente può fare senza chiedere, collegarlo ai sistemi con cui lavori.
 
-In questo articolo ho messo in fila i trenta che considero più utili, divisi per momento di lavoro. Non è l’elenco completo: digitando `/` in una sessione compare la lista di tutti i comandi disponibili, compresi quelli aggiunti da skill e plugin. È l’elenco di quelli che vale la pena conoscere.
+In questo articolo ho messo in fila i trenta che considero più utili, divisi per momento di lavoro. Non è l’elenco completo: digitando `/` in una sessione compare la lista di tutti i comandi disponibili, compresi quelli aggiunti da [skill](/it/glossary/#skill) e [plugin](/it/glossary/#plugin). È l’elenco di quelli che vale la pena conoscere.
 
-Se cerchi il racconto di come uso Claude Code su pipeline e data warehouse, l’ho scritto in un [articolo precedente](/it/posts/claude-code-data-engineering/). Qui l’obiettivo è più pratico: una mappa da tenere a portata di mano.
+Se cerchi il racconto di come uso Claude Code su [pipeline](/it/glossary/#pipeline) e [data warehouse](/it/glossary/#data-warehouse), l’ho scritto in un [articolo precedente](/it/posts/claude-code-data-engineering/). Qui l’obiettivo è più pratico: una mappa da tenere a portata di mano.
 
 ## Avviare e riprendere le sessioni
 
@@ -92,7 +92,7 @@ Claude Code da solo legge file e lancia comandi. Questo gruppo serve a collegarl
 
 Le **skill** sono probabilmente lo strumento più utile per un team. Ogni procedura che oggi sta in una pagina wiki, come si aggiunge un modello, come si fa un rilascio, come si scrive un test, può diventare una skill che Claude carica da solo quando la richiesta corrisponde, o che si invoca a mano con il suo nome. Il vantaggio rispetto alla wiki è che la skill viene usata.
 
-I server MCP sono il complemento: le skill dicono come lavorare, i server MCP danno accesso ai sistemi su cui lavorare. Nell’[articolo sul data engineering](/it/posts/claude-code-data-engineering/) ho descritto come collegarli a dbt e al data warehouse in sola lettura.
+I server [MCP](/it/glossary/#mcp) sono il complemento: le skill dicono come lavorare, i server MCP danno accesso ai sistemi su cui lavorare. Nell’[articolo sul data engineering](/it/posts/claude-code-data-engineering/) ho descritto come collegarli a [dbt](/it/glossary/#dbt) e al data warehouse in sola lettura.
 
 ## Rivedere e automatizzare
 

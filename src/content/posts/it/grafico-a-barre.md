@@ -122,7 +122,7 @@ Il **bullet chart** è stato proposto da Stephen Few come alternativa ai tachime
 
 ![Bullet chart per quattro regioni: per ognuna una barra sottile scura con il venduto, una tacca verticale per l’obiettivo e tre fasce grigie di sfondo per insufficiente, buono e ottimo. Nord e Isole superano l’obiettivo, Centro e Sud no](/assets/images/posts/grafico-a-barre/bullet-chart.svg)
 
-Gli elementi sono tre: la barra con il valore attuale, una tacca verticale per l’obiettivo e alcune fasce di sfondo, in toni di grigio, che indicano le soglie di valutazione. In un colpo d’occhio si vede se il valore ha superato l’obiettivo e in quale fascia di prestazione si trova. È uno dei modi più compatti per mettere in una dashboard direzionale più KPI con il loro target.
+Gli elementi sono tre: la barra con il valore attuale, una tacca verticale per l’obiettivo e alcune fasce di sfondo, in toni di grigio, che indicano le soglie di valutazione. In un colpo d’occhio si vede se il valore ha superato l’obiettivo e in quale fascia di prestazione si trova. È uno dei modi più compatti per mettere in una dashboard direzionale più [KPI](/it/glossary/#kpi) con il loro target.
 
 ### Pareto: chi conta davvero
 

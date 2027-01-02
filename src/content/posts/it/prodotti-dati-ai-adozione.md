@@ -12,7 +12,7 @@ updated: 2026-11-15
 draft: false
 ---
 
-Il modello di previsione della domanda era buono. Sui dati di test sbagliava in media del 9%, contro il 22% del metodo usato fino ad allora. Il team dati lo aveva costruito in quattro mesi, validato con cura e messo in produzione. Ogni mattina, alle sei, le previsioni per le due settimane successive arrivavano puntuali in una tabella del data warehouse e in una dashboard dedicata.
+Il modello di previsione della domanda era buono. Sui dati di test sbagliava in media del 9%, contro il 22% del metodo usato fino ad allora. Il team dati lo aveva costruito in quattro mesi, validato con cura e messo in produzione. Ogni mattina, alle sei, le previsioni per le due settimane successive arrivavano puntuali in una tabella del [data warehouse](/it/glossary/#data-warehouse) e in una dashboard dedicata.
 
 Sei mesi dopo, chi pianificava gli acquisti continuava a lavorare con il proprio foglio Excel. La dashboard veniva aperta un paio di volte a settimana, quasi sempre dalla stessa persona del team dati, per controllare che funzionasse.
 
@@ -75,7 +75,7 @@ Con l’AI, alle domande sul valore se ne aggiungono altre: su quali dati è sta
 Funziona meglio trattarle come requisiti, alla pari delle funzionalità. Prima di iniziare lo sviluppo, per ogni prodotto AI servono risposte scritte ad alcune domande:
 
 1. **Quali dati usa, e possiamo usarli per questo scopo?** Dati personali, dati di terzi, dati sensibili: ognuno ha regole proprie.
-2. **Quanto pesa un errore?** Un suggerimento sbagliato sulle quantità da ordinare costa qualche spreco; una decisione sbagliata su un cliente o su un dipendente può costare molto di più. L’AI Act europeo segue la stessa logica e classifica i sistemi in base al livello di rischio.
+2. **Quanto pesa un errore?** Un suggerimento sbagliato sulle quantità da ordinare costa qualche spreco; una decisione sbagliata su un cliente o su un dipendente può costare molto di più. L’[AI Act](/it/glossary/#ai-act) europeo segue la stessa logica e classifica i sistemi in base al livello di rischio.
 3. **Chi decide alla fine?** Il livello di supervisione umana va proporzionato al rischio: per alcune decisioni basta un controllo a campione, per altre serve una persona che approva ogni caso.
 4. **Come ci accorgiamo che sta peggiorando?** I modelli si degradano quando il mondo cambia. Servono soglie e allarmi sulle prestazioni, e un responsabile che li riceve.
 5. **Chi ne risponde?** Una persona di business, non solo il team tecnico, come per qualsiasi altro [dato che conta](/it/posts/data-governance-chi-decide/).
@@ -84,7 +84,7 @@ Fatte all’inizio, queste domande rallentano poco e spesso migliorano il prodot
 
 ## La piattaforma come fondamenta, non come obiettivo
 
-Piattaforme dati moderne, strumenti di BI, ambienti per il machine learning: senza fondamenta solide, ogni prodotto ricostruisce da zero l’accesso ai dati, la loro pulizia e le definizioni delle metriche. Ma la piattaforma non è il risultato. È ciò che rende il secondo prodotto più veloce del primo, e il decimo più veloce del secondo.
+Piattaforme dati moderne, strumenti di BI, ambienti per il [machine learning](/it/glossary/#machine-learning): senza fondamenta solide, ogni prodotto ricostruisce da zero l’accesso ai dati, la loro pulizia e le definizioni delle metriche. Ma la piattaforma non è il risultato. È ciò che rende il secondo prodotto più veloce del primo, e il decimo più veloce del secondo.
 
 Un buon criterio è chiedere a ogni prodotto di lasciare la piattaforma un po’ migliore di come l’ha trovata: una sorgente dati in più, integrata e controllata; una metrica [definita una volta](/it/posts/definire-una-metrica/) e resa riusabile; un componente che il prossimo team non dovrà riscrivere. Così la modernizzazione avanza insieme ai casi d’uso, e ogni investimento sulla piattaforma ha un utente che lo giustifica.
 
