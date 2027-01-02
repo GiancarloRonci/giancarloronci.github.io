@@ -50,8 +50,11 @@ L'impaginazione è negli stili `@media print` in fondo a `src/styles/global.css`
 
 Le voci della pagina Glossario (`/glossary/`, `/it/glossary/`) stanno in `src/data/glossary.ts`, con i testi nelle
 due lingue uno accanto all'altro. Ogni voce indica gli articoli in cui approfondire (`posts`, con la loro
-`translationKey`) e le voci collegate (`related`). L'ordine alfabetico è automatico; un collegamento sbagliato
+`translationKey` o, se manca, il nome del file) e le voci collegate (`related`). L'ordine alfabetico è automatico; un collegamento sbagliato
 ferma la build.
+
+Negli articoli una voce si collega con il suo `id`, alla prima comparsa del termine: `[dbt](/it/glossary/#dbt)` in
+italiano, `[dbt](/glossary/#dbt)` in inglese. Un `id` già pubblicato non va cambiato, o i link si rompono.
 
 ### Nuovo articolo
 

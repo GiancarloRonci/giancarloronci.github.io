@@ -8,7 +8,6 @@ import { getPostByKey, getPostUrl } from '../lib/posts';
 
 const lang = getLang(Astro.currentLocale);
 const t = useTranslations(lang);
-const project = await getPostByKey('telecom-ai-network-assurance', lang);
 
 const ids = new Set(GLOSSARY.map((entry) => entry.id));
 if (ids.size !== GLOSSARY.length) throw new Error('Glossario: due voci hanno lo stesso id.');
@@ -37,10 +36,7 @@ const byLetter = [
 
 <ProfileLayout title={t.glossary.title} description={t.glossary.description}>
   <h1>{t.glossary.title}</h1>
-  <p>
-    {t.glossary.intro(entries.length)}{' '}
-    <a href={getPostUrl(project)}>{project.data.title}</a>.
-  </p>
+  <p>{t.glossary.intro(entries.length)}</p>
   <nav class="glossary-index" aria-label={t.glossary.index}>
     <ul>
       {byLetter.map(([letter]) => (

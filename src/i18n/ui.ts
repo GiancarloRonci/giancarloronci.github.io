@@ -40,9 +40,9 @@ export const UI = {
     },
     glossary: {
       title: 'Glossario',
-      description: 'I termini di AIOps, agenti AI e reti di telecomunicazioni usati negli articoli, spiegati in poche righe.',
+      description: 'I termini di data management, Business Intelligence, AI e AIOps usati negli articoli del blog, spiegati in poche righe.',
       intro: (total: number) =>
-        `${total} termini spiegati in poche righe, con il link all’articolo in cui approfondirli. Per ora il glossario copre la serie`,
+        `${total} termini usati negli articoli del blog, spiegati in poche righe e con il link a dove approfondirli.`,
       index: 'Indice alfabetico',
       readMore: 'Approfondisci',
       related: 'Vedi anche',
@@ -93,9 +93,9 @@ export const UI = {
     },
     glossary: {
       title: 'Glossary',
-      description: 'The AIOps, AI agent and telecom network terms used in the articles, explained in a few lines.',
+      description: 'The data management, Business Intelligence, AI and AIOps terms used in the blog articles, explained in a few lines.',
       intro: (total: number) =>
-        `${total} terms explained in a few lines, each with a link to the article that covers it in depth. For now the glossary covers the series`,
+        `${total} terms used in the blog articles, explained in a few lines, each with a link to where it is covered in depth.`,
       index: 'Alphabetical index',
       readMore: 'Read more',
       related: 'See also',
