@@ -54,16 +54,36 @@ The article follows the same order: first we learn to recognise a single cell th
 
 A concert fills the cells around the stadium, and a public holiday empties those around the offices. These are real anomalies, but nobody has anything to repair. Detection only says “I was not expecting this”. Establishing whether it is a problem, and why, is the job of the stages that follow.
 
-## The sum that decides everything
+## Why one error in a thousand is already too many
 
-Before the methods, a calculation. With 10,000 cells and a measurement every 5 minutes, a single indicator takes 2.88 million checks a day.
+Imagine a method that, faced with a normal measurement, is wrong once in a thousand times. It sounds excellent. To find out whether it really is, we have to ask **how many times a day we will use it**.
 
-A method that is wrong once in a thousand times sounds excellent. Here it produces **2,880 false alarms a day**, two a minute. With 50 indicators there would be 144,000.
+Let’s do the sum for a single indicator, throughput:
 
-Two choices follow:
+| Step | Calculation | Result |
+| --- | --- | --- |
+| Measurements a day from one cell | one every 5 minutes, for 24 hours | 288 |
+| Measurements a day from the whole network | 288 × 10,000 cells | 2,880,000 |
+| Errors a day | one in every thousand measurements | **2,880** |
 
-- **Watch few indicators.** In this project there are six per cell, chosen among those a user notices or that help to interpret them. The others remain available for the investigation.
-- **Do not treat every anomaly as an alarm.** A strange value is a clue. It becomes an alert only if it lasts, if it is relevant and if it is not alone.
+That is 2,880 false alarms a day, two a minute, even on a day when nothing breaks. The method has not got worse: we are simply asking it the same question almost three million times.
+
+### Real faults get lost in the pile
+
+Now let’s add a fault like Thursday’s, and suppose it lasts two hours. The 14 cells produce 24 measurements each: that makes 336 correct alerts, if the method recognises them all.
+
+So whoever looks at the day’s list finds 336 true alerts among 2,880 false ones. **Only one in ten is well founded**, even though the method has missed nothing. After a few days like that people stop looking, and at that point even the correct alarms are no use.
+
+The reason is that faults are rare. When almost all the measurements are normal, even a small percentage of errors on the normal ones easily outnumbers the few real cases.
+
+### What we take from this
+
+Making the method more precise helps, but it is not enough on its own. Two choices change the result:
+
+- **Ask fewer questions.** Every extra indicator adds another 2,880 errors a day: with 50 there would be 144,000. In this project we watch six per cell, chosen among those a user notices or that help to interpret them. The others remain available for the investigation.
+- **Ask for more than one piece of evidence.** A single strange value is a clue, not an alarm. It becomes an alert only if it lasts over time, if the deviation is large enough to matter and if it involves several cells together. A random error is unlikely to pass all three checks, while a real fault usually does.
+
+The rest of the article builds these checks, one at a time.
 
 ## From the threshold to the expected value
 

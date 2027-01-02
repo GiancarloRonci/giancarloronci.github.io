@@ -54,16 +54,36 @@ L’articolo segue lo stesso ordine: prima impariamo a riconoscere la singola ce
 
 Un concerto riempie le celle intorno allo stadio, e una festività svuota quelle degli uffici. Sono anomalie vere, ma nessuno deve riparare nulla. Il rilevamento dice soltanto “questo non me lo aspettavo”. Stabilire se sia un problema, e perché, è il lavoro delle fasi successive.
 
-## Il conto che decide tutto
+## Perché un errore su mille è già troppo
 
-Prima dei metodi, un calcolo. Con 10.000 celle e una misura ogni 5 minuti, un solo indicatore richiede 2,88 milioni di controlli al giorno.
+Immaginiamo un metodo che, davanti a una misura normale, sbaglia una volta su mille. Sembra eccellente. Per capire se lo è davvero bisogna chiedersi **quante volte al giorno lo useremo**.
 
-Un metodo che sbaglia una volta su mille sembra ottimo. Qui produce **2.880 falsi allarmi al giorno**, due al minuto. Con 50 indicatori sarebbero 144.000.
+Facciamo il conto per un solo indicatore, la velocità:
 
-Ne seguono due scelte:
+| Passo | Calcolo | Risultato |
+| --- | --- | --- |
+| Misure al giorno di una cella | una ogni 5 minuti, per 24 ore | 288 |
+| Misure al giorno di tutta la rete | 288 × 10.000 celle | 2.880.000 |
+| Errori al giorno | uno ogni mille misure | **2.880** |
 
-- **Sorvegliare pochi indicatori.** Nel progetto sono sei per cella, scelti tra quelli che un utente percepisce o che servono a interpretarli. Gli altri restano disponibili per l’indagine.
-- **Non trattare ogni anomalia come un allarme.** Un valore strano è un indizio. Diventa una segnalazione solo se dura, se è rilevante e se non è solo.
+Sono 2.880 falsi allarmi al giorno, due al minuto, anche in una giornata in cui non si rompe nulla. Il metodo non è peggiorato: è che gli facciamo la stessa domanda quasi tre milioni di volte.
+
+### I guasti veri si perdono nel mucchio
+
+Aggiungiamo ora un guasto come quello di giovedì, e supponiamo che duri due ore. Le 14 celle producono 24 misure ciascuna: sono 336 segnalazioni giuste, se il metodo le riconosce tutte.
+
+Chi guarda l’elenco della giornata trova quindi 336 segnalazioni vere in mezzo a 2.880 false. **Solo una su dieci è fondata**, anche se il metodo non ha mancato nulla. Dopo qualche giorno così, le persone smettono di guardare, e a quel punto anche gli allarmi giusti non servono più.
+
+Il motivo è che i guasti sono rari. Quando quasi tutte le misure sono normali, anche una piccola percentuale di errori su quelle normali supera facilmente i pochi casi veri.
+
+### Che cosa ne ricaviamo
+
+Rendere il metodo più preciso aiuta, ma da solo non basta. Le scelte che cambiano il risultato sono due:
+
+- **Fare meno domande.** Ogni indicatore in più aggiunge altri 2.880 errori al giorno: con 50 sarebbero 144.000. Nel progetto ne sorvegliamo sei per cella, scelti tra quelli che un utente percepisce o che servono a interpretarli. Gli altri restano disponibili per l’indagine.
+- **Chiedere più di una prova.** Un singolo valore strano è un indizio, non un allarme. Diventa una segnalazione solo se dura nel tempo, se lo scostamento è grande abbastanza da contare e se riguarda più celle insieme. Un errore casuale difficilmente supera tutti e tre i controlli, mentre un guasto vero di solito sì.
+
+Il resto dell’articolo costruisce questi controlli, uno alla volta.
 
 ## Dalla soglia al valore atteso
 
