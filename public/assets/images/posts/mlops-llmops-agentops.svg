@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <!-- Copertina: un agente dentro uno schermo di controllo, con un tracciato simile a un battito e tre indicatori -->
+  <defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6f7f8"/><stop offset="1" stop-color="#e7f1f4"/></linearGradient></defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <g fill="#2f7f93" opacity="0.10"><circle cx="1040" cy="40" r="3"/><circle cx="1080" cy="40" r="3"/><circle cx="1120" cy="40" r="3"/></g>
+  <path d="M540 500 H 660 L 680 566 H 520 Z" fill="#9cc6d1"/><rect x="440" y="560" width="320" height="18" rx="9" fill="#9cc6d1"/>
+  <rect x="180" y="70" width="840" height="440" rx="26" fill="#1f5a68"/><rect x="204" y="94" width="792" height="392" rx="12" fill="#ffffff"/>
+  <path d="M500 168 V 140" stroke="#2f7f93" stroke-width="10" stroke-linecap="round"/><circle cx="500" cy="132" r="12" fill="#e0a94a"/>
+  <rect x="410" y="166" width="180" height="136" rx="30" fill="#2f7f93"/><circle cx="463" cy="226" r="17" fill="#ffffff"/><circle cx="537" cy="226" r="17" fill="#ffffff"/><path d="M470 268 H 530" stroke="#ffffff" stroke-width="9" stroke-linecap="round"/>
+  <rect x="812" y="170" width="150" height="16" rx="8" fill="#e7f1f4"/><rect x="812" y="170" width="126" height="16" rx="8" fill="#3a8ea3"/><rect x="812" y="215" width="150" height="16" rx="8" fill="#e7f1f4"/><rect x="812" y="215" width="102" height="16" rx="8" fill="#3a8ea3"/><rect x="812" y="260" width="150" height="16" rx="8" fill="#e7f1f4"/><rect x="812" y="260" width="48" height="16" rx="8" fill="#e0a94a"/>
+  <path d="M236 404 H 372 L 394 376 L 418 438 L 446 346 L 472 420 L 486 404 H 628 L 650 376 L 674 438 L 702 346 L 728 420 L 742 404 H 964" fill="none" stroke="#3a8ea3" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="702" cy="346" r="17" fill="#e0a94a" stroke="#ffffff" stroke-width="6"/>
+</svg>

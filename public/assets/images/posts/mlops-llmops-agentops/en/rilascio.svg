@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 380" width="800" height="380" font-family="'Segoe UI', Helvetica, Arial, sans-serif">
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#1f5a68"/></marker><marker id="b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#b9791a"/></marker></defs>
+  <rect width="800" height="380" rx="8" fill="#ffffff"/>
+  <text x="30" y="40" font-size="17" font-weight="600" fill="#1f2d33">From a change to live operation</text>
+  <text x="30" y="63" font-size="14" fill="#56636b">At each stage the test becomes more realistic, and so does the risk.</text>
+  <text x="89" y="118" font-size="13" fill="#56636b" text-anchor="middle">risk to the network</text>
+  <g font-size="13" fill="#56636b" text-anchor="middle"><text x="243" y="118">none</text><text x="397" y="118">none</text><text x="551" y="118">low</text><text x="705" y="118">full</text></g>
+  <g fill="#e0a94a"><rect x="178" y="130" width="130" height="2"/><rect x="332" y="130" width="130" height="2"/><rect x="486" y="126" width="130" height="8" rx="4"/><rect x="640" y="124" width="130" height="16" rx="6"/></g>
+  <g stroke="#1f5a68" stroke-width="2.5" fill="none"><path d="M156 194 H 175" marker-end="url(#a)"/><path d="M310 194 H 329" marker-end="url(#a)"/><path d="M464 194 H 483" marker-end="url(#a)"/><path d="M618 194 H 637" marker-end="url(#a)"/></g>
+  <path d="M705 230 V 292 H 243 V 236" stroke="#b9791a" stroke-width="2.5" fill="none" marker-end="url(#b)"/>
+  <text x="474" y="318" font-size="13.5" fill="#b9791a" text-anchor="middle">every error found in live operation becomes a new test</text>
+  <rect x="24" y="160" width="130" height="68" rx="10" fill="#ffffff" stroke="#1f5a68" stroke-width="2"/><text x="89" y="190" font-size="15" font-weight="600" fill="#1f2d33" text-anchor="middle">Change</text><text x="89" y="210" font-size="12.5" fill="#1f2d33" text-anchor="middle">a new recipe</text>
+  <rect x="178" y="160" width="130" height="68" rx="10" fill="#e7f1f4"/><text x="243" y="190" font-size="15" font-weight="600" fill="#1f2d33" text-anchor="middle">Past</text><text x="243" y="210" font-size="12.5" fill="#1f2d33" text-anchor="middle">solved incidents</text>
+  <rect x="332" y="160" width="130" height="68" rx="10" fill="#9cc6d1"/><text x="397" y="190" font-size="15" font-weight="600" fill="#1f2d33" text-anchor="middle">Shadow</text><text x="397" y="210" font-size="12.5" fill="#1f2d33" text-anchor="middle">nobody sees it</text>
+  <rect x="486" y="160" width="130" height="68" rx="10" fill="#2f7f93"/><text x="551" y="190" font-size="15" font-weight="600" fill="#ffffff" text-anchor="middle">A share</text><text x="551" y="210" font-size="12.5" fill="#ffffff" text-anchor="middle">a single area</text>
+  <rect x="640" y="160" width="130" height="68" rx="10" fill="#1f5a68"/><text x="705" y="190" font-size="15" font-weight="600" fill="#ffffff" text-anchor="middle">Everyone</text><text x="705" y="210" font-size="12.5" fill="#ffffff" text-anchor="middle">old one stands by</text>
+</svg>
