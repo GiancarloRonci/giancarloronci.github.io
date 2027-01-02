@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <!-- Copertina: una serie temporale segue ogni giorno la stessa fascia attesa; l'ultimo giorno esce dalla fascia
+       pur restando sopra la soglia fissa tratteggiata -->
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f6f7f8"/>
+      <stop offset="1" stop-color="#e7f1f4"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="630" fill="url(#bg)"/>
+
+  <g fill="#2f7f93" opacity="0.10">
+    <circle cx="1040" cy="40" r="3"/><circle cx="1080" cy="40" r="3"/><circle cx="1120" cy="40" r="3"/>
+  </g>
+
+  <rect x="120" y="80" width="960" height="470" rx="18" fill="#ffffff" stroke="#1f5a68" stroke-width="5"/>
+
+  <!-- separazione tra i giorni -->
+  <g stroke="#c9d3d8" stroke-width="3" stroke-dasharray="2 10" stroke-linecap="round">
+    <path d="M420 110 V 520 M720 110 V 520"/>
+  </g>
+
+  <!-- fascia attesa -->
+  <path d="M150 210 C 240 210, 250 330, 300 330 C 350 330, 360 210, 450 210 C 540 210, 550 330, 600 330 C 650 330, 660 210, 750 210 C 840 210, 850 330, 900 330 C 950 330, 960 210, 1050 210"
+        stroke="#9cc6d1" stroke-opacity="0.55" stroke-width="74" fill="none" stroke-linejoin="round"/>
+
+  <!-- valori osservati -->
+  <path d="M150 214 C 240 204, 250 336, 300 326 C 350 334, 360 204, 450 214 C 540 206, 550 322, 600 334 C 650 326, 660 216, 750 208 C 815 208, 830 262, 850 296"
+        stroke="#1f5a68" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M850 296 C 860 380, 868 428, 888 432 C 920 438, 940 424, 958 398 C 976 360, 984 250, 1050 214"
+        stroke="#e0a94a" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- soglia fissa, mai superata -->
+  <path d="M150 498 H 1050" stroke="#3a8ea3" stroke-width="5" stroke-dasharray="16 14" stroke-linecap="round"/>
+
+  <!-- anomalia -->
+  <circle cx="902" cy="430" r="44" fill="none" stroke="#e0a94a" stroke-width="6"/>
+  <circle cx="902" cy="433" r="10" fill="#e0a94a"/>
+</svg>
