@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 400" width="800" height="400" font-family="'Segoe UI', Helvetica, Arial, sans-serif">
+  <!-- What would have happened without the problem? -->
+  <rect width="800" height="400" rx="8" fill="#ffffff"/>
+  <text x="30" y="40" font-size="17" font-weight="600" fill="#1f2d33">What would have happened without the problem?</text>
+  <text x="30" y="63" font-size="14" fill="#56636b">Average throughput per user, Mbit/s. Example values.</text>
+  <g stroke="#e3e8ea" stroke-width="1.5"><path d="M90 240 H 618"/><path d="M90 150 H 618"/></g><path d="M90 330 H 618" stroke="#9aa6ad" stroke-width="1.5"/>
+  <g font-size="13" fill="#56636b"><g text-anchor="end"><text x="80" y="334">0</text><text x="80" y="244">10</text><text x="80" y="154">20</text></g><g text-anchor="middle"><text x="90" y="352">5:20 pm</text><text x="222" y="352">5:50 pm</text><text x="354" y="352">6:20 pm</text><text x="486.00000000000006" y="352">6:50 pm</text><text x="618" y="352">7:20 pm</text></g></g>
+  <path d="M354 92 V 330" stroke="#9aa6ad" stroke-width="2" stroke-dasharray="3 6"/>
+  <path d="M90 112 L134 114 L178 112 L222 114 L266 113 L310 113 L354 116 L398 122 L442 124 L486 122 L530 124 L574 123 L618 123" fill="none" stroke="#2f7f93" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M354 119 L398 124 L442 127 L486 125 L530 127 L574 125 L618 126" fill="none" stroke="#b9791a" stroke-width="3" stroke-dasharray="7 6"/>
+  <path d="M90 114 L134 117 L178 115 L222 117 L266 115 L310 116 L354 119 L398 228 L442 230 L486 228 L530 231 L574 229 L618 229" fill="none" stroke="#e0a94a" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M508.00000000000006 133.70000000000002 V 221.2 M502.00000000000006 140.70000000000002 L 508.00000000000006 133.70000000000002 L 514 140.70000000000002 M502.00000000000006 214.2 L 508.00000000000006 221.2 L 514 214.2" fill="none" stroke="#1f2d33" stroke-width="2"/>
+  <text x="520" y="183.45" font-size="17" font-weight="600" fill="#1f2d33">−11.5</text>
+  <g font-size="14" font-weight="600"><text x="628" y="117" fill="#2f7f93">node B (comparison)</text><text x="628" y="142.70000000000002" fill="#8f5c10">node A, estimated</text><text x="628" y="234.2" fill="#8f5c10">node A</text></g>
+</svg>
