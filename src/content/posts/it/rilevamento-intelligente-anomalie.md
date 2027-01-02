@@ -19,15 +19,40 @@ Non si può rispondere. Se quella cella, a quell’ora, viaggia di solito a 12, 
 
 Giovedì, alle 18:20, 14 celle dimezzano la loro velocità e nessun allarme critico scatta, perché il valore resta sopra la soglia fissata per tutte. In questo articolo vediamo come accorgersene comunque, in pochi minuti e senza sommergere di segnalazioni chi lavora nel centro operativo. I dati sono quelli preparati nell’[articolo precedente](/it/posts/dati-telecom-osservabilita/).
 
-## Tre modi di essere anomali
+## Che cosa rende strano un dato: il valore, il momento o l’insieme
 
-- **Puntuale**: un singolo valore fuori scala, come una latenza di dieci secondi. È strano in qualunque momento.
-- **Contestuale**: un valore possibile, ma non lì e non allora. Gli 11 Mbit/s di prima.
-- **Collettiva**: valori accettabili uno per uno, che insieme non lo sono. Per esempio, una velocità identica per tre ore, oppure 14 celle che calano nello stesso istante.
+Un’anomalia è un dato che si allontana da ciò che ci aspettavamo. Può farlo in tre modi, e vale la pena distinguerli, perché ognuno richiede un controllo diverso.
 
-Le soglie fisse vedono bene solo il primo tipo. Il nostro guasto appartiene agli altri due: ogni cella ha un’anomalia contestuale, e il gruppo ne forma una collettiva.
+### È strano il valore: anomalia puntuale
 
-Una distinzione va tenuta a mente per tutto l’articolo: **anomalo non significa guasto**. Un concerto riempie le celle intorno allo stadio, e una festività svuota quelle degli uffici. Il rilevamento dice “questo non me lo aspettavo”. Stabilire se sia un problema, e perché, è il lavoro delle fasi successive.
+La latenza di una cella, di solito intorno a 30 millisecondi, segna 10 secondi. Non serve sapere che ora è, né di quale cella si tratta: un valore così non va bene mai.
+
+**Come si riconosce:** basta guardare il singolo valore. Una soglia fissa è sufficiente.
+
+### È strano il momento: anomalia contestuale
+
+La cella dell’inizio trasmette a 11 Mbit/s. È un valore possibile, che in un’altra cella o a un’altra ora sarebbe normale. Ma questa, il giovedì alle 18:20, viaggia di solito a 23. A essere strano non è il numero: è trovarlo lì, a quell’ora.
+
+**Come si riconosce:** bisogna confrontare il valore con quelli della stessa cella in momenti simili. Una soglia uguale per tutte non può farlo.
+
+### È strano l’insieme: anomalia collettiva
+
+Qui i dati, presi uno per uno, non direbbero molto. È il loro insieme a non tornare. Succede in due forme:
+
+- **nel tempo**: una cella segna esattamente 18,4 Mbit/s per tre ore. Il valore è buono, ma una misura reale oscilla sempre un po’. Probabilmente si è bloccato il contatore;
+- **tra celle diverse**: una cella che rallenta può avere mille ragioni. Se rallentano in 14, nello stesso momento e nella stessa zona, una coincidenza è poco credibile.
+
+**Come si riconosce:** bisogna guardare più misure insieme, di una cella nel tempo o di molte celle nello stesso istante.
+
+### E il guasto di giovedì?
+
+È di due tipi contemporaneamente. Ognuna delle 14 celle ha un’anomalia **contestuale**: è lenta rispetto al proprio solito. Tutte insieme ne formano una **collettiva**: hanno rallentato nello stesso momento. Nessuna ha un valore impossibile, e per questo le soglie fisse tacciono.
+
+L’articolo segue lo stesso ordine: prima impariamo a riconoscere la singola cella fuori dal suo solito, poi usiamo il gruppo per scartare i falsi allarmi.
+
+### Strano non vuol dire guasto
+
+Un concerto riempie le celle intorno allo stadio, e una festività svuota quelle degli uffici. Sono anomalie vere, ma nessuno deve riparare nulla. Il rilevamento dice soltanto “questo non me lo aspettavo”. Stabilire se sia un problema, e perché, è il lavoro delle fasi successive.
 
 ## Il conto che decide tutto
 

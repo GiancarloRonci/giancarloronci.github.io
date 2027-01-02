@@ -19,15 +19,40 @@ There is no way to answer. If that cell, at that hour, usually runs at 12, it is
 
 On Thursday, at 6:20 pm, 14 cells halve their throughput and no critical alarm goes off, because the value stays above the threshold set for all of them. In this article we look at how to notice anyway, within minutes and without flooding the people in the operations centre with alerts. The data is what we prepared in the [previous article](/posts/telecom-data-observability/).
 
-## Three ways of being anomalous
+## What makes data strange: the value, the moment or the whole
 
-- **Point**: a single value off the scale, such as a latency of ten seconds. It is strange at any time.
-- **Contextual**: a possible value, but not there and not then. The 11 Mbit/s from before.
-- **Collective**: values that are acceptable one by one, but not together. For example, identical throughput for three hours, or 14 cells dropping at the same instant.
+An anomaly is data that departs from what we expected. It can do so in three ways, and they are worth telling apart, because each one calls for a different check.
 
-Fixed thresholds see only the first type well. Our fault belongs to the other two: each cell has a contextual anomaly, and the group forms a collective one.
+### The value is strange: point anomaly
 
-One distinction should be kept in mind throughout: **anomalous does not mean faulty**. A concert fills the cells around the stadium, and a public holiday empties those around the offices. Detection says “I was not expecting this”. Establishing whether it is a problem, and why, is the job of the stages that follow.
+A cell’s latency, usually around 30 milliseconds, reads 10 seconds. There is no need to know what time it is, or which cell it is: a value like that is never right.
+
+**How to recognise it:** looking at the single value is enough. A fixed threshold will do.
+
+### The moment is strange: contextual anomaly
+
+The cell from the opening is transmitting at 11 Mbit/s. It is a possible value, which in another cell or at another hour would be normal. But this one, on a Thursday at 6:20 pm, usually runs at 23. What is strange is not the number: it is finding it there, at that hour.
+
+**How to recognise it:** the value has to be compared with those of the same cell at similar moments. A threshold that is the same for all cells cannot do that.
+
+### The whole is strange: collective anomaly
+
+Here the data, taken piece by piece, would not say much. It is the whole that does not add up. This happens in two forms:
+
+- **over time**: a cell reads exactly 18.4 Mbit/s for three hours. The value is good, but a real measurement always swings a little. The counter has probably got stuck;
+- **across cells**: one cell slowing down can have a thousand reasons. If 14 slow down, at the same moment and in the same area, a coincidence is hard to believe.
+
+**How to recognise it:** several measurements have to be looked at together, from one cell over time or from many cells at the same instant.
+
+### And Thursday’s fault?
+
+It is of two types at once. Each of the 14 cells has a **contextual** anomaly: it is slow compared with its own usual level. Together they form a **collective** one: they slowed down at the same moment. None of them has an impossible value, which is why the fixed thresholds stay silent.
+
+The article follows the same order: first we learn to recognise a single cell that departs from its usual level, then we use the group to discard false alarms.
+
+### Strange does not mean faulty
+
+A concert fills the cells around the stadium, and a public holiday empties those around the offices. These are real anomalies, but nobody has anything to repair. Detection only says “I was not expecting this”. Establishing whether it is a problem, and why, is the job of the stages that follow.
 
 ## The sum that decides everything
 
