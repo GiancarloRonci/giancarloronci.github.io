@@ -15,7 +15,7 @@ draft: false
 
 L’incidente di giovedì, ore 18:20, era un caso gentile: 14 celle, un nodo, una causa, tutti i dati al loro posto.
 
-Immaginiamo un’altra sera. Si guasta un router regionale. Le celle ferme sono 1.200, gli allarmi migliaia. Una parte delle misure non arriva, perché viaggiava proprio su quel router. E il modello linguistico risponde a fatica, perché il collegamento verso Internet è sovraccarico.
+Immaginiamo un’altra sera. Si guasta un router regionale. Le celle ferme sono 1.200, gli allarmi migliaia. Una parte delle misure non arriva, perché viaggiava proprio su quel router. E il [modello linguistico](/it/glossary/#llm) risponde a fatica, perché il collegamento verso Internet è sovraccarico.
 
 È la sera in cui il sistema serve di più, ed è quella in cui ha più motivi per non funzionare.
 
@@ -40,7 +40,7 @@ Conviene sapere che cosa lo fa esplodere. Raddoppiare le celle raddoppia i dati.
 
 ## Il caso peggiore: 86 indagini insieme
 
-Torniamo al router guasto. Nella nostra rete serve 86 nodi di aggregazione. Se ogni nodo diventa un incidente, partono 86 indagini nello stesso momento.
+Torniamo al router guasto. Nella nostra rete serve 86 [nodi di aggregazione](/it/glossary/#aggregation-node). Se ogni nodo diventa un incidente, partono 86 indagini nello stesso momento.
 
 Supponiamo di poterne eseguire 5 in parallelo, da 10 minuti ciascuna. Facciamo il conto:
 
@@ -53,7 +53,7 @@ La reazione istintiva è aumentare la capacità. Ma 86 indagini in parallelo, co
 
 La soluzione giusta è **fare meno lavoro**:
 
-1. **Raggruppare più in alto.** La correlazione risale la topologia: 86 nodi lenti con un router in comune sono un incidente, non 86. È il motivo per cui il [quinto articolo](/it/posts/correlazione-eventi-root-cause-analysis/) viene prima degli agenti.
+1. **Raggruppare più in alto.** La correlazione risale la [topologia](/it/glossary/#topology): 86 nodi lenti con un router in comune sono un incidente, non 86. È il motivo per cui il [quinto articolo](/it/posts/correlazione-eventi-root-cause-analysis/) viene prima degli agenti.
 2. **Aspettare un momento.** Se in 5 minuti si aprono più di 20 incidenti, il sistema entra in **modalità tempesta**: sospende le indagini singole e cerca prima un elemento comune.
 3. **Dare una precedenza.** Ciò che resta in coda si ordina per clienti coinvolti, non per ora di arrivo.
 4. **Lasciar scadere.** Un’indagine in attesa da 30 minuti descrive una rete che non c’è più. Si chiude o si rifà, non si esegue in ritardo.
@@ -150,7 +150,7 @@ Funziona solo se la parte fissa, cioè istruzioni e strumenti, sta all’inizio 
 ### I costi che si dimenticano
 
 - **Le prove.** Quaranta incidenti, ripetuti 5 volte, sono 200 indagini: 300 dollari senza cache **a ogni cambio di ricetta**, quanto 5 giorni di esercizio.
-- **Il lavoro in ombra**, che raddoppia la spesa finché dura.
+- **Il [lavoro in ombra](/it/glossary/#shadow-running)**, che raddoppia la spesa finché dura.
 - **Tutto il resto.** Server, archivi, licenze, e soprattutto le persone che tengono in piedi il sistema. In un progetto così mi aspetto che il modello linguistico sia una voce minore. È però l’unica che può decuplicare in una notte.
 
 ### I limiti di spesa

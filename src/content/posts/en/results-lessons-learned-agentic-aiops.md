@@ -72,7 +72,7 @@ With 40 investigations a day and a labour cost of 50 euros an hour, again as ass
 | Hours per month | 250 | 520 |
 | Value per month | 12,500 euros | 26,000 euros |
 
-On the other side are the costs. The language model counts for little, as we saw in the [ninth article](/posts/aiops-production-readiness/):
+On the other side are the costs. The [language model](/glossary/#llm) counts for little, as we saw in the [ninth article](/posts/aiops-production-readiness/):
 
 | Monthly cost | Assumption |
 | --- | --- |
@@ -145,7 +145,7 @@ The fourth point is the hardest, because it forces us to accept the possibility 
 
 ## What I learned
 
-**The agents are the small part.** Ten articles, and only one is entirely about agents. Identities, topology, times, procedures: that is where it is decided whether the investigation succeeds. A better model does not repair a wrong map.
+**The agents are the small part.** Ten articles, and only one is entirely about agents. Identities, [topology](/glossary/#topology), times, procedures: that is where it is decided whether the investigation succeeds. A better model does not repair a wrong map.
 
 **Comparing is worth more than reasoning.** Thursday’s decisive evidence is not a brilliant deduction. It is that the cells on node B were fine. A good comparison costs one query.
 

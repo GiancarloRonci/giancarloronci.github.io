@@ -24,7 +24,7 @@ In this article we look at how to teach both to a system. We start from the anom
 
 ## First of all, remove the noise
 
-One fault makes many devices speak at once. If an aggregation node went down, each of its 14 cells could report that it is unreachable, that it has lost synchronisation and that it is no longer carrying data. That makes 42 alarms, plus those of the node, for a single fault.
+One fault makes many devices speak at once. If an [aggregation node](/glossary/#aggregation-node) went down, each of its 14 cells could report that it is unreachable, that it has lost synchronisation and that it is no longer carrying data. That makes 42 alarms, plus those of the node, for a single fault.
 
 Three clean-ups shorten the list before any reasoning starts:
 
@@ -32,7 +32,7 @@ Three clean-ups shorten the list before any reasoning starts:
 - **Cascades.** If the node is down, its cells’ alarms are consequences. They are linked to the node’s alarm.
 - **Planned maintenance.** A device stopped for work is an expected anomaly.
 
-The rule is **link, do not delete**. An alarm hidden by mistake is a lost clue, while a linked one can always be reopened. TM Forum’s alarm model points the same way: it has a field for correlated alarms, one for the “parent” alarm, one that says whether the alarm is the root cause and one for planned work.
+The rule is **link, do not delete**. An alarm hidden by mistake is a lost clue, while a linked one can always be reopened. [TM Forum](/glossary/#tm-forum)’s alarm model points the same way: it has a field for correlated alarms, one for the “parent” alarm, one that says whether the alarm is the root cause and one for planned work.
 
 ## When two signals are the same problem
 
@@ -73,7 +73,7 @@ A cause often has a cause of its own. Why was the limit wrong? Perhaps a typing 
 
 ## Step one: where to look
 
-Topology narrows the field. [Two articles ago](/posts/telecom-data-observability/) we saw the query that finds the elements shared by the slow cells. Here we have to choose among those it found.
+[Topology](/glossary/#topology) narrows the field. [Two articles ago](/posts/telecom-data-observability/) we saw the query that finds the elements shared by the slow cells. Here we have to choose among those it found.
 
 ![A regional router serves two aggregation nodes. Under node A all the cells are slow, under node B they are all healthy. If the fault were in the router, node B’s cells would be slow too](/assets/images/posts/correlazione-eventi-root-cause-analysis/en/punto-comune.svg)
 
@@ -212,7 +212,7 @@ On Thursday we stop at “probable”. Confirmation comes only with the fix, whi
 | Comparing with the neighbouring cells | A calculation function, called by an agent | The calculation is fixed, the choice of comparison is not |
 | Looking for contrary evidence | Reviewer agent | The questions depend on the case |
 
-The dividing line is the one that runs through the whole series: where a sum is enough, we use a sum. A language model counting 14 cells out of 1,200 can get it wrong, and a query cannot.
+The dividing line is the one that runs through the whole series: where a sum is enough, we use a sum. A [language model](/glossary/#llm) counting 14 cells out of 1,200 can get it wrong, and a query cannot.
 
 So what reaches the agents is an incident that has already been prepared. The values are examples:
 

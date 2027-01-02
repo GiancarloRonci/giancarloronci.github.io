@@ -15,7 +15,7 @@ draft: false
 
 Immaginiamo che l’indagine di giovedì, ore 18:20, vada in un altro modo. Le celle lente sono 14 e il nodo guasto è sempre quello. Ma una delle 14 è stata spostata su quel nodo tre settimane fa, e nessuno ha aggiornato l’inventario.
 
-L’agente revisore fa la sua domanda: ci sono celle degradate che non passano da quel nodo? La mappa risponde di sì, una. La diagnosi giusta viene messa in dubbio da una riga sbagliata, e nessun modello linguistico, per quanto capace, ha modo di accorgersene da solo.
+L’agente revisore fa la sua domanda: ci sono celle degradate che non passano da quel nodo? La mappa risponde di sì, una. La diagnosi giusta viene messa in dubbio da una riga sbagliata, e nessun [modello linguistico](/it/glossary/#llm), per quanto capace, ha modo di accorgersene da solo.
 
 Negli articoli precedenti ho descritto i [compiti](/it/posts/introduzione-agentic-aiops/) e l’[architettura](/it/posts/architettura-enterprise-aiops/) del sistema. Qui scendo nel livello dei dati: quali fonti servono, come si collegano, e come si capisce se a essere guasta è la rete o la sua misura.
 

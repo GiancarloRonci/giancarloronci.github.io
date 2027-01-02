@@ -15,7 +15,7 @@ draft: false
 
 The Thursday, 6:20 pm incident was a gentle case: 14 cells, one node, one cause, all the data in place.
 
-Imagine another evening. A regional router fails. 1,200 cells are down, and there are thousands of alarms. Some of the measurements do not arrive, because they travelled through that very router. And the language model struggles to respond, because the link to the Internet is overloaded.
+Imagine another evening. A regional router fails. 1,200 cells are down, and there are thousands of alarms. Some of the measurements do not arrive, because they travelled through that very router. And the [language model](/glossary/#llm) struggles to respond, because the link to the Internet is overloaded.
 
 It is the evening when the system is needed most, and the one when it has the most reasons not to work.
 
@@ -40,7 +40,7 @@ It is worth knowing what makes it explode. Doubling the cells doubles the data. 
 
 ## The worst case: 86 investigations at once
 
-Back to the failed router. In our network it serves 86 aggregation nodes. If each node becomes an incident, 86 investigations start at the same moment.
+Back to the failed router. In our network it serves 86 [aggregation nodes](/glossary/#aggregation-node). If each node becomes an incident, 86 investigations start at the same moment.
 
 Suppose we can run 5 in parallel, at 10 minutes each. Let’s work it out:
 
@@ -53,7 +53,7 @@ The instinctive reaction is to increase capacity. But 86 investigations in paral
 
 The right solution is to **do less work**:
 
-1. **Group higher up.** Correlation climbs the topology: 86 slow nodes with a router in common are one incident, not 86. It is why the [fifth article](/posts/event-correlation-root-cause-analysis/) comes before the agents.
+1. **Group higher up.** Correlation climbs the [topology](/glossary/#topology): 86 slow nodes with a router in common are one incident, not 86. It is why the [fifth article](/posts/event-correlation-root-cause-analysis/) comes before the agents.
 2. **Wait a moment.** If more than 20 incidents open within 5 minutes, the system enters **storm mode**: it suspends individual investigations and first looks for a common element.
 3. **Give priority.** What remains in the queue is ordered by customers affected, not by time of arrival.
 4. **Let things expire.** An investigation that has been waiting for 30 minutes describes a network that no longer exists. It is closed or redone, not run late.
@@ -150,7 +150,7 @@ It works only if the fixed part, meaning instructions and tools, comes first and
 ### The costs people forget
 
 - **The tests.** Forty incidents, repeated 5 times, are 200 investigations: 300 dollars without caching **at every change of recipe**, as much as 5 days of operation.
-- **Shadow running**, which doubles the spending for as long as it lasts.
+- **[Shadow running](/glossary/#shadow-running)**, which doubles the spending for as long as it lasts.
 - **Everything else.** Servers, storage, licences, and above all the people who keep the system standing. In a project like this I expect the language model to be a minor item. But it is the only one that can grow tenfold overnight.
 
 ### Spending limits

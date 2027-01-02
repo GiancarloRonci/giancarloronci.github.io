@@ -13,11 +13,11 @@ tags: ["System Design", "Data Architecture", "AIOps", "Event-Driven"]
 draft: false
 ---
 
-Nelle dimostrazioni, un sistema di agenti sta in una sola immagine: un modello linguistico al centro, qualche strumento intorno, una risposta convincente. In un operatore telefonico quella parte è forse la più piccola del disegno.
+Nelle dimostrazioni, un sistema di agenti sta in una sola immagine: un [modello linguistico](/it/glossary/#llm) al centro, qualche strumento intorno, una risposta convincente. In un operatore telefonico quella parte è forse la più piccola del disegno.
 
 Intorno ci sono sistemi che esistono da anni e che nessuno sostituirà: la gestione degli allarmi, l’inventario di rete, il ticketing, il registro delle modifiche. Ci sono dati che arrivano ogni pochi minuti da migliaia di celle. E ci sono regole su chi può vedere cosa e chi può toccare la rete.
 
-Nell’[articolo introduttivo](/it/posts/introduzione-agentic-aiops/) ho diviso i compiti tra machine learning, automazione, agenti e persone. Qui quella divisione diventa un’architettura: i livelli, il percorso di un evento e le decisioni principali, comprese le alternative che ho scartato.
+Nell’[articolo introduttivo](/it/posts/introduzione-agentic-aiops/) ho diviso i compiti tra [machine learning](/it/glossary/#machine-learning), automazione, agenti e persone. Qui quella divisione diventa un’architettura: i livelli, il percorso di un evento e le decisioni principali, comprese le alternative che ho scartato.
 
 ## I requisiti prima dei componenti
 
@@ -69,7 +69,7 @@ Dall’altra parte, gli incidenti che meritano un’indagine potrebbero essere q
 
 **1. Fonti.** La rete e i sistemi che la gestiscono. Il progetto non li modifica: si collega.
 
-**2. Dati.** Il livello che rende le fonti confrontabili. Contiene quattro forme di dati, con esigenze diverse: serie temporali per le misure, eventi per allarmi e modifiche, un grafo per la topologia, documenti per procedure e incidenti passati.
+**2. Dati.** Il livello che rende le fonti confrontabili. Contiene quattro forme di dati, con esigenze diverse: [serie temporali](/it/glossary/#time-series) per le misure, eventi per allarmi e modifiche, un grafo per la [topologia](/it/glossary/#topology), documenti per procedure e incidenti passati.
 
 **3. Analisi.** Statistica e machine learning trasformano le misure in anomalie, e le anomalie in incidenti. Qui il volume crolla.
 
@@ -96,7 +96,7 @@ Seguiamo il degrado di giovedì, iniziato alle 18:20, attraverso i livelli. I te
 
 Il totale è 24 minuti. La parte interessante è come si divide: più della metà passa prima che qualunque intelligenza artificiale inizi a indagare, tra periodo di misura, arrivo dei dati e conferma. Un modello più veloce migliorerebbe solo il passo 5. Per scendere molto, bisognerebbe **misurare più spesso**, e quindi raccogliere e conservare più dati.
 
-È una scelta concreta: per le misure di prestazione 3GPP prevede periodi di 5, 15 o 30 minuti e oltre. Con 15 minuti invece di 5, lo stesso percorso supererebbe i 40 minuti, a parità di tutto il resto.
+È una scelta concreta: per le misure di prestazione [3GPP](/it/glossary/#3gpp) prevede periodi di 5, 15 o 30 minuti e oltre. Con 15 minuti invece di 5, lo stesso percorso supererebbe i 40 minuti, a parità di tutto il resto.
 
 ## Collegarsi a ciò che esiste
 
@@ -115,7 +115,7 @@ Lo standard però risolve la forma, non il significato. L’allarme può chiamar
 
 Uno studio di novembre 2026 ha misurato quanto pesa questo vuoto, su una rete 5G sintetica. Lo stesso agente ha svolto gli stessi compiti in due modi: con le interfacce standard, e con un **livello semantico** che dichiara le equivalenze tra sistemi. Con il modello più capace, le richieste di dati si sono dimezzate, da 18,7 a 8,5 per compito, e sull’archivio più grande i compiti risolti sono passati dal 78% alla totalità. È un solo studio, su dati sintetici, ma il messaggio è familiare a chi lavora con i dati: **le relazioni che restano nella testa delle persone sono il primo limite di un agente**.
 
-Per questo il livello dati del progetto comprende un registro delle identità, che collega i nomi della stessa risorsa in sistemi diversi, e un grafo della topologia. È lavoro di modellazione dei dati, non di AI.
+Per questo il livello dati del progetto comprende un [registro delle identità](/it/glossary/#identity-registry), che collega i nomi della stessa risorsa in sistemi diversi, e un grafo della topologia. È lavoro di modellazione dei dati, non di AI.
 
 ## I confini di sicurezza
 
@@ -123,7 +123,7 @@ Un sistema che legge da tutta la rete è un bersaglio interessante, e un agente 
 
 **Lettura e azione sono separate.** Gli agenti hanno credenziali di sola lettura. Il componente che esegue ha credenziali proprie e accetta solo proposte approvate. Anche un agente completamente fuori controllo non avrebbe il modo di modificare un nodo.
 
-**Gli strumenti sono pochi ed espliciti.** Un agente non riceve l’accesso a un database: riceve funzioni come “misure di questa cella in questo intervallo”. Si possono esporre con MCP, il protocollo aperto per collegare modelli e strumenti. La sua specifica avverte che le descrizioni sul comportamento di uno strumento vanno considerate non affidabili, se non provengono da un server fidato. Un’etichetta “sola lettura” è un’informazione: il permesso vero sta nel sistema sotto.
+**Gli strumenti sono pochi ed espliciti.** Un agente non riceve l’accesso a un database: riceve funzioni come “misure di questa cella in questo intervallo”. Si possono esporre con [MCP](/it/glossary/#mcp), il protocollo aperto per collegare modelli e strumenti. La sua specifica avverte che le descrizioni sul comportamento di uno strumento vanno considerate non affidabili, se non provengono da un server fidato. Un’etichetta “sola lettura” è un’informazione: il permesso vero sta nel sistema sotto.
 
 **I dati personali restano fuori.** Per diagnosticare un degrado servono misure per cella, non il comportamento di una persona. L’impatto sui clienti si esprime con conteggi aggregati. È anche una scelta prudente: in Europa i dati di traffico e di ubicazione hanno regole specifiche, nella direttiva ePrivacy, oltre a quelle generali sulla protezione dei dati.
 

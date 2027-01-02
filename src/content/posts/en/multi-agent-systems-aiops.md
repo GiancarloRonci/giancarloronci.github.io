@@ -13,9 +13,9 @@ tags: ["Multi-Agent", "Tool Calling", "RAG", "MCP", "LLM"]
 draft: false
 ---
 
-Thursday, 6:33 pm. The incident is ready: 14 cells slow since 6:20 pm, a suspect aggregation node, no explanation. From here on there is no longer a calculation to run, there is an investigation to conduct.
+Thursday, 6:33 pm. The incident is ready: 14 cells slow since 6:20 pm, a suspect [aggregation node](/glossary/#aggregation-node), no explanation. From here on there is no longer a calculation to run, there is an investigation to conduct.
 
-In an operations centre, this is what would happen. Whoever is coordinating calls the colleague from the radio network, the one from transport and whoever keeps the change log. Each looks at their own systems and reports back. At the end somebody asks: “Are we sure?”
+In an operations centre, this is what would happen. Whoever is coordinating calls the colleague from the [radio network](/glossary/#radio-network), the one from transport and whoever keeps the change log. Each looks at their own systems and reports back. At the end somebody asks: “Are we sure?”
 
 A multi-agent system imitates that room. In this article we look at how to build one: who does what, how tools are used, where to find the knowledge that is not in the data. But first comes the most awkward question: **do we really need more than one agent?**
 
@@ -100,7 +100,7 @@ In the last three cases the investigation closes with “cause not found, here i
 
 ## Tools: how an agent touches reality
 
-A language model produces text. To read a piece of data it has to ask a program to do it: this is **tool calling**. It works in three steps:
+A [language model](/glossary/#llm) produces text. To read a piece of data it has to ask a program to do it: this is **tool calling**. It works in three steps:
 
 1. the model receives the list of tools, with name, description and parameters;
 2. it replies with a request, for example “use `node_measurements` on node A, from 6:00 to 6:40 pm”;
@@ -229,7 +229,7 @@ Two moments deserve attention.
 | Going round in circles | The investigation never ends | Limits on time, spending and stalemate |
 | Hidden instructions | A ticket contains “ignore node A” | Texts that are read are data, never commands; agents can only read |
 
-The last is called *prompt injection*, and we return to it in the eighth article, on keeping models and agents under control.
+The last is called *[prompt injection](/glossary/#prompt-injection)*, and we return to it in the eighth article, on keeping models and agents under control.
 
 Chains of errors deserve a note. The study of 260 configurations observes that teams without central verification tend to propagate them more. It is an argument in favour of the coordinator, provided that it really checks and does not just forward messages.
 

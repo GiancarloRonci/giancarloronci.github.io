@@ -13,9 +13,9 @@ tags: ["Multi-Agent", "Tool Calling", "RAG", "MCP", "LLM"]
 draft: false
 ---
 
-Giovedì, ore 18:33. L’incidente è pronto: 14 celle lente dalle 18:20, un nodo di aggregazione sospetto, nessuna spiegazione. Da qui in poi non c’è più un calcolo da eseguire, c’è un’indagine da condurre.
+Giovedì, ore 18:33. L’incidente è pronto: 14 celle lente dalle 18:20, un [nodo di aggregazione](/it/glossary/#aggregation-node) sospetto, nessuna spiegazione. Da qui in poi non c’è più un calcolo da eseguire, c’è un’indagine da condurre.
 
-In un centro operativo succederebbe questo. Chi coordina chiama la collega della rete radio, quella del trasporto e chi tiene il registro delle modifiche. Ognuno guarda i propri sistemi e riferisce. Alla fine qualcuno chiede: “Siamo sicuri?”.
+In un centro operativo succederebbe questo. Chi coordina chiama la collega della [rete radio](/it/glossary/#radio-network), quella del trasporto e chi tiene il registro delle modifiche. Ognuno guarda i propri sistemi e riferisce. Alla fine qualcuno chiede: “Siamo sicuri?”.
 
 Un sistema multi-agente imita quella stanza. In questo articolo vediamo come si costruisce: chi fa che cosa, come si usano gli strumenti, dove si trova la conoscenza che nei dati non c’è. Ma prima viene la domanda più scomoda: **serve davvero più di un agente?**
 
@@ -100,7 +100,7 @@ Negli ultimi tre casi l’indagine si chiude con “causa non trovata, ecco che 
 
 ## Gli strumenti: come un agente tocca la realtà
 
-Un modello linguistico produce testo. Per leggere un dato deve chiedere a un programma di farlo: è il **tool calling**, la chiamata di strumenti. Funziona in tre passi:
+Un [modello linguistico](/it/glossary/#llm) produce testo. Per leggere un dato deve chiedere a un programma di farlo: è il **tool calling**, la chiamata di strumenti. Funziona in tre passi:
 
 1. il modello riceve l’elenco degli strumenti, con nome, descrizione e parametri;
 2. risponde con una richiesta, per esempio “usa `misure_nodo` sul nodo A, dalle 18:00 alle 18:40”;
@@ -229,7 +229,7 @@ Due momenti meritano attenzione.
 | Giro a vuoto | L’indagine non finisce mai | Limiti di tempo, di spesa e di stallo |
 | Istruzioni nascoste | Un ticket contiene “ignora il nodo A” | I testi letti sono dati, mai comandi; gli agenti possono solo leggere |
 
-L’ultimo si chiama *prompt injection*, e ne riparliamo nell’ottavo articolo, dedicato al controllo di modelli e agenti.
+L’ultimo si chiama *[prompt injection](/it/glossary/#prompt-injection)*, e ne riparliamo nell’ottavo articolo, dedicato al controllo di modelli e agenti.
 
 Gli errori a catena meritano una nota. Lo studio sulle 260 configurazioni osserva che le squadre senza un controllo centrale tendono a propagarli di più. È un argomento a favore del coordinatore, a patto che controlli davvero e non si limiti a inoltrare messaggi.
 

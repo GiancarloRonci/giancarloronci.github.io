@@ -72,7 +72,7 @@ Con 40 indagini al giorno e un costo del lavoro di 50 euro l’ora, sempre per i
 | Ore al mese | 250 | 520 |
 | Valore al mese | 12.500 euro | 26.000 euro |
 
-Dall’altra parte ci sono i costi. Il modello linguistico incide poco, come abbiamo visto nel [nono articolo](/it/posts/aiops-production-readiness/):
+Dall’altra parte ci sono i costi. Il [modello linguistico](/it/glossary/#llm) incide poco, come abbiamo visto nel [nono articolo](/it/posts/aiops-production-readiness/):
 
 | Costo mensile | Ipotesi |
 | --- | --- |
@@ -145,7 +145,7 @@ Il quarto punto è il più difficile, perché obbliga ad accettare la possibilit
 
 ## Che cosa ho imparato
 
-**Gli agenti sono la parte piccola.** Dieci articoli, e uno solo è dedicato interamente agli agenti. Identità, topologia, orari, procedure: è lì che si decide se l’indagine riesce. Un modello migliore non ripara una mappa sbagliata.
+**Gli agenti sono la parte piccola.** Dieci articoli, e uno solo è dedicato interamente agli agenti. Identità, [topologia](/it/glossary/#topology), orari, procedure: è lì che si decide se l’indagine riesce. Un modello migliore non ripara una mappa sbagliata.
 
 **Confrontare vale più che ragionare.** La prova decisiva di giovedì non è una deduzione brillante. È che le celle del nodo B stavano bene. Un buon confronto costa una query.
 

@@ -31,9 +31,9 @@ Adding another dashboard solves none of the three. It only shifts the work to th
 
 ## What AIOps is
 
-**AIOps**, *Artificial Intelligence for IT Operations*, is a term introduced by Gartner in 2016. It refers to applying large-scale data, machine learning and automation to the running of live systems. It is not a product but a set of capabilities, which can be described as a five-step cycle:
+**AIOps**, *Artificial Intelligence for IT Operations*, is a term introduced by Gartner in 2016. It refers to applying large-scale data, [machine learning](/glossary/#machine-learning) and automation to the running of live systems. It is not a product but a set of capabilities, which can be described as a five-step cycle:
 
-1. **Observe**: collect measurements, logs, events and topology in a place where they can be related to each other.
+1. **Observe**: collect measurements, logs, events and [topology](/glossary/#topology) in a place where they can be related to each other.
 2. **Correlate**: recognise anomalies and group the signals that describe the same problem.
 3. **Diagnose**: trace the symptom back to the cause.
 4. **Act**: propose a fix, or apply it when the risk allows.
@@ -43,7 +43,7 @@ The first two steps are the most solid ground for traditional AIOps: statistics 
 
 ## What makes a system “agentic”
 
-Many products now call themselves agentic, so we need a criterion. There is a simple one, proposed by Anthropic, that separates two ways of building a system with a large language model (LLM):
+Many products now call themselves agentic, so we need a criterion. There is a simple one, proposed by Anthropic, that separates two ways of building a system with a [large language model](/glossary/#llm) (LLM):
 
 - in a **workflow** the path is written beforehand, in code: the model carries out steps decided by others;
 - in an **agent** the model itself decides, as it works, the next step and which tool to use.
@@ -71,7 +71,7 @@ A practical rule follows: **the agent comes in where the procedure ends**. If a 
 
 ## The strategy: how much autonomy, and in what order
 
-For an operator the question is not “do we use agents?” but “what level of autonomy do we want to reach, and for which activities?”. TM Forum offers a shared scale, from 0 to 5. In short:
+For an operator the question is not “do we use agents?” but “what level of autonomy do we want to reach, and for which activities?”. [TM Forum](/glossary/#tm-forum) offers a shared scale, from 0 to 5. In short:
 
 | Level | Name | What changes |
 | --- | --- | --- |
@@ -82,7 +82,7 @@ For an operator the question is not “do we use agents?” but “what level of
 | 4 | High autonomy | Predictive analysis and decisions, across domains |
 | 5 | Full autonomy | Closed loop across all services, domains and the whole lifecycle |
 
-In May 2026, according to TM Forum, the industry was between level 1 and level 2. Our scenario shows why the next leap is demanding: the symptom is in the radio network, the cause in transport. A system that reasons within a single domain can automate a great deal and never find that cause.
+In May 2026, according to TM Forum, the industry was between level 1 and level 2. Our scenario shows why the next leap is demanding: the symptom is in the [radio network](/glossary/#radio-network), the cause in transport. A system that reasons within a single domain can automate a great deal and never find that cause.
 
 The scale has a limit, though: it can suggest that everything climbs together. In practice, **autonomy is granted activity by activity**. You can be far ahead in detection and stay cautious in remediation, and that is a sensible choice, not a delay.
 

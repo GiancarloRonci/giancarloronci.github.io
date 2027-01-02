@@ -166,7 +166,7 @@ La velocità è calata. Da sola, la notizia si presta a spiegazioni opposte. Acc
 
 Giovedì, alle 18:20, siamo nella seconda riga. Il rilevamento non conosce la causa, ma consegna all’indagine le combinazioni, non soltanto i singoli scostamenti.
 
-Quando gli indicatori sono molti e le combinazioni non si possono elencare, entrano in gioco metodi di machine learning. **Isolation Forest**, per esempio, isola i casi che si separano facilmente da tutti gli altri, senza bisogno di esempi di guasto. Vede anche combinazioni a cui nessuno aveva pensato, ma spiega meno bene il perché.
+Quando gli indicatori sono molti e le combinazioni non si possono elencare, entrano in gioco metodi di [machine learning](/it/glossary/#machine-learning). **Isolation Forest**, per esempio, isola i casi che si separano facilmente da tutti gli altri, senza bisogno di esempi di guasto. Vede anche combinazioni a cui nessuno aveva pensato, ma spiega meno bene il perché.
 
 ## Quale tecnica, e quando
 
@@ -186,7 +186,7 @@ La regola del progetto è quindi: il metodo più semplice è il riferimento, e u
 
 La domanda è legittima, visto che il resto del progetto si basa sugli agenti. I motivi sono tre.
 
-**Il volume.** I sei indicatori scelti producono 60.000 valori ogni 5 minuti. Farli leggere a un modello linguistico costerebbe molto, per un calcolo che una funzione di tre righe esegue quasi gratis.
+**Il volume.** I sei indicatori scelti producono 60.000 valori ogni 5 minuti. Farli leggere a un [modello linguistico](/it/glossary/#llm) costerebbe molto, per un calcolo che una funzione di tre righe esegue quasi gratis.
 
 **La ripetibilità.** Lo stesso dato deve dare lo stesso esito, oggi e tra un mese. Altrimenti non si può regolare una soglia, né spiegare perché ieri l’allarme è scattato.
 

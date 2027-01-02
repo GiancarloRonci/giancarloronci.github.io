@@ -15,7 +15,7 @@ draft: false
 
 The Thursday, 6:20 pm incident ended well: cause found, limit corrected, 14 cells fast again. Six months go by. Another node, the same fault. This time the system points to the wrong cause.
 
-Nobody has touched the code. But in the meantime the provider has updated the language model, a procedure has been rewritten, and in a new neighbourhood traffic has doubled.
+Nobody has touched the code. But in the meantime the provider has updated the [language model](/glossary/#llm), a procedure has been rewritten, and in a new neighbourhood traffic has doubled.
 
 A traditional program, if nobody changes it, will do tomorrow what it did today. An AI-based system can get worse **while standing still**, because what surrounds it changes. And it raises no error: it keeps answering, in the same confident tone.
 
@@ -54,7 +54,7 @@ The value of 600 comes from the simulation in the [fourth article](/posts/intell
 
 The most treacherous row is the first, when the number **falls**. A system that alerts too often irritates everyone, and somebody steps in. One that no longer reports anything looks like a quiet period.
 
-With a model that has to be retrained, such as Isolation Forest, two rules are added: the new model is compared with the one in use on the same incidents, and we keep the version and the training data, so that we can go back.
+With a model that has to be retrained, such as [Isolation Forest](/glossary/#isolation-forest), two rules are added: the new model is compared with the one in use on the same incidents, and we keep the version and the training data, so that we can go back.
 
 ## LLMOps: the model beneath our feet
 
@@ -189,7 +189,7 @@ The agents read logs, tickets and notes. Somebody can write in them. Imagine a l
 
 Perhaps it is a note in good faith, now out of date. Perhaps not. A language model has no sharp boundary between information to assess and instructions to follow: to the model, it is all text. Exploiting this weakness is called ***prompt injection***.
 
-**It is not a theoretical hypothesis for systems like ours.** A 2025 study attacked AIOps agents specifically. The authors had no access to the internal systems: they sent requests designed to generate errors, and the text of the errors ended up in the logs. There the agent read a plausible, false explanation, and chose the wrong remedy. The same authors propose a defence: cleaning telemetry data of the parts an outside user can write.
+**It is not a theoretical hypothesis for systems like ours.** A 2025 study attacked [AIOps](/glossary/#aiops) agents specifically. The authors had no access to the internal systems: they sent requests designed to generate errors, and the text of the errors ended up in the logs. There the agent read a plausible, false explanation, and chose the wrong remedy. The same authors propose a defence: cleaning telemetry data of the parts an outside user can write.
 
 OWASP, the leading community for software security, writes that it is unclear whether fool-proof methods of prevention exist. A principle follows: **don’t rely on the agent noticing. Make sure that, if it falls for it, the damage is small.**
 

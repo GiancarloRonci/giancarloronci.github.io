@@ -15,7 +15,7 @@ draft: false
 
 Imagine that the investigation of Thursday, 6:20 pm, goes differently. There are still 14 slow cells, and the faulty node is the same one. But one of the 14 was moved to that node three weeks ago, and nobody updated the inventory.
 
-The reviewer agent asks its question: are there degraded cells that do not go through that node? The map says yes, one. The right diagnosis is called into doubt by a wrong row, and no language model, however capable, has any way of noticing on its own.
+The reviewer agent asks its question: are there degraded cells that do not go through that node? The map says yes, one. The right diagnosis is called into doubt by a wrong row, and no [language model](/glossary/#llm), however capable, has any way of noticing on its own.
 
 In the previous articles I described the [tasks](/posts/introduction-to-agentic-aiops/) and the [architecture](/posts/enterprise-architecture-agentic-aiops/) of the system. Here I go down into the data layer: which sources are needed, how they connect, and how to tell whether it is the network that is faulty or its measurement.
 

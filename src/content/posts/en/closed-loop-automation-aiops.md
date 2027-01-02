@@ -25,7 +25,7 @@ The classic example of a **closed loop** is the thermostat: it measures the temp
 
 A timer that turns on the heating at seven, on the other hand, is automatic but is not a closed loop: it will never know whether the room has warmed up.
 
-3GPP, which writes the standards for mobile networks, describes the loop in four steps: data collection, analytics, decision, execution. I highlight a fifth, which in that scheme coincides with the return to data collection: **verification**.
+[3GPP](/glossary/#3gpp), which writes the standards for mobile networks, describes the loop in four steps: data collection, analytics, decision, execution. I highlight a fifth, which in that scheme coincides with the return to data collection: **verification**.
 
 ![Five steps in a row: observe, analyse, decide, act, verify. A person approves between decide and act. Two return arrows start from verification: one undoes the action, the other leads back to analysis](/assets/images/posts/closed-loop-automation-aiops/en/ciclo.svg)
 

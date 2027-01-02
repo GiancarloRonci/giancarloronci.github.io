@@ -15,7 +15,7 @@ draft: false
 
 L’incidente di giovedì, ore 18:20, si è chiuso bene: causa trovata, limite corretto, 14 celle di nuovo veloci. Passano sei mesi. Un altro nodo, lo stesso guasto. Questa volta il sistema indica la causa sbagliata.
 
-Nessuno ha toccato il codice. Ma nel frattempo il fornitore ha aggiornato il modello linguistico, una procedura è stata riscritta, e in un quartiere nuovo il traffico è raddoppiato.
+Nessuno ha toccato il codice. Ma nel frattempo il fornitore ha aggiornato il [modello linguistico](/it/glossary/#llm), una procedura è stata riscritta, e in un quartiere nuovo il traffico è raddoppiato.
 
 Un programma tradizionale, se nessuno lo modifica, domani farà ciò che ha fatto oggi. Un sistema basato sull’AI può peggiorare **restando fermo**, perché cambia ciò che gli sta intorno. E non dà errore: continua a rispondere, con lo stesso tono sicuro.
 
@@ -54,7 +54,7 @@ Il valore di 600 viene dalla simulazione del [quarto articolo](/it/posts/rilevam
 
 La riga più insidiosa è la prima, quando il numero **scende**. Un sistema che segnala troppo irrita tutti, e qualcuno interviene. Uno che non segnala più nulla sembra un periodo tranquillo.
 
-Con un modello da riaddestrare, come Isolation Forest, si aggiungono due regole: il nuovo modello si confronta con quello in uso sugli stessi incidenti, e si conservano versione e dati di addestramento, per poter tornare indietro.
+Con un modello da riaddestrare, come [Isolation Forest](/it/glossary/#isolation-forest), si aggiungono due regole: il nuovo modello si confronta con quello in uso sugli stessi incidenti, e si conservano versione e dati di addestramento, per poter tornare indietro.
 
 ## LLMOps: il modello sotto i nostri piedi
 
@@ -189,7 +189,7 @@ Gli agenti leggono log, ticket e note. Qualcuno può scriverci dentro. Immaginia
 
 Magari è una nota in buona fede, ormai vecchia. Magari no. Un modello linguistico non ha un confine netto tra le informazioni da valutare e le istruzioni da seguire: per lui è tutto testo. Sfruttare questa debolezza si chiama ***prompt injection***.
 
-**Non è un’ipotesi teorica per sistemi come il nostro.** Uno studio del 2025 ha attaccato proprio agenti AIOps. Gli autori non avevano accesso ai sistemi interni: inviavano richieste fatte apposta per generare errori, e il testo degli errori finiva nei log. L’agente leggeva lì una spiegazione plausibile e falsa, e sceglieva il rimedio sbagliato. Gli stessi autori propongono una difesa: ripulire i dati di telemetria dalle parti che un utente esterno può scrivere.
+**Non è un’ipotesi teorica per sistemi come il nostro.** Uno studio del 2025 ha attaccato proprio agenti [AIOps](/it/glossary/#aiops). Gli autori non avevano accesso ai sistemi interni: inviavano richieste fatte apposta per generare errori, e il testo degli errori finiva nei log. L’agente leggeva lì una spiegazione plausibile e falsa, e sceglieva il rimedio sbagliato. Gli stessi autori propongono una difesa: ripulire i dati di telemetria dalle parti che un utente esterno può scrivere.
 
 OWASP, la comunità di riferimento per la sicurezza del software, scrive che non è chiaro se esistano metodi di prevenzione infallibili. Ne segue un principio: **non contare sul fatto che l’agente se ne accorga. Fare in modo che, se ci casca, il danno sia piccolo.**
 

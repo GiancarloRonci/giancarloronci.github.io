@@ -24,7 +24,7 @@ In questo articolo vediamo come si insegnano a un sistema. Partiamo dalle anomal
 
 ## Prima di tutto, togliere il rumore
 
-Un guasto fa parlare molti apparati insieme. Se un nodo di aggregazione si spegnesse, ognuna delle sue 14 celle potrebbe segnalare di essere irraggiungibile, di aver perso la sincronizzazione e di non trasmettere più dati. Sono 42 allarmi, più quelli del nodo, per un solo guasto.
+Un guasto fa parlare molti apparati insieme. Se un [nodo di aggregazione](/it/glossary/#aggregation-node) si spegnesse, ognuna delle sue 14 celle potrebbe segnalare di essere irraggiungibile, di aver perso la sincronizzazione e di non trasmettere più dati. Sono 42 allarmi, più quelli del nodo, per un solo guasto.
 
 Tre pulizie riducono l’elenco prima di qualunque ragionamento:
 
@@ -32,7 +32,7 @@ Tre pulizie riducono l’elenco prima di qualunque ragionamento:
 - **Le cascate.** Se il nodo è spento, gli allarmi delle sue celle sono conseguenze. Si collegano a quello del nodo.
 - **Le manutenzioni pianificate.** Un apparato fermo per lavori è un’anomalia attesa.
 
-La regola è **collegare, non cancellare**. Un allarme nascosto per errore è un indizio perso, mentre uno collegato si può sempre riaprire. Anche il modello degli allarmi di TM Forum va in questa direzione: prevede un campo per gli allarmi correlati, uno per l’allarme “genitore”, uno che indica se l’allarme è la causa radice e uno per i lavori programmati.
+La regola è **collegare, non cancellare**. Un allarme nascosto per errore è un indizio perso, mentre uno collegato si può sempre riaprire. Anche il modello degli allarmi di [TM Forum](/it/glossary/#tm-forum) va in questa direzione: prevede un campo per gli allarmi correlati, uno per l’allarme “genitore”, uno che indica se l’allarme è la causa radice e uno per i lavori programmati.
 
 ## Quando due segnali sono lo stesso problema
 
@@ -73,7 +73,7 @@ Una causa ha spesso una causa a sua volta. Perché il limite era sbagliato? Fors
 
 ## Primo passo: dove guardare
 
-La topologia restringe il campo. [Due articoli fa](/it/posts/dati-telecom-osservabilita/) abbiamo visto la query che trova gli elementi comuni alle celle lente. Qui dobbiamo scegliere tra quelli che ha trovato.
+La [topologia](/it/glossary/#topology) restringe il campo. [Due articoli fa](/it/posts/dati-telecom-osservabilita/) abbiamo visto la query che trova gli elementi comuni alle celle lente. Qui dobbiamo scegliere tra quelli che ha trovato.
 
 ![Un router regionale serve due nodi di aggregazione. Sotto il nodo A tutte le celle sono lente, sotto il nodo B sono tutte sane. Se il guasto fosse nel router sarebbero lente anche le celle del nodo B](/assets/images/posts/correlazione-eventi-root-cause-analysis/punto-comune.svg)
 
@@ -212,7 +212,7 @@ Giovedì ci fermiamo a “probabile”. La conferma arriva soltanto con l’inte
 | Confrontare con le celle vicine | Funzione di calcolo, chiamata da un agente | Il calcolo è fisso, la scelta del confronto no |
 | Cercare le prove contrarie | Agente revisore | Le domande dipendono dal caso |
 
-La linea di confine è quella di tutta la serie: dove basta un conto, si usa un conto. Un modello linguistico che conta 14 celle su 1.200 può sbagliare, e una query no.
+La linea di confine è quella di tutta la serie: dove basta un conto, si usa un conto. Un [modello linguistico](/it/glossary/#llm) che conta 14 celle su 1.200 può sbagliare, e una query no.
 
 Agli agenti arriva quindi un incidente già preparato. I valori sono di esempio:
 

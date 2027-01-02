@@ -166,7 +166,7 @@ Throughput has dropped. On its own, the news is open to opposite explanations. N
 
 On Thursday, at 6:20 pm, we are in the second row. Detection does not know the cause, but it hands the investigation the combinations, not just the individual deviations.
 
-When there are many indicators and the combinations cannot be listed, machine learning methods come into play. **Isolation Forest**, for example, isolates the cases that separate easily from all the others, without needing examples of faults. It also sees combinations nobody had thought of, but it is less good at explaining why.
+When there are many indicators and the combinations cannot be listed, [machine learning](/glossary/#machine-learning) methods come into play. **Isolation Forest**, for example, isolates the cases that separate easily from all the others, without needing examples of faults. It also sees combinations nobody had thought of, but it is less good at explaining why.
 
 ## Which technique, and when
 
@@ -186,7 +186,7 @@ So the project’s rule is this: the simplest method is the reference, and a mor
 
 It is a fair question, given that the rest of the project is built on agents. There are three reasons.
 
-**Volume.** The six chosen indicators produce 60,000 values every 5 minutes. Having a language model read them would cost a lot, for a calculation that a three-line function does almost for free.
+**Volume.** The six chosen indicators produce 60,000 values every 5 minutes. Having a [language model](/glossary/#llm) read them would cost a lot, for a calculation that a three-line function does almost for free.
 
 **Repeatability.** The same data must give the same outcome, today and in a month’s time. Otherwise a threshold cannot be tuned, nor can we explain why the alert went off yesterday.
 

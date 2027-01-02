@@ -31,9 +31,9 @@ Aggiungere un’altra dashboard non risolve nessuno dei tre. Sposta soltanto il 
 
 ## Che cos’è l’AIOps
 
-**AIOps**, *Artificial Intelligence for IT Operations*, è un termine introdotto da Gartner nel 2016. Indica l’applicazione di dati su larga scala, machine learning e automazione alla gestione dei sistemi in esercizio. Non è un prodotto, ma un insieme di capacità che si può descrivere come un ciclo di cinque passi:
+**AIOps**, *Artificial Intelligence for IT Operations*, è un termine introdotto da Gartner nel 2016. Indica l’applicazione di dati su larga scala, [machine learning](/it/glossary/#machine-learning) e automazione alla gestione dei sistemi in esercizio. Non è un prodotto, ma un insieme di capacità che si può descrivere come un ciclo di cinque passi:
 
-1. **Osservare**: raccogliere misure, log, eventi e topologia in un posto in cui si possano mettere in relazione.
+1. **Osservare**: raccogliere misure, log, eventi e [topologia](/it/glossary/#topology) in un posto in cui si possano mettere in relazione.
 2. **Correlare**: riconoscere le anomalie e raggruppare i segnali che descrivono lo stesso problema.
 3. **Diagnosticare**: risalire dal sintomo alla causa.
 4. **Intervenire**: proporre un rimedio, o applicarlo quando il rischio lo permette.
@@ -43,7 +43,7 @@ I primi due passi sono il terreno più solido dell’AIOps tradizionale: statist
 
 ## Che cosa rende “agentico” un sistema
 
-Oggi molti prodotti si definiscono agentici, quindi serve un criterio. Ne esiste uno semplice, proposto da Anthropic, che distingue due modi di costruire un sistema con un modello linguistico (LLM):
+Oggi molti prodotti si definiscono agentici, quindi serve un criterio. Ne esiste uno semplice, proposto da Anthropic, che distingue due modi di costruire un sistema con un [modello linguistico](/it/glossary/#llm) (LLM):
 
 - in un **workflow** il percorso è scritto prima, nel codice: il modello esegue passi decisi da altri;
 - in un **agente** è il modello a decidere, durante il lavoro, il passo successivo e lo strumento da usare.
@@ -71,7 +71,7 @@ Ne segue una regola pratica: **l’agente entra in gioco dove finisce la procedu
 
 ## La strategia: quanta autonomia, e in che ordine
 
-Per un operatore la domanda non è “usiamo gli agenti?”, ma “a che livello di autonomia vogliamo arrivare, e per quali attività?”. TM Forum offre una scala condivisa, da 0 a 5. In sintesi:
+Per un operatore la domanda non è “usiamo gli agenti?”, ma “a che livello di autonomia vogliamo arrivare, e per quali attività?”. [TM Forum](/it/glossary/#tm-forum) offre una scala condivisa, da 0 a 5. In sintesi:
 
 | Livello | Nome | Che cosa cambia |
 | --- | --- | --- |
@@ -82,7 +82,7 @@ Per un operatore la domanda non è “usiamo gli agenti?”, ma “a che livello
 | 4 | Autonomia elevata | Analisi e decisioni predittive, attraverso più domini |
 | 5 | Autonomia completa | Ciclo chiuso su tutti i servizi, i domini e il ciclo di vita |
 
-A maggio 2026, secondo TM Forum, il settore si trovava tra il livello 1 e il livello 2. Il nostro scenario mostra perché il salto successivo è impegnativo: il sintomo è nella rete radio, la causa nel trasporto. Un sistema che ragiona dentro un solo dominio può automatizzare molto e non trovare mai quella causa.
+A maggio 2026, secondo TM Forum, il settore si trovava tra il livello 1 e il livello 2. Il nostro scenario mostra perché il salto successivo è impegnativo: il sintomo è nella [rete radio](/it/glossary/#radio-network), la causa nel trasporto. Un sistema che ragiona dentro un solo dominio può automatizzare molto e non trovare mai quella causa.
 
 La scala ha però un limite: può far pensare che si salga tutti insieme. In pratica **l’autonomia si concede attività per attività**. Si può essere molto avanti nel rilevamento e restare prudenti nel rimedio, ed è una scelta sensata, non un ritardo.
 

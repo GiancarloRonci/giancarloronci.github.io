@@ -13,11 +13,11 @@ tags: ["System Design", "Data Architecture", "AIOps", "Event-Driven"]
 draft: false
 ---
 
-In demos, an agent system fits in a single picture: a language model in the middle, a few tools around it, a convincing answer. In a telecom operator, that part may be the smallest in the whole design.
+In demos, an agent system fits in a single picture: a [language model](/glossary/#llm) in the middle, a few tools around it, a convincing answer. In a telecom operator, that part may be the smallest in the whole design.
 
 Around it are systems that have existed for years and that nobody will replace: alarm management, network inventory, ticketing, the change log. There is data arriving every few minutes from thousands of cells. And there are rules about who can see what, and who can touch the network.
 
-In the [introductory article](/posts/introduction-to-agentic-aiops/) I divided the work between machine learning, automation, agents and people. Here that division becomes an architecture: the layers, the path of an event and the main decisions, including the alternatives I ruled out.
+In the [introductory article](/posts/introduction-to-agentic-aiops/) I divided the work between [machine learning](/glossary/#machine-learning), automation, agents and people. Here that division becomes an architecture: the layers, the path of an event and the main decisions, including the alternatives I ruled out.
 
 ## Requirements before components
 
@@ -69,7 +69,7 @@ On the other side, the incidents worth investigating might be a few dozen a day.
 
 **1. Sources.** The network and the systems that manage it. The project does not modify them: it connects to them.
 
-**2. Data.** The layer that makes the sources comparable. It holds four kinds of data with different needs: time series for measurements, events for alarms and changes, a graph for the topology, documents for procedures and past incidents.
+**2. Data.** The layer that makes the sources comparable. It holds four kinds of data with different needs: [time series](/glossary/#time-series) for measurements, events for alarms and changes, a graph for the [topology](/glossary/#topology), documents for procedures and past incidents.
 
 **3. Analysis.** Statistics and machine learning turn measurements into anomalies, and anomalies into incidents. This is where the volume collapses.
 
@@ -96,7 +96,7 @@ Let’s follow Thursday’s degradation, which began at 6:20 pm, through the lay
 
 The total is 24 minutes. The interesting part is how it splits: more than half goes by before any artificial intelligence starts investigating, between the measurement period, data arrival and confirmation. A faster model would only improve step 5. To go much lower, you would have to **measure more often**, and therefore collect and store more data.
 
-It is a concrete choice: for performance measurements 3GPP allows periods of 5, 15 or 30 minutes and longer. With 15 minutes instead of 5, the same path would take more than 40 minutes, all else being equal.
+It is a concrete choice: for performance measurements [3GPP](/glossary/#3gpp) allows periods of 5, 15 or 30 minutes and longer. With 15 minutes instead of 5, the same path would take more than 40 minutes, all else being equal.
 
 ## Connecting to what exists
 
@@ -115,7 +115,7 @@ A standard, however, settles the form and not the meaning. The alarm may call a 
 
 A November 2026 study measured the weight of this gap on a synthetic 5G network. The same agent carried out the same tasks in two ways: with the standard interfaces, and with a **semantic layer** that states the equivalences between systems. With the more capable model, data requests halved, from 18.7 to 8.5 per task, and on the larger dataset the share of tasks solved went from 78% to all of them. It is a single study, on synthetic data, but the message is familiar to anyone who works with data: **the relationships that stay in people’s heads are an agent’s first limit**.
 
-That is why the project’s data layer includes an identity registry, which links the names of the same resource across systems, and a graph of the topology. This is data modelling work, not AI.
+That is why the project’s data layer includes an [identity registry](/glossary/#identity-registry), which links the names of the same resource across systems, and a graph of the topology. This is data modelling work, not AI.
 
 ## Security boundaries
 
@@ -123,7 +123,7 @@ A system that reads from the whole network is an attractive target, and an agent
 
 **Reading and acting are separate.** Agents have read-only credentials. The component that executes has its own credentials and accepts only approved proposals. Even an agent completely out of control would have no way to modify a node.
 
-**Tools are few and explicit.** An agent is not given access to a database: it is given functions such as “measurements for this cell in this interval”. These can be exposed through MCP, the open protocol for connecting models and tools. Its specification warns that descriptions of a tool’s behaviour should be considered untrusted unless they come from a trusted server. A “read-only” label is information: the real permission lives in the system underneath.
+**Tools are few and explicit.** An agent is not given access to a database: it is given functions such as “measurements for this cell in this interval”. These can be exposed through [MCP](/glossary/#mcp), the open protocol for connecting models and tools. Its specification warns that descriptions of a tool’s behaviour should be considered untrusted unless they come from a trusted server. A “read-only” label is information: the real permission lives in the system underneath.
 
 **Personal data stays out.** Diagnosing a degradation takes measurements per cell, not the behaviour of an individual. Customer impact is expressed in aggregate counts. It is also a prudent choice: in Europe, traffic and location data have specific rules in the ePrivacy Directive, on top of the general ones on data protection.
 

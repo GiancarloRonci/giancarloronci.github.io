@@ -25,7 +25,7 @@ Perché fin qui un errore sarebbe costato tempo. Da adesso può costare un altro
 
 Un timer che accende il riscaldamento alle sette, invece, è automatico ma non è un ciclo chiuso: non saprà mai se la stanza si è scaldata.
 
-3GPP, che scrive gli standard delle reti mobili, descrive il ciclo in quattro passi: raccolta dei dati, analisi, decisione, esecuzione. Io ne metto in evidenza un quinto, che in quello schema coincide con il ritorno alla raccolta dei dati: la **verifica**.
+[3GPP](/it/glossary/#3gpp), che scrive gli standard delle reti mobili, descrive il ciclo in quattro passi: raccolta dei dati, analisi, decisione, esecuzione. Io ne metto in evidenza un quinto, che in quello schema coincide con il ritorno alla raccolta dei dati: la **verifica**.
 
 ![Cinque passi in fila: osservare, analizzare, decidere, agire, verificare. Una persona approva tra decidere e agire. Dalla verifica partono due frecce di ritorno: una annulla l’azione, l’altra riporta all’analisi](/assets/images/posts/closed-loop-automation-aiops/ciclo.svg)
 
