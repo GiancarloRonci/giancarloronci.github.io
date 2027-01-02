@@ -27,18 +27,19 @@ For our project the difference is concrete. Nobody has prepared a dashboard call
 
 ## The network in brief
 
-A video reaching a phone crosses three parts of the network:
+A video reaching our mobile phone crosses three parts of the network, which are:
 
-```text
- phone ── cell ── aggregation node ── router ── core ── internet
-        └ radio ┘ └─────── transport ───────┘ └ core ┘
-```
+![The path of a video through the network. Phones connect by radio to three cells; the three cells come together in a single aggregation node, followed by the router, the core and the internet. Three boxes mark the radio, transport and core networks; an arrow shows the video travelling from the internet, upstream, to the phone, downstream](/assets/images/posts/dati-telecom-osservabilita/en/percorso-rete.svg)
 
 - The **radio network** connects phones to the cells, meaning the areas covered by the antennas.
 - The **transport network** carries traffic from the antennas to the centre. Aggregation nodes bring together the traffic of many cells.
 - The **core network** recognises users, manages connections and routes traffic to the outside.
 
-One rule follows from this picture: **whoever is downstream suffers the faults of whoever is upstream**. A transport node in trouble shows up as a problem with the cells, because that is where users’ experience is measured. The symptom and the cause sit in different archives.
+We can think of the network as a river: the source is the internet, the mouth is the phone. **Upstream** is whatever the video crosses first, **downstream** whatever it crosses afterwards. For the aggregation node, the router and the core are upstream; the cells and the phones are downstream.
+
+One rule follows: **whoever is downstream suffers the faults of whoever is upstream**. If a cell fails, only the phones connected to that cell are affected. If the aggregation node fails, all the cells that receive their traffic from it slow down, even if they are working properly.
+
+That is why a transport node in trouble shows up as a problem with the cells: that is where users’ experience is measured. The symptom and the cause sit in different archives.
 
 ## Six sources, six questions
 
@@ -57,7 +58,9 @@ The last row of the table is less weak than it looks: a customer who calls is an
 
 ### The measurements in our scenario
 
-For 5G networks, the names and formulas of many measurements are defined by 3GPP in TS 28.552. Defining a measurement matters: “average throughput” calculated in two ways gives two numbers, and a meaningless comparison.
+For 5G networks, the names and formulas of many measurements are defined by a standard, 3GPP’s TS 28.552. **3GPP** is the international collaboration between standards bodies that writes the technical rules for mobile networks, from 3G to 5G. Thanks to those rules, phones and equipment from different manufacturers work together. **TS** stands for *Technical Specification*: a numbered document that is updated over time.
+
+TS 28.552 is the document devoted to 5G performance measurements. For each measurement it states, among other things, the name, what it counts, how it is obtained and the unit it is expressed in. It is needed because “average throughput” calculated in two ways gives two numbers, and a meaningless comparison.
 
 | Measurement | What it means | Thursday, from 6:20 pm |
 | --- | --- | --- |
@@ -89,12 +92,18 @@ Topology is a **graph**: the nodes are the devices, the edges are the links. An 
 
 The easiest mistake is to keep only the current topology. If an investigation opens on Friday into a fault from Thursday, and a cell was moved overnight, the current map describes a network that did not exist at the time of the fault.
 
-So every relationship has a period of validity:
+To see what “moving a cell” means, we need to take a step back. The **cell** talks to the phones by radio, but it cannot reach the internet on its own: it needs a road to the rest of the network. The **aggregation node** is the first junction on that road. It receives the traffic of many cells, over fibre or a radio link, and forwards it towards the core; on the way back it sends each cell the data meant for its phones. It is a bit like the junction that all the cars of a neighbourhood go through: if it is blocked, the neighbourhood’s streets are fine, but nobody gets far.
+
+The operator decides which node each cell connects to, and the choice can change, for example to spread the traffic better. When it does, the antenna stays where it is: only the road its data takes changes.
+
+So every link between a cell and a node has a period of validity:
 
 | Cell | Node | Valid from | Valid to |
 | --- | --- | --- | --- |
 | Cell 14 | Node B | 10 March 2025 | three weeks ago |
 | Cell 14 | Node A | three weeks ago | ongoing |
+
+The table reads like this: until three weeks ago the traffic of cell 14 went through node B, and since then it has gone through node A. If node A fails on Thursday, cell 14 slows down. Anyone looking at the old row would search for the problem on node B, which is working.
 
 Anyone who works with *slowly changing dimensions* (type 2) already knows the technique. The question becomes: **what did the network look like on Thursday at 6:20 pm?**
 

@@ -27,18 +27,19 @@ Per il nostro progetto la differenza è concreta. Nessuno ha preparato una dashb
 
 ## La rete in breve
 
-Un video che arriva sul telefono attraversa tre parti della rete:
+Un video che arriva sul nostro telefono cellulare attraversa tre parti della rete, che sono:
 
-```text
- telefono ── cella ── nodo di aggregazione ── router ── core ── internet
-            └ radio ┘ └────────── trasporto ─────────┘ └ core ┘
-```
+![Il percorso di un video attraverso la rete. I telefoni si collegano via radio a tre celle; le tre celle confluiscono in un solo nodo di aggregazione, seguito dal router, dal core e da internet. Tre riquadri distinguono rete radio, rete di trasporto e rete core; una freccia indica che il video va da internet, a monte, al telefono, a valle](/assets/images/posts/dati-telecom-osservabilita/percorso-rete.svg)
 
 - La **rete radio** collega i telefoni alle celle, cioè alle zone coperte dalle antenne.
 - La **rete di trasporto** porta il traffico dalle antenne al centro. I nodi di aggregazione riuniscono quello di molte celle.
 - La **rete core** riconosce gli utenti, gestisce le connessioni e instrada il traffico verso l’esterno.
 
-Da questo disegno segue una regola: **chi sta più a valle subisce i guasti di chi sta più a monte**. Un nodo di trasporto in difficoltà si manifesta come un problema delle celle, perché è lì che si misura l’esperienza degli utenti. Il sintomo e la causa stanno in archivi diversi.
+Possiamo pensare alla rete come a un fiume: la sorgente è internet, la foce è il telefono. **A monte** c’è ciò che il video attraversa prima, **a valle** ciò che attraversa dopo. Per il nodo di aggregazione, il router e il core sono a monte; le celle e i telefoni sono a valle.
+
+Ne segue una regola: **chi sta più a valle subisce i guasti di chi sta più a monte**. Se si guasta una cella, ne risentono solo i telefoni collegati a quella cella. Se si guasta il nodo di aggregazione, rallentano tutte le celle che ricevono il traffico da lì, anche se funzionano bene.
+
+Per questo un nodo di trasporto in difficoltà si manifesta come un problema delle celle: è lì che si misura l’esperienza degli utenti. Il sintomo e la causa stanno in archivi diversi.
 
 ## Sei fonti, sei domande
 
@@ -57,7 +58,9 @@ L’ultima riga della tabella è meno debole di quanto sembri: un cliente che ch
 
 ### Le misure del nostro scenario
 
-Per le reti 5G i nomi e le formule di molte misure sono definiti da 3GPP, nella TS 28.552. Definire una misura conta: “velocità media” calcolata in due modi produce due numeri, e un confronto senza senso.
+Per le reti 5G i nomi e le formule di molte misure sono definiti da uno standard, la TS 28.552 di 3GPP. **3GPP** è la collaborazione internazionale tra enti di standardizzazione che scrive le regole tecniche delle reti mobili, dal 3G al 5G. Grazie a quelle regole, telefoni e apparati di produttori diversi funzionano insieme. **TS** sta per *Technical Specification*, specifica tecnica: un documento numerato e aggiornato nel tempo.
+
+La 28.552 è il documento dedicato alle misure di prestazione del 5G. Per ogni misura indica, tra l’altro, il nome, che cosa conta, come si ottiene e in quale unità si esprime. Serve perché “velocità media” calcolata in due modi produce due numeri, e un confronto senza senso.
 
 | Misura | Che cosa significa | Giovedì, dalle 18:20 |
 | --- | --- | --- |
@@ -89,12 +92,18 @@ La topologia è un **grafo**: i nodi sono gli apparati, gli archi sono i collega
 
 L’errore più facile è conservare soltanto la topologia attuale. Se un’indagine si apre il venerdì su un guasto del giovedì, e nella notte una cella è stata spostata, la mappa attuale racconta una rete che al momento del guasto non esisteva.
 
-Ogni relazione ha quindi un periodo di validità:
+Per capire che cosa significa “spostare una cella” serve un passo indietro. La **cella** parla con i telefoni via radio, ma da sola non raggiunge internet: ha bisogno di una strada verso il resto della rete. Il **nodo di aggregazione** è il primo snodo di quella strada. Riceve il traffico di molte celle, attraverso una fibra o un ponte radio, e lo inoltra verso il core; al ritorno smista a ogni cella i dati destinati ai suoi telefoni. È un po’ come lo svincolo da cui passano tutte le auto di un quartiere: se si blocca, le strade del quartiere sono in ordine, ma nessuno va lontano.
+
+A quale nodo si collega ogni cella lo decide l’operatore, e la scelta può cambiare, per esempio per distribuire meglio il traffico. In quel caso l’antenna resta dov’è: cambia solo la strada che fanno i suoi dati.
+
+Ogni collegamento tra una cella e un nodo ha quindi un periodo di validità:
 
 | Cella | Nodo | Valida dal | Valida al |
 | --- | --- | --- | --- |
 | Cella 14 | Nodo B | 10 marzo 2025 | tre settimane fa |
 | Cella 14 | Nodo A | tre settimane fa | in corso |
+
+La tabella si legge così: fino a tre settimane fa il traffico della cella 14 passava dal nodo B, da allora passa dal nodo A. Se giovedì si guasta il nodo A, la cella 14 rallenta. Chi guardasse la vecchia riga cercherebbe il problema sul nodo B, che funziona.
 
 Chi lavora con le dimensioni storicizzate (*slowly changing dimensions*, tipo 2) conosce già la tecnica. La domanda diventa: **com’era fatta la rete giovedì alle 18:20?**
 

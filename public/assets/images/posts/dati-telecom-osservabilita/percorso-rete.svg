@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 410" width="800" height="410" font-family="'Segoe UI', Helvetica, Arial, sans-serif">
+  <!-- Il percorso di un video, da internet al telefono -->
+  <rect width="800" height="410" rx="8" fill="#ffffff"/>
+  <text x="20" y="40" font-size="17" font-weight="600" fill="#1f2d33">Il percorso di un video, da internet al telefono</text>
+
+  <rect x="20" y="66" width="250" height="260" rx="12" fill="#e7f1f4"/>
+  <rect x="282" y="66" width="266" height="260" rx="12" fill="#fbf1de"/>
+  <rect x="560" y="66" width="120" height="260" rx="12" fill="#e9edef"/>
+  <g font-size="15" font-weight="600" fill="#1f2d33" text-anchor="middle">
+    <text x="145" y="94">Rete radio</text><text x="415" y="94">Rete di trasporto</text><text x="620" y="94">Rete core</text>
+  </g>
+
+  <!-- telefono - cella: collegamento radio; cella - nodo e oltre: collegamento fisso -->
+  <g stroke="#3a8ea3" stroke-width="3" stroke-dasharray="2 8" stroke-linecap="round">
+    <path d="M88 150 H 192"/><path d="M88 210 H 192"/><path d="M88 270 H 192"/>
+  </g>
+  <g stroke="#1f5a68" stroke-width="3" fill="none">
+    <path d="M220 150 L 350 210"/><path d="M220 210 L 350 210"/><path d="M220 270 L 350 210"/>
+    <path d="M350 210 H 740"/>
+  </g>
+
+  <g><rect x="58" y="130" width="24" height="40" rx="5" fill="#1f5a68"/><rect x="62" y="135" width="16" height="26" rx="1" fill="#ffffff"/><path d="M67 143 l 7 5 l -7 5 Z" fill="#e0a94a"/></g>
+  <g><circle cx="220" cy="150" r="23" fill="#ffffff" stroke="#2f7f93" stroke-width="3"/><path d="M212 163 L 220 144 L 228 163" fill="none" stroke="#1f5a68" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="220" cy="141" r="4" fill="#1f5a68"/></g>
+  <g><rect x="58" y="190" width="24" height="40" rx="5" fill="#1f5a68"/><rect x="62" y="195" width="16" height="26" rx="1" fill="#ffffff"/><path d="M67 203 l 7 5 l -7 5 Z" fill="#e0a94a"/></g>
+  <g><circle cx="220" cy="210" r="23" fill="#ffffff" stroke="#2f7f93" stroke-width="3"/><path d="M212 223 L 220 204 L 228 223" fill="none" stroke="#1f5a68" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="220" cy="201" r="4" fill="#1f5a68"/></g>
+  <g><rect x="58" y="250" width="24" height="40" rx="5" fill="#1f5a68"/><rect x="62" y="255" width="16" height="26" rx="1" fill="#ffffff"/><path d="M67 263 l 7 5 l -7 5 Z" fill="#e0a94a"/></g>
+  <g><circle cx="220" cy="270" r="23" fill="#ffffff" stroke="#2f7f93" stroke-width="3"/><path d="M212 283 L 220 264 L 228 283" fill="none" stroke="#1f5a68" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="220" cy="261" r="4" fill="#1f5a68"/></g>
+
+  <circle cx="350" cy="210" r="29" fill="#e0a94a"/>
+  <path d="M336 199 L 350 210 L 336 221 M336 210 H 365" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="490" cy="210" r="29" fill="#2f7f93"/>
+  <path d="M474 204 H 504 M498 198 L 504 204 L 498 210 M506 217 H 476 M482 211 L 476 217 L 482 223" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="592" y="181" width="56" height="58" rx="9" fill="#1f5a68"/>
+  <g fill="#ffffff"><circle cx="604" cy="198" r="4"/><circle cx="604" cy="222" r="4"/><rect x="615" y="195" width="23" height="6" rx="3"/><rect x="615" y="219" width="23" height="6" rx="3"/></g>
+  <g fill="#ffffff" stroke="#1f5a68" stroke-width="3"><circle cx="740" cy="210" r="29"/><ellipse cx="740" cy="210" rx="12" ry="29" fill="none"/><path d="M711 210 H 769" fill="none"/></g>
+
+  <g font-size="14" fill="#1f2d33" text-anchor="middle">
+    <text x="70" y="314">telefoni</text><text x="220" y="314">celle</text>
+    <text x="350" y="260">nodo di</text><text x="350" y="277">aggregazione</text><text x="490" y="260">router</text><text x="620" y="260">core</text><text x="740" y="260">internet</text>
+  </g>
+
+  <path d="M770 352 H 32 M42 344 L 30 352 L 42 360" fill="none" stroke="#e0a94a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <g font-size="14" fill="#1f2d33">
+    <text x="30" y="385" font-weight="600">a valle</text>
+    <text x="400" y="385" text-anchor="middle">Il video parte da internet e arriva al telefono</text>
+    <text x="770" y="385" text-anchor="end" font-weight="600">a monte</text>
+  </g>
+</svg>
