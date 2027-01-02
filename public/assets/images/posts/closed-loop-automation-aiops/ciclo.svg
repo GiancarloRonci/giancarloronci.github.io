@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" width="800" height="420" font-family="'Segoe UI', Helvetica, Arial, sans-serif">
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#1f5a68"/></marker><marker id="b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#b9791a"/></marker></defs>
+  <rect width="800" height="420" rx="8" fill="#ffffff"/>
+  <text x="30" y="40" font-size="17" font-weight="600" fill="#1f2d33">Il ciclo, con una persona prima dell’azione</text>
+  <text x="30" y="63" font-size="14" fill="#56636b">La verifica decide se confermare, annullare o ricominciare l’indagine.</text>
+  <g stroke="#1f5a68" stroke-width="2.5" fill="none"><path d="M156 232 H 175" marker-end="url(#a)"/><path d="M310 232 H 329" marker-end="url(#a)"/><path d="M464 232 H 483" marker-end="url(#a)"/><path d="M618 232 H 637" marker-end="url(#a)"/><path d="M475 158 V 224" stroke-dasharray="5 4"/></g>
+  <g stroke="#b9791a" stroke-width="2.5" fill="none"><path d="M690 268 V 304 H 551 V 272" marker-end="url(#b)"/><path d="M722 268 V 356 H 243 V 272" marker-end="url(#b)"/></g>
+  <text x="620" y="324" font-size="13" fill="#b9791a" text-anchor="middle">peggiora: si annulla</text>
+  <text x="482" y="378" font-size="13" fill="#b9791a" text-anchor="middle">non cambia nulla: si annulla e si riapre l’indagine</text>
+  <rect x="395" y="100" width="160" height="56" rx="10" fill="#fbf1de" stroke="#e0a94a" stroke-width="2"/>
+  <text x="475" y="124" font-size="15" font-weight="600" fill="#1f2d33" text-anchor="middle">Persona</text><text x="475" y="143" font-size="12.5" fill="#1f2d33" text-anchor="middle">approva o respinge</text>
+  <rect x="24" y="198" width="130" height="68" rx="10" fill="#e7f1f4"/><text x="89" y="228" font-size="15" font-weight="600" fill="#1f2d33" text-anchor="middle">Osservare</text><text x="89" y="248" font-size="12.5" fill="#1f2d33" text-anchor="middle">misure e allarmi</text>
+  <rect x="178" y="198" width="130" height="68" rx="10" fill="#e7f1f4"/><text x="243" y="228" font-size="15" font-weight="600" fill="#1f2d33" text-anchor="middle">Analizzare</text><text x="243" y="248" font-size="12.5" fill="#1f2d33" text-anchor="middle">cause e prove</text>
+  <rect x="332" y="198" width="130" height="68" rx="10" fill="#2f7f93"/><text x="397" y="228" font-size="15" font-weight="600" fill="#ffffff" text-anchor="middle">Decidere</text><text x="397" y="248" font-size="12.5" fill="#ffffff" text-anchor="middle">la proposta</text>
+  <rect x="486" y="198" width="130" height="68" rx="10" fill="#1f5a68"/><text x="551" y="228" font-size="15" font-weight="600" fill="#ffffff" text-anchor="middle">Agire</text><text x="551" y="248" font-size="12.5" fill="#ffffff" text-anchor="middle">un passo alla volta</text>
+  <rect x="640" y="198" width="130" height="68" rx="10" fill="#e0a94a"/><text x="705" y="228" font-size="15" font-weight="600" fill="#1f2d33" text-anchor="middle">Verificare</text><text x="705" y="248" font-size="12.5" fill="#1f2d33" text-anchor="middle">ha funzionato?</text>
+</svg>
