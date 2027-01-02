@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 430" width="800" height="430" font-family="'Segoe UI', Helvetica, Arial, sans-serif">
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#1f5a68"/></marker></defs>
+  <rect width="800" height="430" rx="8" fill="#ffffff"/>
+  <text x="30" y="40" font-size="17" font-weight="600" fill="#1f2d33">Chi parla con chi</text>
+  <text x="30" y="63" font-size="14" fill="#56636b">Il coordinatore assegna i compiti e riceve prove. Tutto finisce in una sola scheda.</text>
+  <g stroke="#1f5a68" stroke-width="2.5" fill="none">
+    <path d="M196 120 L 314 178" marker-start="url(#a)" marker-end="url(#a)"/>
+    <path d="M196 202 L 314 192" marker-start="url(#a)" marker-end="url(#a)"/>
+    <path d="M196 284 L 314 206" marker-start="url(#a)" marker-end="url(#a)"/>
+    <path d="M196 366 L 314 220" marker-start="url(#a)" marker-end="url(#a)"/>
+    <path d="M395 234 V 296" marker-start="url(#a)" marker-end="url(#a)"/>
+    <path d="M482 322 H 528 V 245 H 592" marker-end="url(#a)" stroke-dasharray="6 5"/>
+    <path d="M592 222 H 500 V 200 H 482" marker-end="url(#a)"/>
+    <path d="M482 180 H 535 V 130 H 592" marker-end="url(#a)"/>
+  </g>
+  <text x="222" y="100" font-size="13" fill="#56636b">← incarichi</text><text x="222" y="118" font-size="13" fill="#56636b">prove →</text>
+  <rect x="30" y="90" width="160" height="60" rx="10" fill="#e7f1f4"/><text x="110" y="116" font-size="15" font-weight="600" fill="#1f2d33" text-anchor="middle">Radio</text><text x="110" y="135" font-size="12.5" fill="#1f2d33" text-anchor="middle">misure delle celle</text>
+  <rect x="30" y="172" width="160" height="60" rx="10" fill="#e7f1f4"/><text x="110" y="198" font-size="15" font-weight="600" fill="#1f2d33" text-anchor="middle">Trasporto</text><text x="110" y="217" font-size="12.5" fill="#1f2d33" text-anchor="middle">nodi e topologia</text>
+  <rect x="30" y="254" width="160" height="60" rx="10" fill="#e7f1f4"/><text x="110" y="280" font-size="15" font-weight="600" fill="#1f2d33" text-anchor="middle">Modifiche</text><text x="110" y="299" font-size="12.5" fill="#1f2d33" text-anchor="middle">registro modifiche</text>
+  <rect x="30" y="336" width="160" height="60" rx="10" fill="#e7f1f4"/><text x="110" y="362" font-size="15" font-weight="600" fill="#1f2d33" text-anchor="middle">Impatto</text><text x="110" y="381" font-size="12.5" fill="#1f2d33" text-anchor="middle">totali sui clienti</text>
+  <rect x="320" y="166" width="156" height="64" rx="10" fill="#1f5a68"/><text x="398" y="194" font-size="15" font-weight="600" fill="#ffffff" text-anchor="middle">Coordinatore</text><text x="398" y="213" font-size="12.5" fill="#ffffff" text-anchor="middle">decide la domanda</text>
+  <rect x="300" y="302" width="190" height="64" rx="10" fill="#ffffff" stroke="#1f5a68" stroke-width="2.5"/><text x="395" y="330" font-size="15" font-weight="600" fill="#1f2d33" text-anchor="middle">Scheda dell’indagine</text><text x="395" y="349" font-size="12.5" fill="#1f2d33" text-anchor="middle">ipotesi, prove, domande</text>
+  <rect x="600" y="205" width="170" height="60" rx="10" fill="#e0a94a"/><text x="685" y="231" font-size="15" font-weight="600" fill="#1f2d33" text-anchor="middle">Revisore</text><text x="685" y="250" font-size="12.5" fill="#1f2d33" text-anchor="middle">prova a smentire</text>
+  <rect x="600" y="100" width="170" height="60" rx="10" fill="#2f7f93"/><text x="685" y="126" font-size="15" font-weight="600" fill="#ffffff" text-anchor="middle">Rimedio</text><text x="685" y="145" font-size="12.5" fill="#ffffff" text-anchor="middle">prepara la proposta</text>
+  <path d="M685 98 V 78" stroke="#1f5a68" stroke-width="2.5" marker-end="url(#a)"/>
+  <rect x="600" y="18" width="170" height="54" rx="10" fill="#fbf1de"/><text x="685" y="41" font-size="15" font-weight="600" fill="#1f2d33" text-anchor="middle">Persona</text><text x="685" y="60" font-size="12.5" fill="#1f2d33" text-anchor="middle">approva o respinge</text>
+</svg>
