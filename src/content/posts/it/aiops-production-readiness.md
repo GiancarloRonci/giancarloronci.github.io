@@ -36,7 +36,7 @@ Prima di parlare di scalabilità bisogna sapere che cosa aumenta. Nel progetto c
 
 Conviene sapere che cosa lo fa esplodere. Raddoppiare le celle raddoppia i dati. Misurare ogni minuto invece che ogni 5 li moltiplica **per cinque**. La seconda richiesta arriva più spesso della prima, e di solito con la frase “tanto sono solo dati”.
 
-**Il secondo flusso non si calcola con la media.** Quaranta indagini al giorno fanno meno di due all’ora: sembra niente. Ma gli incidenti non arrivano in fila ordinata.
+**Il secondo flusso non si calcola con la media.** Prendiamo 40 indagini al giorno, un’ipotesi che userò in tutto l’articolo: fanno meno di due all’ora, sembra niente. Ma gli incidenti non arrivano in fila ordinata.
 
 ## Il caso peggiore: 86 indagini insieme
 
@@ -126,8 +126,9 @@ Ecco un modello di stima. Le quantità sono ipotesi mie, da sostituire con le mi
 | Richieste al modello per indagine | 25 |
 | Testo letto a ogni richiesta | 12.000 token |
 | Testo scritto a ogni richiesta | 600 token |
+| Indagini al giorno | 40 |
 
-In totale: 25 × 12.000 = **300.000 token letti**, e 25 × 600 = **15.000 scritti**.
+Per ogni indagine: 25 × 12.000 = **300.000 token letti**, e 25 × 600 = **15.000 scritti**.
 
 Per i prezzi uso il listino di Anthropic di gennaio 2027 per Claude Opus 5.6: 4 dollari per milione di token letti, 20 per milione di token scritti.
 
@@ -135,7 +136,7 @@ Per i prezzi uso il listino di Anthropic di gennaio 2027 per Claude Opus 5.6: 4 
 - Scrittura: 0,015 milioni × 20 = 0,30 dollari
 - **Totale: 1,50 dollari per indagine**
 
-Con 40 indagini al giorno sono 60 dollari, circa **1.800 al mese**.
+Con le 40 indagini al giorno ipotizzate sono 60 dollari, circa **1.800 al mese**. Il costo cresce in proporzione: con 80 indagini raddoppia.
 
 **La voce più grande è la lettura**, perché a ogni passo l’agente rilegge quasi tutto ciò che ha già letto. Per questo i fornitori offrono la *cache*: il testo che si ripete costa molto meno. Se l’80% della lettura è ripetuto:
 

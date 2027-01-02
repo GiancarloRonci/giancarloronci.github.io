@@ -36,7 +36,7 @@ Before talking about scalability we need to know what increases. In the project 
 
 It is worth knowing what makes it explode. Doubling the cells doubles the data. Measuring every minute instead of every 5 multiplies it **by five**. The second request comes more often than the first, usually with the words “it’s only data”.
 
-**The second flow cannot be calculated from the average.** Forty investigations a day are fewer than two an hour: it seems like nothing. But incidents do not arrive in an orderly line.
+**The second flow cannot be calculated from the average.** Take 40 investigations a day, an assumption I will use throughout the article: that is fewer than two an hour, it seems like nothing. But incidents do not arrive in an orderly line.
 
 ## The worst case: 86 investigations at once
 
@@ -126,8 +126,9 @@ Here is an estimating model. The quantities are my assumptions, to be replaced w
 | Requests to the model per investigation | 25 |
 | Text read at each request | 12,000 tokens |
 | Text written at each request | 600 tokens |
+| Investigations per day | 40 |
 
-In total: 25 × 12,000 = **300,000 tokens read**, and 25 × 600 = **15,000 written**.
+For each investigation: 25 × 12,000 = **300,000 tokens read**, and 25 × 600 = **15,000 written**.
 
 For prices I use Anthropic’s January 2027 price list for Claude Opus 5.6: 4 dollars per million tokens read, 20 per million tokens written.
 
@@ -135,7 +136,7 @@ For prices I use Anthropic’s January 2027 price list for Claude Opus 5.6: 4 do
 - Writing: 0.015 million × 20 = 0.30 dollars
 - **Total: 1.50 dollars per investigation**
 
-With 40 investigations a day that is 60 dollars, about **1,800 a month**.
+With the assumed 40 investigations a day that is 60 dollars, about **1,800 a month**. The cost grows in proportion: with 80 investigations it doubles.
 
 **The largest item is reading**, because at every step the agent rereads almost everything it has already read. That is why providers offer *caching*: text that is repeated costs much less. If 80% of the reading is repeated:
 
