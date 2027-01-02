@@ -151,6 +151,53 @@ Torniamo a giovedì, ore 18:20.
 
 La riga più utile è forse “Che cosa non sappiamo”. Una diagnosi che dichiara i propri limiti si può valutare; una che mostra solo sicurezza si può soltanto credere.
 
+## Dove serve il machine learning, dove serve un LLM
+
+Nell’indagine che abbiamo appena seguito lavorano tecniche molto diverse. Tutte finiscono sotto l’etichetta “AI”, ma scegliere quella sbagliata costa caro, in denaro o in errori. Ecco chi ha fatto che cosa, giovedì, dalle 18:20 in poi:
+
+| Passo | Tecnica | Perché questa |
+| --- | --- | --- |
+| Accorgersi che 14 celle sono lente | Statistica; machine learning se gli indicatori da leggere insieme sono molti | 60.000 valori ogni 5 minuti, da giudicare sempre allo stesso modo |
+| Riunirle in un solo incidente | Algoritmo su orari e topologia | Le relazioni tra celle e nodi sono note: basta seguirle |
+| Decidere che cosa controllare | **LLM** | La domanda successiva dipende dall’ultima risposta |
+| Leggere le misure e confrontarle con le celle vicine | Calcolo, chiamato dall’LLM come strumento | L’LLM sceglie il confronto, ma il conto lo fa un programma |
+| Capire una modifica descritta a parole nel registro | **LLM** | È un testo scritto da una persona, ogni volta in modo diverso |
+| Provare a smentire e spiegare la diagnosi | **LLM** | Servono ragionamento sul caso e linguaggio chiaro |
+| Ripristinare il limite | Automazione tradizionale, dopo l’approvazione | Il percorso è già noto: non c’è nulla da inventare |
+
+L’LLM compare in tre righe su sette. È la parte che si nota di più, non quella che lavora di più.
+
+### Statistica e machine learning non sono la stessa cosa
+
+Il rilevatore scelto per il progetto è **statistica**: confronta ogni cella con gli stessi giorni e orari delle settimane precedenti. Non impara nulla da solo, e proprio per questo si può spiegare in una frase.
+
+Il **machine learning classico**, cioè un modello che ricava le regole dai dati, entra quando una regola così semplice non basta. Nel nostro caso succede se bisogna giudicare insieme molti indicatori, ciascuno quasi normale ma insoliti nella loro combinazione. Un metodo adatto è *Isolation Forest*. È un passo successivo, da fare solo se batte la statistica sui nostri incidenti.
+
+### Che cosa c’è dietro gli strumenti
+
+L’LLM non vede la rete: vede le risposte dei suoi strumenti. E dentro quegli strumenti c’è quasi sempre qualcosa di tradizionale:
+
+| L’agente chiede | Dietro lo strumento c’è |
+| --- | --- |
+| “Il segnale di queste celle è normale?” | Una query e un confronto statistico |
+| “Che cosa hanno in comune?” | Un percorso sulla mappa della rete |
+| “Che cosa è cambiato su questo nodo?” | Una ricerca nel registro delle modifiche |
+| “Come si ripristina la configurazione?” | Una ricerca nelle procedure, per parole e per significato |
+
+È la combinazione che conta: **l’LLM porta la flessibilità, gli strumenti portano i fatti.** Un LLM senza strumenti può solo tirare a indovinare. Gli strumenti senza un LLM rispondono soltanto alle domande previste.
+
+### Tre domande per scegliere
+
+Davanti a un compito nuovo, le domande vanno fatte in quest’ordine, fermandosi al primo sì:
+
+1. **Si può scrivere la regola?** Si usa una regola, una query o un’automazione.
+2. **La regola è troppo complessa, ma ci sono molti dati numerici da cui ricavarla?** Statistica, poi machine learning.
+3. **Bisogna capire un testo, o scegliere il passo successivo in base a ciò che si scopre?** Un LLM, con strumenti e limiti.
+
+L’ordine segue il costo e la difficoltà di controllo: ogni gradino è più flessibile del precedente, ma anche più caro e meno prevedibile.
+
+Per approfondire: la divisione dei compiti è nell’[articolo 1](/it/posts/introduzione-agentic-aiops/), il confronto tra i metodi di rilevamento nell’[articolo 4](/it/posts/rilevamento-intelligente-anomalie/), gli algoritmi sulla topologia nell’[articolo 5](/it/posts/correlazione-eventi-root-cause-analysis/), gli strumenti degli agenti nell’[articolo 6](/it/posts/sistemi-multi-agente-aiops/).
+
 ## Perché è difficile
 
 Nel nostro scenario gli agenti arrivano alla causa giusta. Ma nella realtà, quanto spesso ci riescono? È la domanda che decide se un progetto come questo ha senso, e per rispondere servono misure, non dimostrazioni.

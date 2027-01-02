@@ -151,6 +151,53 @@ Back to Thursday, 6:20 pm.
 
 The “What we don’t know” row may be the most useful. A diagnosis that states its own limits can be assessed; one that shows only confidence can only be believed.
 
+## Where machine learning is needed, and where an LLM is
+
+Very different techniques are at work in the investigation we have just followed. They all end up under the label “AI”, but choosing the wrong one is expensive, in money or in errors. Here is who did what on Thursday, from 6:20 pm onwards:
+
+| Step | Technique | Why this one |
+| --- | --- | --- |
+| Noticing that 14 cells are slow | Statistics; machine learning if many indicators have to be read together | 60,000 values every 5 minutes, always to be judged in the same way |
+| Joining them into a single incident | Algorithm on times and topology | The relationships between cells and nodes are known: we only have to follow them |
+| Deciding what to check | **LLM** | The next question depends on the last answer |
+| Reading the measurements and comparing them with neighbouring cells | Calculation, called by the LLM as a tool | The LLM chooses the comparison, but a program does the sums |
+| Understanding a change described in words in the log | **LLM** | It is text written by a person, differently every time |
+| Trying to disprove and explaining the diagnosis | **LLM** | It takes reasoning about the case and clear language |
+| Restoring the limit | Traditional automation, after approval | The path is already known: nothing has to be invented |
+
+The LLM appears in three rows out of seven. It is the part people notice most, not the part that works most.
+
+### Statistics and machine learning are not the same thing
+
+The detector chosen for the project is **statistics**: it compares each cell with the same days and times in previous weeks. It learns nothing by itself, and precisely for this reason it can be explained in one sentence.
+
+**Classic machine learning**, meaning a model that derives the rules from the data, comes in when such a simple rule is not enough. In our case that happens if many indicators have to be judged together, each almost normal but unusual in combination. One suitable method is *Isolation Forest*. It is a later step, to be taken only if it beats statistics on our own incidents.
+
+### What is behind the tools
+
+The LLM does not see the network: it sees the answers of its tools. And inside those tools there is almost always something traditional:
+
+| The agent asks | Behind the tool there is |
+| --- | --- |
+| “Is the signal of these cells normal?” | A query and a statistical comparison |
+| “What do they have in common?” | A path on the network map |
+| “What has changed on this node?” | A search in the change log |
+| “How is the configuration restored?” | A search in the procedures, by words and by meaning |
+
+It is the combination that counts: **the LLM brings flexibility, the tools bring the facts.** An LLM without tools can only guess. Tools without an LLM answer only the questions somebody foresaw.
+
+### Three questions for choosing
+
+Faced with a new task, ask the questions in this order, stopping at the first yes:
+
+1. **Can the rule be written down?** Use a rule, a query or an automation.
+2. **Is the rule too complex, but is there plenty of numerical data to derive it from?** Statistics, then machine learning.
+3. **Does it take understanding a text, or choosing the next step according to what is discovered?** An LLM, with tools and limits.
+
+The order follows cost and difficulty of control: each step is more flexible than the one before, but also more expensive and less predictable.
+
+To go deeper: the division of tasks is in [article 1](/posts/introduction-to-agentic-aiops/), the comparison of detection methods in [article 4](/posts/intelligent-anomaly-detection/), the algorithms on topology in [article 5](/posts/event-correlation-root-cause-analysis/), the agents’ tools in [article 6](/posts/multi-agent-systems-aiops/).
+
 ## Why it is hard
 
 In our scenario the agents reach the right cause. But in reality, how often do they? That question decides whether a project like this makes sense, and answering it takes measurements, not demos.
