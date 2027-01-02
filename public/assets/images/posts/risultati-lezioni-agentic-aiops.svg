@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <!-- Copertina: una bilancia con monete e orologio; al centro un punto interrogativo -->
+  <defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6f7f8"/><stop offset="1" stop-color="#e7f1f4"/></linearGradient></defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <g fill="#2f7f93" opacity="0.10"><circle cx="1040" cy="40" r="3"/><circle cx="1080" cy="40" r="3"/><circle cx="1120" cy="40" r="3"/></g>
+  <rect x="588" y="150" width="24" height="370" fill="#1f5a68"/><path d="M470 548 C 470 520, 530 512, 600 512 C 670 512, 730 520, 730 548 Z" fill="#1f5a68"/>
+  <path d="M290 190 L 910 130" stroke="#1f5a68" stroke-width="20" stroke-linecap="round"/>
+  <g stroke="#9cc6d1" stroke-width="5" fill="none"><path d="M290 190 L 180 410 M290 190 L 400 410"/><path d="M910 130 L 800 350 M910 130 L 1020 350"/></g>
+  <path d="M160 410 H 420 C 410 470, 350 490, 290 490 C 230 490, 170 470, 160 410 Z" fill="#2f7f93"/>
+  <path d="M780 350 H 1040 C 1030 410, 970 430, 910 430 C 850 430, 790 410, 780 350 Z" fill="#2f7f93"/>
+  <ellipse cx="240" cy="396" rx="50" ry="15" fill="#e0a94a" stroke="#ffffff" stroke-width="4"/><ellipse cx="342" cy="396" rx="50" ry="15" fill="#e0a94a" stroke="#ffffff" stroke-width="4"/><ellipse cx="290" cy="374" rx="50" ry="15" fill="#e0a94a" stroke="#ffffff" stroke-width="4"/><ellipse cx="290" cy="350" rx="50" ry="15" fill="#e0a94a" stroke="#ffffff" stroke-width="4"/>
+  <circle cx="910" cy="282" r="62" fill="#ffffff" stroke="#3a8ea3" stroke-width="10"/><path d="M910 244 V 284 L 936 300" stroke="#1f5a68" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="600" cy="160" r="58" fill="#e0a94a" stroke="#f6f7f8" stroke-width="8"/>
+  <path d="M580 146 C 580 118, 622 118, 622 146 C 622 162, 600 162, 600 180" fill="none" stroke="#ffffff" stroke-width="10" stroke-linecap="round"/><circle cx="600" cy="197" r="6.5" fill="#ffffff"/>
+</svg>
