@@ -15,7 +15,7 @@ export const UI = {
       'Un blog sulla Data Analytics e sul rapporto tra AI e Data Analytics: architetture, pratiche e strategie per trasformare i dati in valore per il business.',
     location: 'Italia · Milano / Roma',
     navLabel: 'Navigazione principale',
-    nav: { home: 'Home', posts: 'Blog', about: 'Chi sono', cv: 'CV' },
+    nav: { home: 'Home', posts: 'Blog', glossary: 'Glossario', about: 'Chi sono', cv: 'CV' },
     switchTo: 'Leggi in italiano',
     rss: 'Feed RSS',
     postsTitle: 'Blog',
@@ -38,6 +38,15 @@ export const UI = {
       previous: 'Precedente',
       next: 'Successivo',
     },
+    glossary: {
+      title: 'Glossario',
+      description: 'I termini di AIOps, agenti AI e reti di telecomunicazioni usati negli articoli, spiegati in poche righe.',
+      intro: (total: number) =>
+        `${total} termini spiegati in poche righe, con il link all’articolo in cui approfondirli. Per ora il glossario copre la serie`,
+      index: 'Indice alfabetico',
+      readMore: 'Approfondisci',
+      related: 'Vedi anche',
+    },
     cv: {
       title: 'Curriculum Vitae',
       description: 'Curriculum di Giancarlo Ronci: esperienza, formazione e competenze in Data & Analytics.',
@@ -59,7 +68,7 @@ export const UI = {
       'A blog on Data Analytics and on the relationship between AI and Data Analytics: architectures, practices and strategies to turn data into business value.',
     location: 'Italy · Milan / Rome area',
     navLabel: 'Main navigation',
-    nav: { home: 'Home', posts: 'Blog', about: 'About', cv: 'CV' },
+    nav: { home: 'Home', posts: 'Blog', glossary: 'Glossary', about: 'About', cv: 'CV' },
     switchTo: 'Read in English',
     rss: 'RSS feed',
     postsTitle: 'Blog',
@@ -81,6 +90,15 @@ export const UI = {
       navLabel: 'Project navigation',
       previous: 'Previous',
       next: 'Next',
+    },
+    glossary: {
+      title: 'Glossary',
+      description: 'The AIOps, AI agent and telecom network terms used in the articles, explained in a few lines.',
+      intro: (total: number) =>
+        `${total} terms explained in a few lines, each with a link to the article that covers it in depth. For now the glossary covers the series`,
+      index: 'Alphabetical index',
+      readMore: 'Read more',
+      related: 'See also',
     },
     cv: {
       title: 'Curriculum Vitae',

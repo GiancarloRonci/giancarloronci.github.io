@@ -1,0 +1,89 @@
+---
+// Glossario nella lingua della pagina: indice delle lettere, poi le voci in ordine alfabetico.
+// I testi stanno in src/data/glossary.ts.
+import ProfileLayout from '../layouts/ProfileLayout.astro';
+import { GLOSSARY } from '../data/glossary';
+import { getLang, useTranslations } from '../i18n/ui';
+import { getPostByKey, getPostUrl } from '../lib/posts';
+
+const lang = getLang(Astro.currentLocale);
+const t = useTranslations(lang);
+const project = await getPostByKey('telecom-ai-network-assurance', lang);
+
+const ids = new Set(GLOSSARY.map((entry) => entry.id));
+if (ids.size !== GLOSSARY.length) throw new Error('Glossario: due voci hanno lo stesso id.');
+
+const entries = await Promise.all(
+  GLOSSARY.map(async (entry) => ({
+    id: entry.id,
+    term: entry.term[lang],
+    alias: entry.alias?.[lang],
+    definition: entry.definition[lang],
+    posts: await Promise.all(entry.posts.map((key) => getPostByKey(key, lang))),
+    related: (entry.related ?? []).map((id) => {
+      const other = GLOSSARY.find((candidate) => candidate.id === id);
+      if (!other) throw new Error(`Glossario, voce "${entry.id}": la voce collegata "${id}" non esiste.`);
+      return { id, term: other.term[lang] };
+    }),
+  })),
+);
+entries.sort((a, b) => a.term.localeCompare(b.term, lang));
+
+// Le voci che iniziano con una cifra (3GPP) stanno insieme sotto "0-9"
+const byLetter = [
+  ...Map.groupBy(entries, ({ term }) => (/^\d/.test(term) ? '0-9' : term[0].toLocaleUpperCase(lang))),
+];
+---
+
+<ProfileLayout title={t.glossary.title} description={t.glossary.description}>
+  <h1>{t.glossary.title}</h1>
+  <p>
+    {t.glossary.intro(entries.length)}{' '}
+    <a href={getPostUrl(project)}>{project.data.title}</a>.
+  </p>
+  <nav class="glossary-index" aria-label={t.glossary.index}>
+    <ul>
+      {byLetter.map(([letter]) => (
+        <li><a href={`#letter-${letter.toLowerCase()}`}>{letter}</a></li>
+      ))}
+    </ul>
+  </nav>
+  {
+    byLetter.map(([letter, letterEntries]) => (
+      <section>
+        <h2 id={`letter-${letter.toLowerCase()}`}>{letter}</h2>
+        {letterEntries.map((entry) => (
+          <div class="glossary-entry" id={entry.id}>
+            <h3>
+              <a href={`#${entry.id}`}>{entry.term}</a>
+              {entry.alias && <span class="glossary-entry__alias">{entry.alias}</span>}
+            </h3>
+            <p>{entry.definition}</p>
+            <ul class="glossary-entry__links">
+              <li>
+                {t.glossary.readMore}:{' '}
+                {entry.posts.map((post, i) => (
+                  <>
+                    {i > 0 && ' · '}
+                    <a href={getPostUrl(post)}>{post.data.title}</a>
+                  </>
+                ))}
+              </li>
+              {entry.related.length > 0 && (
+                <li>
+                  {t.glossary.related}:{' '}
+                  {entry.related.map((other, i) => (
+                    <>
+                      {i > 0 && ', '}
+                      <a href={`#${other.id}`}>{other.term}</a>
+                    </>
+                  ))}
+                </li>
+              )}
+            </ul>
+          </div>
+        ))}
+      </section>
+    ))
+  }
+</ProfileLayout>

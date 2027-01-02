@@ -15,6 +15,7 @@ export const AUTHOR = {
 export const NAVIGATION = [
   { key: 'home', path: '/' },
   { key: 'posts', path: '/posts/' },
+  { key: 'glossary', path: '/glossary/' },
   { key: 'cv', path: '/cv/' },
   { key: 'about', path: '/about/' },
 ] as const;

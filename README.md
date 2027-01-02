@@ -24,6 +24,7 @@ Il sito è in inglese (lingua principale, indirizzi senza prefisso: `/about/`) e
 | CV: esperienze, formazione, competenze  | `src/data/cv.ts` (`en`)        | `src/data/cv.ts` (`it`)           |
 | Pagina "About" / "Chi sono"             | `src/pages/about.md`           | `src/pages/it/about.md`           |
 | Articoli                                | `src/content/posts/en/*.md`    | `src/content/posts/it/*.md`       |
+| Glossario                               | `src/data/glossary.ts` (`en`)  | `src/data/glossary.ts` (`it`)     |
 | Menu, profilo, etichette                | `src/i18n/ui.ts` (`en`)        | `src/i18n/ui.ts` (`it`)           |
 
 Comuni alle due lingue:
@@ -44,6 +45,13 @@ La pagina CV (`/cv/`, `/it/cv/`) e le sezioni carriera e formazione della home l
 Il PDF nasce dalla pagina stessa: il pulsante "Save CV as PDF" / "Salva il CV in PDF" apre la stampa del
 browser, dove si sceglie "Salva come PDF". È quindi sempre allineato al sito e nella lingua della pagina.
 L'impaginazione è negli stili `@media print` in fondo a `src/styles/global.css`.
+
+### Glossario
+
+Le voci della pagina Glossario (`/glossary/`, `/it/glossary/`) stanno in `src/data/glossary.ts`, con i testi nelle
+due lingue uno accanto all'altro. Ogni voce indica gli articoli in cui approfondire (`posts`, con la loro
+`translationKey`) e le voci collegate (`related`). L'ordine alfabetico è automatico; un collegamento sbagliato
+ferma la build.
 
 ### Nuovo articolo
 

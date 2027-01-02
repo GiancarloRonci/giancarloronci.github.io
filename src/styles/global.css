@@ -579,6 +579,77 @@ main.container {
   background: var(--link-hover);
 }
 
+/* Glossario */
+.glossary-index ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin: 1.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.glossary-index a {
+  display: block;
+  min-width: 2rem;
+  padding: 0.2rem 0.5rem;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--bg-subtle);
+  font-weight: 600;
+  text-align: center;
+  text-decoration: none;
+}
+
+.glossary-index a:hover {
+  border-color: var(--link);
+}
+
+.glossary-entry {
+  margin: 0 -0.75rem;
+  padding: 0.6rem 0.75rem;
+  border-radius: 4px;
+  scroll-margin-top: 1rem;
+}
+
+/* La voce a cui porta un link */
+.glossary-entry:target {
+  background: #e7f1f4;
+}
+
+.glossary-entry h3 {
+  margin: 0;
+  font-size: 1.05rem;
+}
+
+.glossary-entry h3 a {
+  color: var(--text);
+  text-decoration: none;
+}
+
+.glossary-entry h3 a:hover {
+  text-decoration: underline;
+}
+
+.glossary-entry__alias {
+  margin-left: 0.5rem;
+  font-size: 0.85rem;
+  font-weight: 400;
+  color: var(--text-muted);
+}
+
+.glossary-entry p {
+  margin: 0.3rem 0;
+}
+
+.glossary-entry__links {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
 /* Footer */
 
 .site-footer {

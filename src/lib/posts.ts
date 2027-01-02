@@ -125,6 +125,13 @@ export async function getTranslation(post: CollectionEntry<'posts'>, lang: Lang)
   return posts.find((other) => getTranslationKey(other) === getTranslationKey(post));
 }
 
+// Articolo pubblicato con una certa translationKey. Se manca, la build si ferma invece di pubblicare un link rotto.
+export async function getPostByKey(key: string, lang: Lang) {
+  const post = (await getPublishedPosts(lang)).find((other) => getTranslationKey(other) === key);
+  if (!post) throw new Error(`Nessun articolo pubblicato in "${lang}" con translationKey "${key}".`);
+  return post;
+}
+
 // Immagine per l'anteprima sui social: i social non leggono gli SVG, quindi si usa il PNG gemello
 export function getSocialImage(src: string) {
   return src.replace(/\.svg$/, '.png');
