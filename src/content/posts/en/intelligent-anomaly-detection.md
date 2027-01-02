@@ -198,7 +198,7 @@ The LLM comes later, when the question is no longer “is it strange?” but “
 
 ### Count incidents, not points
 
-A two-hour fault contains 24 measurements. Recognising 20 out of 24 or 4 out of 24 makes little difference to whoever has to act: what counts is noticing, and noticing early. So the evaluation is done per incident, with four questions I take from Google’s SRE workbook:
+A two-hour fault contains 24 measurements. Recognising 20 out of 24 or 4 out of 24 makes little difference to whoever has to act: what counts is noticing, and noticing early. So the evaluation is done per incident, with four questions I take from Google’s workbook on *Site Reliability Engineering* (SRE), the discipline of keeping live services reliable:
 
 - **Precision**: how many alerts were real incidents?
 - **Recall**: how many real incidents were flagged?

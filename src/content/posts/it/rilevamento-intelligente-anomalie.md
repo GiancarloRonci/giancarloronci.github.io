@@ -198,7 +198,7 @@ L’LLM arriva dopo, quando la domanda non è più “è strano?” ma “che co
 
 ### Contare gli incidenti, non i punti
 
-Un guasto di due ore contiene 24 misure. Riconoscerne 20 su 24 o 4 su 24 cambia poco, per chi deve intervenire: conta accorgersene, e presto. La valutazione si fa quindi per incidente, con quattro domande che riprendo dal manuale SRE di Google:
+Un guasto di due ore contiene 24 misure. Riconoscerne 20 su 24 o 4 su 24 cambia poco, per chi deve intervenire: conta accorgersene, e presto. La valutazione si fa quindi per incidente, con quattro domande che riprendo dal manuale di Google sulla *Site Reliability Engineering* (SRE), la disciplina che si occupa di mantenere affidabili i servizi in esercizio:
 
 - **Precisione** (*precision*): quante segnalazioni erano incidenti veri?
 - **Copertura** (*recall*): quanti incidenti veri sono stati segnalati?
